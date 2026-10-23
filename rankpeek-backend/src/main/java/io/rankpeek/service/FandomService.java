@@ -45,8 +45,9 @@ public class FandomService {
     @EventListener(ApplicationReadyEvent.class)
     public void init() {
         log.info("初始化 Fandom 服务...");
-        // 使用虚拟线程或普通线程异步加载
-        Thread.ofVirtual().start(() -> {
+        // 用普通平台线程：原生镜像里跑虚拟线程不稳（实测过高并发下的整进程崩溃），
+        // 这里就一个后台加载任务，平台线程完全够。
+        Thread loader = new Thread(() -> {
             try {
                 Thread.sleep(3000);
                 String result = updateAramBalanceData();
@@ -54,7 +55,9 @@ public class FandomService {
             } catch (Exception e) {
                 log.error("初始加载 ARAM 数据失败", e);
             }
-        });
+        }, "fandom-aram-loader");
+        loader.setDaemon(true);
+        loader.start();
     }
 
     public String updateAramBalanceData() {

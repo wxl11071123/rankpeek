@@ -33,10 +33,38 @@ public class JdbcMatchHistoryCacheRepository implements MatchHistoryCacheReposit
 
     private static final int DEFAULT_MATCH_INDEX_KEEP_COUNT = 200;
 
+    /**
+     * 与 LocalCacheSchemaInitializer.createTables() 里 rank_cache 的建表语句**完全一致**。
+     *
+     * <p>线上出现过 H2 数据库在运行中被清空/替换后 rank_cache 缺失（日志报
+     * {@code Table "rank_cache" not found (this database is empty)}）的情况：
+     * 启动时的 schema 初始化已经成功过，但随后数据库文件被外部清掉，于是每次 5 秒轮询
+     * 都写失败一次、打一整段堆栈（一天 276 万行日志、82% 是堆栈帧）。</p>
+     *
+     * <p>这里在首次真正用到 rank_cache 时补一次建表：建得出来就自愈；建不出来就把
+     * {@link #rankCacheEnabled} 永久置 false，这条路径之后静默跳过，只留一条不带堆栈的 WARN。</p>
+     */
+    private static final String RANK_CACHE_CREATE_SQL = """
+            CREATE TABLE IF NOT EXISTS rank_cache (
+                puuid VARCHAR(128) PRIMARY KEY,
+                raw_json CLOB,
+                updated_at BIGINT
+            )
+            """;
+
+    /** rank_cache 连续失败多少次后永久禁用这条写路径（最多 2 次 WARN，避免日志刷屏）。 */
+    private static final int RANK_CACHE_MAX_FAILURES_BEFORE_DISABLE = 2;
+
     private final JdbcTemplate jdbcTemplate;
     private final ObjectMapper objectMapper;
     private final LocalCacheRecoveryCoordinator recoveryCoordinator;
     private final LocalCacheRetentionService retentionService;
+
+    /** rank_cache 自愈/禁用状态，全部由 rankCacheLock 保护（volatile 便于无锁快速路径）。 */
+    private final Object rankCacheLock = new Object();
+    private volatile boolean rankCacheEnabled = true;
+    private volatile boolean rankCacheReady = false;
+    private volatile int rankCacheFailures = 0;
 
     @Autowired
     public JdbcMatchHistoryCacheRepository(
@@ -562,6 +590,9 @@ public class JdbcMatchHistoryCacheRepository implements MatchHistoryCacheReposit
         if (puuid == null || puuid.isBlank()) {
             return Optional.empty();
         }
+        if (!ensureRankCacheReady()) {
+            return Optional.empty();
+        }
 
         try {
             String rawJson = jdbcTemplate.queryForObject(
@@ -569,15 +600,13 @@ public class JdbcMatchHistoryCacheRepository implements MatchHistoryCacheReposit
                     String.class,
                     puuid
             );
+            markRankCacheSuccess();
             return readValue(rawJson, Rank.class, "rank");
         } catch (EmptyResultDataAccessException e) {
+            markRankCacheSuccess();
             return Optional.empty();
         } catch (Exception e) {
-            log.warn("Failed to read rank from local cache, puuid={}, rootCause={}",
-                    puuidPrefix(puuid),
-                    rootCauseSummary(e),
-                    e);
-            recoverIfCorrupt(e, "repository.findRank");
+            handleRankCacheFailure("read", puuid, e);
             return Optional.empty();
         }
     }
@@ -585,6 +614,9 @@ public class JdbcMatchHistoryCacheRepository implements MatchHistoryCacheReposit
     @Override
     public void saveRank(String puuid, Rank rank) {
         if (puuid == null || puuid.isBlank() || rank == null) {
+            return;
+        }
+        if (!ensureRankCacheReady()) {
             return;
         }
 
@@ -600,12 +632,9 @@ public class JdbcMatchHistoryCacheRepository implements MatchHistoryCacheReposit
                     now
             );
             mergeFetchStateTimestamp(puuid, "rank_updated_at", now);
+            markRankCacheSuccess();
         } catch (Exception e) {
-            log.warn("Failed to save rank to local cache, puuid={}, rootCause={}",
-                    puuidPrefix(puuid),
-                    rootCauseSummary(e),
-                    e);
-            recoverIfCorrupt(e, "repository.saveRank");
+            handleRankCacheFailure("write", puuid, e);
         }
     }
 
@@ -1421,6 +1450,73 @@ public class JdbcMatchHistoryCacheRepository implements MatchHistoryCacheReposit
             message = current.getClass().getSimpleName();
         }
         return current.getClass().getSimpleName() + ": " + message;
+    }
+
+    // ========== rank_cache 自愈 / 降噪 ==========
+
+    /**
+     * 首次用到 rank_cache 时补一次建表（与 LocalCacheSchemaInitializer 的定义完全一致）。
+     * 快速路径无锁；建表失败只打一条不带堆栈的 WARN，并把这条路径永久禁用。
+     */
+    private boolean ensureRankCacheReady() {
+        if (!rankCacheEnabled) {
+            return false;
+        }
+        if (rankCacheReady) {
+            return true;
+        }
+        synchronized (rankCacheLock) {
+            if (!rankCacheEnabled) {
+                return false;
+            }
+            if (rankCacheReady) {
+                return true;
+            }
+            try {
+                jdbcTemplate.execute(RANK_CACHE_CREATE_SQL);
+                rankCacheReady = true;
+                rankCacheFailures = 0;
+                log.debug("Local cache rank_cache table is ready");
+                return true;
+            } catch (Exception e) {
+                rankCacheEnabled = false;
+                rankCacheReady = false;
+                log.warn("Local cache rank_cache is unavailable; rank persistence disabled for this process: rootCause={}",
+                        rootCauseSummary(e));
+                log.debug("rank_cache initialization failure detail", e);
+                return false;
+            }
+        }
+    }
+
+    private void markRankCacheSuccess() {
+        rankCacheFailures = 0;
+        rankCacheReady = true;
+    }
+
+    /**
+     * rank_cache 读写失败：最多再自愈一次（下一拍重新建表），第二次失败即永久禁用。
+     * WARN 不带堆栈，完整堆栈只在 DEBUG —— 这段代码原本每天能写 276 万行日志。
+     */
+    private void handleRankCacheFailure(String operation, String puuid, Exception error) {
+        rankCacheReady = false;
+        rankCacheFailures++;
+        String rootCause = rootCauseSummary(error);
+        if (rankCacheFailures >= RANK_CACHE_MAX_FAILURES_BEFORE_DISABLE) {
+            rankCacheEnabled = false;
+            log.warn("Local cache rank_cache keeps failing; rank persistence disabled for this process "
+                            + "(operation={}, puuid={}, rootCause={})",
+                    operation,
+                    puuidPrefix(puuid),
+                    rootCause);
+        } else {
+            log.warn("Failed to {} rank in local cache; will retry rank_cache setup once (puuid={}, rootCause={})",
+                    operation,
+                    puuidPrefix(puuid),
+                    rootCause);
+        }
+        log.debug("rank_cache operation failure detail, operation={}, puuid={}", operation, puuidPrefix(puuid), error);
+        recoverIfCorrupt(error, "repository." + operation + "Rank");
     }
 
     private record CachedMatchRow(Long gameId, String rawJson) {

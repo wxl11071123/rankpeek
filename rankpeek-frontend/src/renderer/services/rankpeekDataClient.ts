@@ -2,11 +2,13 @@ import {
   RANKPEEK_LOCAL_SERVICE_BASE_URL,
   normalizeRankPeekLocalServiceBaseUrl
 } from './rankpeekLocalServiceClient.ts'
+import { backendBaseUrl } from '../api/backendUrl.ts'
 
 export const RANKPEEK_DATA_API_BASE_URL = RANKPEEK_LOCAL_SERVICE_BASE_URL
 export const RANKPEEK_DATA_DIAGNOSTICS_ENDPOINT = '/api/v1/system/identity'
 
-const RANKPEEK_DATA_UNAVAILABLE_MESSAGE = 'rankpeek local backend unavailable; confirm 127.0.0.1:8080 is running.'
+const RANKPEEK_DATA_UNAVAILABLE_MESSAGE =
+  'rankpeek local backend unavailable; confirm ' + backendBaseUrl() + ' is running.'
 
 export const normalizeRankPeekDataBaseUrl = normalizeRankPeekLocalServiceBaseUrl
 

@@ -242,6 +242,7 @@ import {
   isPostgameNavigationLogPhase
 } from '@/services/gamingSessionFlow'
 import { useI18n, type MessageKey } from '@/i18n'
+import { createVisibilityAwarePolling, type VisibilityAwarePolling } from '@/utils/visibilityAwarePolling'
 
 const { t } = useI18n()
 
@@ -264,7 +265,7 @@ const initialLoading = ref(false)
 const refreshing = ref(false)
 const lastError = ref('')
 const loading = computed(() => initialLoading.value || refreshing.value)
-let refreshInterval: ReturnType<typeof setInterval> | null = null
+let sessionPolling: VisibilityAwarePolling | null = null
 let unsubscribeGameflowPhase: (() => void) | null = null
 let unsubscribeCacheUpdate: (() => void) | null = null
 let unsubscribeLobby: (() => void) | null = null
@@ -276,6 +277,12 @@ let lobbyRequestId = 0
 let hasCompletedInitialSessionFetch = false
 const cacheUpdateRefreshDelay = 800
 const minCacheUpdateRefreshInterval = 2500
+/**
+ * 兜底轮询间隔：对局会话本来就有 WS 阶段事件 + 缓存更新事件实时刷新，
+ * 5 秒一次的兜底轮询和后端 5 秒 LCU 轮询叠加成三倍负载；放宽到 15 秒，
+ * 窗口不可见时暂停（事件到达仍会立刻刷新，显示的数据含义不变）。
+ */
+const SESSION_POLL_INTERVAL_MS = 15_000
 
 let retryCount = 0
 const maxRetries = 3
@@ -940,12 +947,24 @@ function scheduleCacheUpdateRefresh() {
   }, cacheUpdateRefreshDelay)
 }
 
+/** 启动对局会话的兜底轮询：同一时刻只保留一个定时器。 */
+function startSessionPolling() {
+  if (!sessionPolling) {
+    sessionPolling = createVisibilityAwarePolling(() => {
+      void fetchSessionData({ showLoading: false })
+    }, SESSION_POLL_INTERVAL_MS)
+  }
+  sessionPolling.start()
+}
+
+function stopSessionPolling() {
+  sessionPolling?.stop()
+  sessionPolling = null
+}
+
 function pauseRefresh() {
   isRefreshPaused.value = true
-  if (refreshInterval) {
-    clearInterval(refreshInterval)
-    refreshInterval = null
-  }
+  stopSessionPolling()
   if (autoResumeTimer) clearTimeout(autoResumeTimer)
   autoResumeTimer = setTimeout(() => {
     console.log('Auto-resuming session refresh')
@@ -962,14 +981,12 @@ function resumeRefresh() {
     autoResumeTimer = null
   }
   fetchSessionData({ showLoading: false })
-  if (!refreshInterval) {
-    refreshInterval = setInterval(() => fetchSessionData({ showLoading: false }), 5000)
-  }
+  startSessionPolling()
 }
 
 onMounted(() => {
   fetchSessionData()
-  refreshInterval = setInterval(() => fetchSessionData({ showLoading: false }), 5000)
+  startSessionPolling()
   unsubscribeGameflowPhase = listenGameflowPhase(handleGameflowPhaseChange)
   unsubscribeCacheUpdate = wsClient.onCacheUpdate((event: CacheUpdateEvent) => {
     if (isCacheUpdateRelevant(event)) {
@@ -1064,9 +1081,7 @@ function checkAndRetryFetch() {
 }
 
 onUnmounted(() => {
-  if (refreshInterval) {
-    clearInterval(refreshInterval)
-  }
+  stopSessionPolling()
   if (autoResumeTimer) {
     clearTimeout(autoResumeTimer)
   }

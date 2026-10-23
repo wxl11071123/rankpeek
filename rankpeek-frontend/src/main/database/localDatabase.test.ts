@@ -105,6 +105,54 @@ test('initializes database file and records migration version 1 once', () => {
   }
 })
 
+test('database connection uses WAL with relaxed synchronous mode and the retention index', () => {
+  const { database, cleanup } = createTempLocalDatabase()
+
+  try {
+    assert.equal(database.connection.pragma('journal_mode', { simple: true }), 'wal')
+    assert.equal(database.connection.pragma('synchronous', { simple: true }), 1)
+
+    const retentionIndex = database.connection
+      .prepare("SELECT name FROM sqlite_master WHERE type = 'index' AND name = 'idx_match_records_account_retention'")
+      .get() as { name: string } | undefined
+    assert.equal(retentionIndex?.name, 'idx_match_records_account_retention')
+  } finally {
+    cleanup()
+  }
+})
+
+test('AI memory exports iterate account records in cursor pages without losing order', () => {
+  const { database, cleanup } = createTempLocalDatabase()
+
+  try {
+    for (let index = 1; index <= 5; index += 1) {
+      database.aiAnalyses.saveAnalysisResult({
+        accountPuuid: 'test-puuid',
+        matchId: `HN1_${index}`,
+        analysisType: 'match_summary',
+        inputHash: `hash-${index}`,
+        outputJson: { summary: `Analysis ${index}` }
+      })
+    }
+
+    const batches: number[] = []
+    const hashes: string[] = []
+    for (const batch of database.aiAnalyses.iterateAnalysisResultsByAccount('test-puuid', 2)) {
+      batches.push(batch.length)
+      hashes.push(...batch.map(result => result.inputHash ?? ''))
+    }
+
+    assert.deepEqual(batches, [2, 2, 1])
+    assert.deepEqual(hashes, ['hash-5', 'hash-4', 'hash-3', 'hash-2', 'hash-1'])
+    assert.deepEqual(
+      database.aiAnalyses.exportMemory('test-puuid').records.map(result => result.inputHash),
+      hashes
+    )
+  } finally {
+    cleanup()
+  }
+})
+
 test('account repository upserts accounts and tracks a single last selected account', () => {
   const { database, cleanup } = createTempLocalDatabase()
 

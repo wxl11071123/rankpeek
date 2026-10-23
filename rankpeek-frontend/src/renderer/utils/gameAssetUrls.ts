@@ -1,9 +1,10 @@
 import bundledMetadataJson from '../data/metadata.json' with { type: 'json' }
+import { apiBaseUrl } from '../api/backendUrl.ts'
 
 const COMMUNITY_DRAGON_RAW = 'https://raw.communitydragon.org/latest'
 const COMMUNITY_DRAGON_GAME_DATA = `${COMMUNITY_DRAGON_RAW}/plugins/rcp-be-lol-game-data/global/default/v1`
 const COMMUNITY_DRAGON_MINIMAP_ICONS = `${COMMUNITY_DRAGON_RAW}/game/assets/ux/minimap/icons`
-const BACKEND_ASSET_BASE = 'http://127.0.0.1:8080/api/v1/asset'
+const BACKEND_ASSET_BASE = apiBaseUrl() + '/asset'
 const PUBLIC_GAME_ASSET_BASE = `${getViteBaseUrl()}game-assets`
 const ASSET_PLACEHOLDER_URL = `data:image/svg+xml,${encodeURIComponent(
   '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="10" fill="#2f3744"/><path d="M20 42h24L36 28l-6 8-4-5z" fill="#6f7b8d"/><circle cx="25" cy="23" r="4" fill="#8994a5"/></svg>'
@@ -178,6 +179,43 @@ let metadataOverlay: GameAssetMetadata = normalizeMetadata(EMPTY_METADATA)
 let metadata: GameAssetMetadata = normalizeMetadata(EMPTY_METADATA)
 const failedAssetUrls = new Set<string>()
 const fallbackChains = new Map<string, string[]>()
+
+/*
+ * 渲染期派生缓存。
+ *
+ * 下面这几个函数都是纯的（同样的输入永远同样的输出），但都很贵：
+ * normalizeRiotTooltipText 一次要跑 14 遍正则，里面还要 decodeHtmlEntities 再跑 8 遍；
+ * normalizeFailureUrl 要 new URL()。而 MatchHistoryCard 的模板写的是
+ * :details="getItemTooltipDetails(slot.itemId)!" —— 每张卡每个装备格子都会调一次，
+ * 20 张卡每次重渲染就是上百次。CPU 剖面里这个文件单独吃掉约 520ms 一次交互。
+ *
+ * ⚠️ 只缓存纯的这部分。getXxxTooltipDetails 的 iconUrl 依赖
+ * failedAssetUrls（哪些图加载失败了），那个会变，缓存住就不会回退了。
+ *
+ * 缓存生命周期跟 manifest/metadata 绑定：一重建就整体清空。
+ */
+const MAX_DERIVED_CACHE_ENTRIES = 4000
+const tooltipTextCache = new Map<string, string>()
+const htmlEntityCache = new Map<string, string>()
+const failureUrlCache = new Map<string, string>()
+const itemSectionsCache = new Map<string, { statLines: string[], sections: GameAssetTooltipSection[] }>()
+const assetCandidatesCache = new Map<string, string[]>()
+
+function rememberDerived<T>(cache: Map<string, T>, key: string, value: T): T {
+  if (cache.size >= MAX_DERIVED_CACHE_ENTRIES) {
+    cache.clear()
+  }
+  cache.set(key, value)
+  return value
+}
+
+function clearDerivedAssetCaches(): void {
+  tooltipTextCache.clear()
+  htmlEntityCache.clear()
+  failureUrlCache.clear()
+  itemSectionsCache.clear()
+  assetCandidatesCache.clear()
+}
 
 setGameAssetMetadata(bundledMetadataJson as Partial<GameAssetMetadata>)
 
@@ -377,6 +415,7 @@ export function resetGameAssetResolverForTest(): void {
   metadata = normalizeMetadata(EMPTY_METADATA)
   failedAssetUrls.clear()
   fallbackChains.clear()
+  clearDerivedAssetCaches()
 }
 
 export function setGameAssetManifestForTest(nextManifest: Partial<GameAssetManifest>): void {
@@ -419,6 +458,7 @@ function mergeGameAssetMetadataOverlay(nextMetadata: Partial<GameAssetMetadata>)
 
 function rebuildGameAssetMetadata(): void {
   metadata = mergeMetadata(bundledMetadata, metadataOverlay)
+  clearDerivedAssetCaches()
 }
 
 function getAssetDetails(kind: 'item' | 'perk' | 'augment', rawId?: number | null): GameAssetMetadataEntry | null {
@@ -824,7 +864,12 @@ export function normalizeRiotTooltipText(value: unknown): string {
     return ''
   }
 
-  return decodeHtmlEntities(value)
+  const cached = tooltipTextCache.get(value)
+  if (cached !== undefined) {
+    return cached
+  }
+
+  const normalized = decodeHtmlEntities(value)
     .replace(/\r\n?/g, '\n')
     .replace(/<br\s*\/?>/gi, '\n')
     .replace(/<\/(?:p|div|li|ul|ol|tr|table|maintext|stats|rules)>/gi, '\n')
@@ -837,6 +882,8 @@ export function normalizeRiotTooltipText(value: unknown): string {
     .replace(/ *\n+ */g, '\n')
     .replace(/\n{2,}/g, '\n')
     .trim()
+
+  return rememberDerived(tooltipTextCache, value, normalized)
 }
 
 function hasRawTooltipTrace(value: string): boolean {
@@ -848,7 +895,12 @@ function hasUnresolvedTemplateTrace(value: string): boolean {
 }
 
 function decodeHtmlEntities(value: string): string {
-  return value
+  const cached = htmlEntityCache.get(value)
+  if (cached !== undefined) {
+    return cached
+  }
+
+  const decoded = value
     .replace(/&nbsp;/gi, ' ')
     .replace(/&amp;/gi, '&')
     .replace(/&lt;/gi, '<')
@@ -857,14 +909,22 @@ function decodeHtmlEntities(value: string): string {
     .replace(/&#39;|&apos;/gi, "'")
     .replace(/&#x([0-9a-f]+);/gi, (_, hex: string) => String.fromCodePoint(Number.parseInt(hex, 16)))
     .replace(/&#(\d+);/g, (_, decimal: string) => String.fromCodePoint(Number.parseInt(decimal, 10)))
+
+  return rememberDerived(htmlEntityCache, value, decoded)
 }
 
 function buildAssetCandidates(kind: GameAssetKind, id: number): string[] {
-  return uniqueNonEmpty([
+  const key = `${kind}:${id}`
+  const cached = assetCandidatesCache.get(key)
+  if (cached !== undefined) {
+    return cached
+  }
+
+  return rememberDerived(assetCandidatesCache, key, uniqueNonEmpty([
     getManifestAssetUrl(kind, id),
     getBackendAssetUrl(kind, id),
     ...getRemoteAssetUrls(kind, id)
-  ])
+  ]))
 }
 
 function getManifestAssetUrl(kind: GameAssetKind, id: number): string {
@@ -1010,8 +1070,14 @@ function normalizeFailureUrl(url: string): string {
   if (typeof window === 'undefined' || !window.location?.href) {
     return url
   }
+
+  const cached = failureUrlCache.get(url)
+  if (cached !== undefined) {
+    return cached
+  }
+
   try {
-    return new URL(url, window.location.href).href
+    return rememberDerived(failureUrlCache, url, new URL(url, window.location.href).href)
   } catch {
     return url
   }

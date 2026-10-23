@@ -73,7 +73,7 @@ class NativeImageMetadataTest {
 
     /**
      * 手写 ObjectMapper 读写的本地状态与缓存：既不是 Controller 返回值、也不在 Spring 的 AOT 可达图里，
-     * 同样只能手写登记。漏了就是「静默不落盘」（贡献状态、海斗快照）或接口 500（AI 服务商列表）。
+     * 同样只能手写登记。漏了就是「静默不落盘」（海斗快照）或接口 500（AI 服务商列表）。
      */
     @Test
     void registersHandSerializedLocalStateRecords() throws Exception {
@@ -81,7 +81,6 @@ class NativeImageMetadataTest {
                 "src/main/resources/META-INF/native-image/reflect-config.json"));
 
         assertThat(reflectConfig)
-                .contains("io.rankpeek.hextech.HextechContributionService$State")
                 .contains("io.rankpeek.hextech.HextechSnapshot")
                 .contains("io.rankpeek.hextech.HextechAugmentRank")
                 .contains("io.rankpeek.hextech.HextechChampionRank")

@@ -4,7 +4,21 @@
     "skipLibCheck": true,
     "module": "ESNext",
     "moduleResolution": "bundler",
-    "allowSyntheticDefaultImports": true
+    "allowSyntheticDefaultImports": true,
+    "allowImportingTsExtensions": true,
+    "noEmit": true,
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "lib": ["ES2022", "DOM"],
+    "target": "ES2022"
   },
-  "include": ["vite.config*.mts", "src/main/**/*.ts", "src/preload/**/*.ts"]
+  // shared/ 和 renderer/types/ 是主进程与 preload 直接 import 的，不列进来会报一屏 TS6307
+  "include": [
+    "vite.config*.mts",
+    "src/main/**/*.ts",
+    "src/preload/**/*.ts",
+    "src/shared/**/*.ts",
+    "src/renderer/types/**/*.ts"
+  ]
 }

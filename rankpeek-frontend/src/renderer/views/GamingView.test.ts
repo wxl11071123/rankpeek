@@ -252,7 +252,11 @@ test('background polling and retries stay quiet instead of showing global loadin
   const watcherBlock = source.match(/watch\(\(\) => sessionData\.value\.phase,[\s\S]*?\n\}\)/)?.[0] || ''
   const retryFunction = source.match(/function checkAndRetryFetch\(\) \{[\s\S]*?\n\}/)?.[0] || ''
 
-  assert.match(mountBlock, /refreshInterval = setInterval\(\(\) => fetchSessionData\(\{ showLoading: false \}\), 5000\)/)
+  // 兜底轮询改由 visibility-aware 工具接管：15 秒一次、窗口不可见时暂停、同一时刻只有一个定时器
+  assert.match(mountBlock, /startSessionPolling\(\)/)
+  assert.match(source, /const SESSION_POLL_INTERVAL_MS = 15_000/)
+  assert.match(source, /import \{ createVisibilityAwarePolling, type VisibilityAwarePolling \} from '@\/utils\/visibilityAwarePolling'/)
+  assert.match(source, /function startSessionPolling\(\) \{[\s\S]*createVisibilityAwarePolling\([\s\S]*fetchSessionData\(\{ showLoading: false \}\)[\s\S]*sessionPolling\.start\(\)/)
   assert.match(watcherBlock, /if \(!hasActiveSession\.value\) \{[\s\S]*return[\s\S]*\}/)
   assert.match(watcherBlock, /fetchSessionData\(\{ showLoading: false \}\)/)
   assert.match(retryFunction, /if \(!hasActiveSession\.value\) return/)

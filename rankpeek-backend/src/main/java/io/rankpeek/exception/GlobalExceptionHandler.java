@@ -122,10 +122,22 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(Exception.class)
     @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
     public ApiResponse<Void> handleException(Exception e) {
-        if (e instanceof RuntimeException) {
-            log.error("运行时异常：", e);
+        /*
+         * **完整堆栈只进 DEBUG。**
+         *
+         * 上游抖动（SGP 503、LCU 未启动、网络重试）都会走到这里，而且**每次重试都来一次**：
+         * 实测本机 60 秒的段位轮询就带出 112 行堆栈帧（占这段时间新增日志的 61%），
+         * 线上一天的日志里 82% 是这些帧 —— 真正有用的那一行被埋在中间。
+         * 需要完整堆栈时用环境变量 RANKPEEK_LOG_LEVEL=DEBUG 打开（application.yml 已做成可配）。
+         */
+        if (log.isDebugEnabled()) {
+            if (e instanceof RuntimeException) {
+                log.error("运行时异常：", e);
+            } else {
+                log.error("服务器内部错误：", e);
+            }
         } else {
-            log.error("服务器内部错误：", e);
+            log.error("请求处理失败：{} - {}", e.getClass().getSimpleName(), e.getMessage());
         }
         return ApiResponse.error(500, "服务器内部错误：" + e.getMessage());
     }

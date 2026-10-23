@@ -80,7 +80,10 @@ test('match history card exposes inline detail expanded state and chevron afford
 
   assert.match(source, /expanded\?: boolean/)
   assert.match(source, /expanded: false/)
-  assert.match(source, /:class="\{\s*remake: isRemake,\s*win: !isRemake && isWin,\s*loss: !isRemake && !isWin,\s*expanded\s*\}"/)
+  assert.match(source, /spotlight\?: boolean/)
+  assert.match(source, /spotlight: false/)
+  assert.match(source, /\.match-history-card\.spotlight \{/)
+  assert.match(source, /:class="\{\s*remake: isRemake,\s*win: !isRemake && isWin,\s*loss: !isRemake && !isWin,\s*expanded,\s*spotlight\s*\}"/)
   assert.doesNotMatch(source, /:class="\{ win: isWin, loss: !isWin, expanded \}"/)
   assert.match(source, /function handleCardClick\(event: MouseEvent\): void \{/)
   assert.match(source, /isInteractiveCardClickTarget\(event\.target\)/)
@@ -152,7 +155,7 @@ test('match history card renders remake result state without win or loss colorin
   assert.match(source, /import \{ isRemakeMatch \} from '@\/utils\/matchHistorySampling'/)
   assert.match(source, /const isRemake = computed\(\(\) => isRemakeMatch\(props\.match\)\)/)
   assert.match(source, /const resultText = computed\(\(\) =>\s*isRemake\.value\s*\?\s*'重开'\s*:\s*isWin\.value\s*\?\s*t\('common\.win'\)\s*:\s*t\('common\.loss'\)\s*\)/)
-  assert.match(source, /:class="\{\s*remake: isRemake,\s*win: !isRemake && isWin,\s*loss: !isRemake && !isWin,\s*expanded\s*\}"/)
+  assert.match(source, /:class="\{\s*remake: isRemake,\s*win: !isRemake && isWin,\s*loss: !isRemake && !isWin,\s*expanded,\s*spotlight\s*\}"/)
   // 左侧装饰竖条已移除：胜负改用整块色面表达
   assert.doesNotMatch(source, /result-rail/)
   assert.match(source, /\.match-history-card\.win\s*\{\s*background: var\(--card-bg-win\);\s*\}/)

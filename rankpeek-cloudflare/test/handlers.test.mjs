@@ -26,6 +26,17 @@ class FakeStatement {
       this.db.feedbackRows.push(this.params)
       return { success: true }
     }
+    if (this.sql.includes('insert into download_hits')) {
+      const [day, kind, file] = this.params
+      const key = day + '|' + kind + '|' + file
+      const row = this.db.downloadHits.get(key)
+      if (row) {
+        row.hits += 1
+      } else {
+        this.db.downloadHits.set(key, { day, kind, file, hits: 1 })
+      }
+      return { success: true }
+    }
     if (this.sql.includes('insert into announcements')) {
       const [
         id,
@@ -40,6 +51,7 @@ class FakeStatement {
         channels,
         startsAt,
         endsAt,
+        display,
         enabled,
         createdAt,
         updatedAt
@@ -57,6 +69,7 @@ class FakeStatement {
         channels,
         starts_at: startsAt,
         ends_at: endsAt,
+        display,
         enabled,
         created_at: createdAt,
         updated_at: updatedAt
@@ -118,6 +131,7 @@ class FakeD1 {
   constructor() {
     this.feedbackRows = []
     this.announcements = []
+    this.downloadHits = new Map()
     this.recentFeedbackCount = 0
   }
 
@@ -568,7 +582,55 @@ class FakeR2Bucket {
 
 const PAYLOAD = new TextEncoder().encode('0123456789abcdefghij')
 const FULL_BODY = '0123456789abcdefghij'
-const downloadEnv = () => ({ DOWNLOADS: new FakeR2Bucket({ 'pkg.exe': PAYLOAD }) })
+const downloadEnv = () => ({
+  DOWNLOADS: new FakeR2Bucket({ 'pkg.exe': PAYLOAD, 'latest.yml': PAYLOAD }),
+  DB: new FakeD1()
+})
+
+test('the update manifest is never cached, installers still are', async () => {
+  const env = downloadEnv()
+
+  const manifest = await handleRequest(new Request('https://api.rankpeek.cn/download/latest.yml'), env)
+  // 撤回一个版本时必须立刻生效，所以清单不能带 max-age
+  assert.match(manifest.headers.get('cache-control'), /no-cache/)
+  assert.doesNotMatch(manifest.headers.get('cache-control'), /max-age/)
+
+  const installer = await handleRequest(new Request('https://api.rankpeek.cn/download/pkg.exe'), env)
+  assert.match(installer.headers.get('cache-control'), /max-age=86400/)
+})
+
+test('downloads are counted by request kind, not mixed into one number', async () => {
+  const env = downloadEnv()
+  const get = (path, headers) => handleRequest(
+    new Request('https://api.rankpeek.cn/download/' + path, headers ? { headers } : undefined),
+    env
+  )
+
+  await get('latest.yml')
+  await get('latest.yml')
+  await get('pkg.exe')
+  await get('pkg.exe', { range: 'bytes=0-9' })
+  await get('nope.exe') // 404：不该被算成一次下载
+
+  const rows = [...env.DB.downloadHits.values()]
+    .map(row => row.kind + ':' + row.file + ':' + row.hits)
+    .sort()
+  // latest.yml 的次数≈应用启动次数；无 Range 的 exe≈真实下载；带 Range 的是多线程分片
+  assert.deepEqual(rows, [
+    'installer:pkg.exe:1',
+    'installer_range:pkg.exe:1',
+    'update_check:latest.yml:2'
+  ])
+})
+
+test('a failing download counter never breaks the download itself', async () => {
+  const env = downloadEnv()
+  env.DB = { prepare() { throw new Error('D1 is down') } }
+
+  const response = await handleRequest(new Request('https://api.rankpeek.cn/download/pkg.exe'), env)
+  assert.equal(response.status, 200)
+  assert.equal(await response.text(), FULL_BODY)
+})
 
 test('download serves the whole file and advertises range support', async () => {
   const response = await handleRequest(new Request('https://api.rankpeek.cn/download/pkg.exe'), downloadEnv())

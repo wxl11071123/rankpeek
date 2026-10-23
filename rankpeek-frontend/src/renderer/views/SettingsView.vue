@@ -227,6 +227,23 @@ if (window.electronAPI) {
     })
 }
 
+/**
+ * 「安装并重启」：没下过就先下，下完直接装。
+ *
+ * <p>按钮在「发现新版本」之后就一直用这一个，下载进度直接显示在按钮文字上，
+ * 用户不需要先点「下载」再点「安装」两下。
+ */
+async function handleInstallUpdate(): Promise<void> {
+  if (updateDownloadState.value !== 'downloaded') {
+    await downloadAppUpdate()
+  }
+  if (updateDownloadState.value === 'downloaded') {
+    installAppUpdate()
+    return
+  }
+  updateCheckResult.value = '下载失败，请稍后再试'
+}
+
 async function handleCheckUpdate(): Promise<void> {
   updateCheckResult.value = ''
   const outcome = await checkForAppUpdate()
@@ -771,35 +788,18 @@ function closeSponsorModal() {
         <span v-if="updateCheckResult" class="update-result">{{ updateCheckResult }}</span>
 
         <template v-if="updateDownloadState === 'downloading'">
-          <span class="update-progress-text">下载中 {{ updateDownloadPercent }}%</span>
+          <span class="update-progress-text">正在下载更新</span>
           <progress class="update-progress" :value="updateDownloadPercent" max="100" />
         </template>
 
-        <button
-          v-else-if="updateDownloadState === 'downloaded'"
-          class="page-header-update-button"
-          type="button"
-          @click="installAppUpdate"
-        >
-          安装并重启
-        </button>
-
-        <button
-          v-else-if="updateDownloadState === 'error'"
-          class="page-header-update-button"
-          type="button"
-          @click="downloadAppUpdate"
-        >
-          下载失败，重试
-        </button>
-
+        <!-- 发现新版本之后就只有这一个按钮：点它先下载（进度显示在按钮上），下完自动安装并重启 -->
         <button
           v-else-if="updateAvailable"
           class="page-header-update-button"
           type="button"
-          @click="downloadAppUpdate"
+          @click="handleInstallUpdate"
         >
-          下载更新 v{{ updateAvailable.version }}
+          {{ updateDownloadState === 'error' ? '重试' : '安装并重启' }}
         </button>
 
         <button

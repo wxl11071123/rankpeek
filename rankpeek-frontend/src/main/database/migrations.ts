@@ -150,6 +150,18 @@ const migrations: Migration[] = [
            OR output_json LIKE '%RankPeek mock stream started%';
       `)
     }
+  },
+  {
+    version: 5,
+    name: '5_match_records_account_retention_index',
+    up(connection) {
+      // 保留策略按「每个账号最新的 200 场」裁剪：表达式索引让 retention 直接按序号取，
+      // 不再对全表做窗口函数排序（大库启动时的一次性全表排序很贵）。
+      connection.exec(`
+        CREATE INDEX IF NOT EXISTS idx_match_records_account_retention
+          ON match_records(account_puuid, COALESCE(game_creation, 0) DESC, id DESC);
+      `)
+    }
   }
 ]
 

@@ -18,6 +18,17 @@ test('backend temp dir is passed by env, never as a -D argv', () => {
   assert.match(spawnMatch[0], /TMP:\s*backendTmpDir/)
 })
 
+test('backend auto-restart never fires for startup failures', () => {
+  const source = readFileSync(new URL('./main.ts', import.meta.url), 'utf8')
+  const fn = source.match(/function maybeRestartBackend\([\s\S]*?\n\}/)
+
+  assert.ok(fn, 'maybeRestartBackend should exist')
+  // 回归：重复启动时端口被另一个 RankPeek 占着 -> 后端起不来 -> 这条以前会白重试 5 次。
+  // 启动阶段失败不是崩溃，交给 startBackend 的失败分支处理。
+  assert.match(fn[0], /if \(!backendStartupCompleted\) \{/)
+  assert.match(source, /backendStartupCompleted = true/)
+})
+
 test('startup splash is only topmost while it is first shown', () => {
   const source = readFileSync(new URL('./main.ts', import.meta.url), 'utf8')
   const createSplashMatch = source.match(/function createSplashWindow\(\) \{[\s\S]*?\n\}/)

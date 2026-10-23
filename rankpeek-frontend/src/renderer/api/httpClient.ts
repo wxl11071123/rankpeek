@@ -16,8 +16,6 @@ import type {
   HextechAugmentDefinition,
   HextechChampionDetail,
   HextechChampionRank,
-  HextechContributionPreview,
-  HextechContributionStatus,
   HextechOverlayData,
   HextechSelfDataSummary,
   HextechDataPackageStatus,
@@ -35,6 +33,7 @@ import type {
   WinRate
 } from '@/types/api'
 import axios, { AxiosError, type AxiosInstance, type AxiosRequestConfig } from 'axios'
+import { apiBaseUrl } from './backendUrl.ts'
 
 declare module 'axios' {
   interface AxiosRequestConfig {
@@ -42,7 +41,13 @@ declare module 'axios' {
   }
 }
 
-export const API_BASE_URL = 'http://127.0.0.1:8080/api/v1'
+/**
+ * 后端 API 前缀。
+ *
+ * **模块级常量在渲染层加载时求值** —— 那时 preload 已经把主进程挑好的端口放进
+ * `window.electronAPI.backendPort` 了，所以这里同步取是安全的。取不到退回 8080。
+ */
+export const API_BASE_URL = apiBaseUrl()
 
 class ApiError extends Error {
   code: number
@@ -384,27 +389,7 @@ class ApiClient {
     )
   }
 
-  /** 海斗匿名数据贡献状态（是否已同意 / 待上传局数 / 上次结果） */
-  async getHextechContribution(): Promise<HextechContributionStatus> {
-    return this.get<HextechContributionStatus>('/hextech/contribution')
-  }
-
-  /** 同意或撤回同意贡献海斗匿名数据 */
-  async setHextechContributionEnabled(enabled: boolean): Promise<HextechContributionStatus> {
-    return this.post<HextechContributionStatus>('/hextech/contribution/enabled', undefined, { enabled })
-  }
-
-  /** 上传前给玩家看的字段说明与示例 */
-  async getHextechContributionPreview(): Promise<HextechContributionPreview> {
-    return this.get<HextechContributionPreview>('/hextech/contribution/preview')
-  }
-
-  /** 立即上传待贡献的对局 */
-  async uploadHextechContribution(): Promise<HextechContributionStatus> {
-    return this.post<HextechContributionStatus>('/hextech/contribution/upload')
-  }
-
-  /** 自建层（玩家贡献）数据状态 */
+  /** 自建层数据状态 */
   async getHextechSelfData(): Promise<HextechSelfDataSummary> {
     return this.get<HextechSelfDataSummary>('/hextech/self-data')
   }

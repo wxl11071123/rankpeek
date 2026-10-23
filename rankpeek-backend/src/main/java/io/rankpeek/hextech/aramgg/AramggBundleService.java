@@ -3,7 +3,6 @@ package io.rankpeek.hextech.aramgg;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.rankpeek.config.LocalDataPathService;
-import io.rankpeek.hextech.HextechContributionService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
@@ -222,19 +221,42 @@ public class AramggBundleService {
 
             state = State.DOWNLOADING;
             message = "正在下载数据包 " + manifest.version();
-            byte[] raw = fetchBytes(bundleBaseUrl + "/" + manifest.file());
+
+            /*
+             * 下载 + 校验，失败就换一个边缘节点重试。
+             *
+             * 第一发用原始 URL（能吃到 CDN 缓存）。后面几发加一个随机 query：
+             * CDN 的缓存键包含 query，所以这会强制回源，等于换一个边缘节点要。
+             *
+             * 为什么需要这个：实测同一个 URL 在不同边缘节点上会拿到**字节数一样、
+             * sha256 不同**的副本（差异只在 gzip 头的 MTIME，说明中间被重新压过）。
+             * 单纯重试同一 URL 会一直撞到同一份坏缓存，必须换节点。
+             */
+            byte[] raw = null;
+            String failure = null;
+            for (int attempt = 1; attempt <= BUNDLE_DOWNLOAD_ATTEMPTS; attempt++) {
+                String url = bundleBaseUrl + "/" + manifest.file()
+                        + (attempt == 1 ? "" : "?cb=" + Long.toHexString(ThreadLocalRandom.current().nextLong()));
+                byte[] candidate = fetchBytes(url);
+                if (candidate == null) {
+                    failure = "下载数据包失败（" + manifest.file() + "）";
+                    continue;
+                }
+                if (manifest.bytes() > 0 && candidate.length != manifest.bytes()) {
+                    failure = "数据包大小不符：期望 " + manifest.bytes() + " 字节，实际 " + candidate.length;
+                    continue;
+                }
+                if (manifest.sha256() != null && !manifest.sha256().isBlank()
+                        && !manifest.sha256().equalsIgnoreCase(sha256(candidate))) {
+                    failure = "数据包 sha256 校验失败";
+                    log.warn("数据包校验失败，重试 {}/{}：{}", attempt, BUNDLE_DOWNLOAD_ATTEMPTS, manifest.file());
+                    continue;
+                }
+                raw = candidate;
+                break;
+            }
             if (raw == null) {
-                markFailure("下载数据包失败（" + manifest.file() + "）");
-                return summary();
-            }
-            if (manifest.bytes() > 0 && raw.length != manifest.bytes()) {
-                markFailure("数据包大小不符：期望 " + manifest.bytes() + " 字节，实际 " + raw.length);
-                return summary();
-            }
-            String actualSha = sha256(raw);
-            if (manifest.sha256() != null && !manifest.sha256().isBlank()
-                    && !manifest.sha256().equalsIgnoreCase(actualSha)) {
-                markFailure("数据包 sha256 校验失败");
+                markFailure(failure != null ? failure : "下载数据包失败（" + manifest.file() + "）");
                 return summary();
             }
 
@@ -373,6 +395,13 @@ public class AramggBundleService {
         Files.writeString(staging.resolve("global-stats.json"),
                 objectMapper.writeValueAsString(globalStats), StandardCharsets.UTF_8);
         Files.writeString(staging.resolve("data-version.txt"), version, StandardCharsets.UTF_8);
+        // 英雄榜（本轮新增）：包里带 champions 就落地，老包没有就保留已有文件
+        JsonNode champions = root.path("champions");
+        boolean hasChampions = champions.isObject() && !champions.isEmpty();
+        if (hasChampions) {
+            Files.writeString(staging.resolve("champions.json"),
+                    objectMapper.writeValueAsString(champions), StandardCharsets.UTF_8);
+        }
 
         Set<String> written = new LinkedHashSet<>();
         JsonNode matrices = root.path("matrices");
@@ -394,6 +423,9 @@ public class AramggBundleService {
         moveInto(staging.resolve("definitions.json"), base.resolve("definitions.json"));
         moveInto(staging.resolve("global-stats.json"), base.resolve("global-stats.json"));
         moveInto(staging.resolve("data-version.txt"), base.resolve("data-version.txt"));
+        if (hasChampions) {
+            moveInto(staging.resolve("champions.json"), base.resolve("champions.json"));
+        }
         for (String name : written) {
             moveInto(staging.resolve("matrix").resolve(name), liveMatrix.resolve(name));
         }
@@ -444,6 +476,9 @@ public class AramggBundleService {
         }
     }
 
+    /** 下载数据包的重试次数：CDN 边缘节点偶尔会缓存到被重新压缩过的副本。 */
+    private static final int BUNDLE_DOWNLOAD_ATTEMPTS = 4;
+
     private JsonNode fetchJson(String url) {
         byte[] body = fetchBytes(url);
         if (body == null) {
@@ -459,10 +494,19 @@ public class AramggBundleService {
 
     private byte[] fetchBytes(String url) {
         try {
+            /*
+             * 这里**不能**发 Accept-Encoding: gzip。
+             *
+             * 数据包本身就是 .json.gz。一旦请求声明接受 gzip，Cloudflare 会把
+             * 「已经是 gzip 的响应」再压一遍 —— gzip 头里的 MTIME 被改写，
+             * 于是**字节数一模一样、sha256 却完全不同**（实测只差第 5~7 个字节），
+             * 校验必然失败，而且 100% 复现，所有客户端都拿不到新数据包。
+             *
+             * manifest.json 才 349 字节，不压缩也无所谓。
+             */
             HttpRequest request = HttpRequest.newBuilder(URI.create(url))
                     .timeout(timeout)
-                    .header("Accept-Encoding", "gzip")
-                    .header("User-Agent", "RankPeek/" + HextechContributionService.APP_VERSION)
+                    .header("User-Agent", "RankPeek/" + HextechEndpoints.APP_VERSION)
                     .GET()
                     .build();
             HttpResponse<byte[]> response = httpClient.send(request, HttpResponse.BodyHandlers.ofByteArray());

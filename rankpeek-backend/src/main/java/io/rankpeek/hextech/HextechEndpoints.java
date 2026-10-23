@@ -16,14 +16,18 @@ import java.util.Properties;
  */
 public final class HextechEndpoints {
 
-    /** 匿名数据上传目标。 */
-    public static final String INGEST_URL = "hextech.ingest-url";
-    /** 服务端下发的上传策略。 */
-    public static final String POLICY_URL = "hextech.policy-url";
     /** 自建层数据分发地址（version.json + {dataVersion}/matrix.json）。 */
     public static final String DATA_BASE_URL = "hextech.data-base-url";
     /** aramgg 数据包地址。 */
     public static final String ARAMGG_BUNDLE_BASE_URL = "hextech.aramgg.bundle-base-url";
+
+    /**
+     * 出站请求的 User-Agent 版本号。
+     *
+     * <p>原来挂在 {@code HextechContributionService} 上 —— 那个服务随「匿名数据贡献」一起删掉了
+     * （2026-10-14 停用该功能），常量挪到这里，免得两个无关的服务被一个已删除的类牵着。
+     */
+    public static final String APP_VERSION = "1.3.0";
 
     static final String RESOURCE = "endpoints.properties";
 

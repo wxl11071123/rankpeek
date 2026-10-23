@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head><meta charset="utf-8" /><title>TAB IPC 冒烟</title></head>
+  <body>
+    <p>这个页面只做一件事：用真的 preload 订阅 hextech-overlay:tab，把收到的状态回传给主进程。</p>
+    <script>
+      const api = window.electronAPI
+      if (!api || typeof api.onHextechTabState !== 'function') {
+        if (api && api.hextechOverlayDebugLog) api.hextechOverlayDebugLog('TABSTATE MISSING')
+      } else {
+        api.onHextechTabState((state) => {
+          api.hextechOverlayDebugLog('TABSTATE ' + JSON.stringify(state))
+        })
+        api.hextechOverlayDebugLog('TABSTATE READY')
+      }
+    </script>
+  </body>
+</html>

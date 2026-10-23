@@ -26,8 +26,8 @@ export interface ElectronAPI {
   openOpggWindow: (query?: OpggChampionQuery) => Promise<ElectronOperationResult<{ opened: boolean }>>
   openExternal: (url: string) => Promise<OpenExternalResult>
   getVersion: () => Promise<string>
-  checkUpdate: () => Promise<{ version: string; url: string } | null>
-  downloadUpdate: (url: string) => Promise<string>
+  checkUpdate: () => Promise<{ version: string; url: string; mirrors?: string[] } | null>
+  downloadUpdate: (urls: string | string[]) => Promise<string>
   installUpdate: (filePath: string) => Promise<void>
   onDownloadProgress: (cb: (p: { downloaded: number; total: number; percent: number }) => void) => () => void
   getLogs: () => Promise<Record<string, string>>
@@ -42,21 +42,33 @@ export interface ElectronAPI {
   toggleHextechOverlay: (mode: HextechOverlayMode) => Promise<HextechOverlaySwitchState>
   setHextechOverlayAutoOpen: (enabled: boolean) => Promise<HextechOverlaySwitchState>
   setHextechOverlayStripActive: (active: boolean) => Promise<boolean>
-  hextechOverlayDebugLog: (message: string) => Promise<boolean>
-  captureOverlayProof: () => Promise<boolean>
-  getHextechCaptureSource: () => Promise<{ id: string; screenWidth: number; screenHeight: number } | null>
-  recognizeAugmentCrops: (payload: {
-    crops: Array<{ width: number; height: number; data: Uint8Array }>
-    screenWidth: number
-    screenHeight: number
-  }) => Promise<{
+  setHextechOverlayHoverArmed: (armed: boolean) => Promise<boolean>
+  setHextechOverlayHitRects: (rects: number[][]) => Promise<boolean>
+  /** TAB 态订阅（进程内只读轮询 VK_TAB，不抢占 TAB）；available=false 表示非管理员、TAB 唤出不可用。 */
+  onHextechTabState: (callback: (state: { held: boolean; available: boolean }) => void) => () => void
+  /** 主动拉一次 TAB 唤出是否可用（推送可能早于渲染层订阅）。 */
+  getHextechTabAvailable: () => Promise<{ available: boolean }>
+  /** 游戏是不是跑在主显示器上；onPrimary=null 表示游戏没在跑（不提示）。 */
+  getHextechGameOnPrimary: () => Promise<{ onPrimary: boolean | null }>
+  hextechComboPanel: (payload: unknown) => Promise<{
     available: boolean
-    texts: string[]
-    textsBySlot?: string[][]
+    estimates: Array<{ winRate: number | null; samples: number; level: string; confident: boolean }>
+    items: Array<{ itemId: number; winRate: number; samples: number; bonus: number; confident: boolean; pickRate: number; score: number }>
+    /** 组合装备推荐：叠上"已选强化 × 装备"之后的出装（3 件）。 */
+    comboItems: Array<{ itemId: number; winRate: number; samples: number; bonus: number; confident: boolean; pickRate: number; score: number }>
     message?: string
-    elapsedMs: number
-    timing?: { captureMs: number; ocrMs: number; cached: boolean }
   }>
+  diagCompare: () => Promise<Record<string, unknown>>
+  diagNudgeStrip: () => Promise<Record<string, unknown>>
+  diagCaptureStrip: () => Promise<Record<string, unknown>>
+  hextechGameLevel: () => Promise<{ level: number | null }>
+  /** 游戏进程的一次启动身份；只用于隔离局内记录。 */
+  hextechGameSession: () => Promise<string | null>
+  reportHextechPanelHeight: (height: number) => void
+  publishHextechStripSlots: (payload: unknown) => void
+  onHextechStripSlots: (callback: (payload: unknown) => void) => () => void
+  hextechComboStatus: () => Promise<Record<string, unknown>>
+  hextechOverlayDebugLog: (message: string) => Promise<boolean>
   database: LocalDatabaseAPI
 }
 

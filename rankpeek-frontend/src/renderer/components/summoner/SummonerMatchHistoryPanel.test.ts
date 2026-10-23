@@ -269,3 +269,139 @@ test('match history cards expose saved postgame AI reports and open match id dee
   assert.doesNotMatch(findOpenFunction, /appendUniqueMatches\(\[cachedMatch\], matchHistory\.value\)/)
   assert.match(source, /router\.replace\(\{ name: 'MatchHistory', query: nextQuery \}\)/)
 })
+
+test('点击战绩：先收旧的，平滑滚到顶，最后展开', () => {
+  const source = readFileSync(new URL('./SummonerMatchHistoryPanel.vue', import.meta.url), 'utf8')
+  const toggleFunction = source.match(/async function toggleInlineDetail\(match: MatchHistory\) \{[\s\S]*?\n\}/)?.[0] || ''
+
+  // 同一张卡片再点一次仍然只是收起
+  assert.match(toggleFunction, /if \(expandedGameId\.value === match\.gameId\) \{[\s\S]*collapseInlineDetail\(\)[\s\S]*return/)
+
+  // 三步顺序必须固定：收旧 → 滚到顶 → 展开
+  const collapseIndex = toggleFunction.indexOf('collapseInlineDetail()')
+  const scrollIndex = toggleFunction.indexOf('scrollMatchListItemToTop(match.gameId)')
+  const openIndex = toggleFunction.indexOf('await openInlineDetail(match)')
+
+  assert.notEqual(collapseIndex, -1, '缺少：收起上一条')
+  assert.notEqual(scrollIndex, -1, '缺少：滚动到顶部')
+  assert.notEqual(openIndex, -1, '缺少：展开这条')
+  assert.ok(collapseIndex < scrollIndex, '收起旧的那条必须早于滚动')
+  assert.ok(scrollIndex < openIndex, '滚动必须早于展开')
+
+  // 收起 + 滑行：同时开始、同时结束（Promise.all），不能一前一后
+  assert.match(toggleFunction, /await Promise\.all\(\[\s*\n\s*waitForDetailCollapse\(\),\s*\n\s*scrollMatchListItemToTop\(match\.gameId, collapseShift\)/)
+  // 同时进行时收起会把目标往上带，必须先量出补偿量
+  assert.match(toggleFunction, /const collapseShift = measureCollapseShift\(match\)/)
+
+  // 收起必须有动画 —— 瞬间收完看着就是「闪现上去」，没有过程
+  const leaveHook = source.match(/function leaveInlineDetail\(el: Element\): void \{[\s\S]*?\n\}/)?.[0] || ''
+  assert.match(leaveHook, /DETAIL_COLLAPSE_MS/)
+  assert.doesNotMatch(leaveHook, /transition = 'none'/)
+
+  /*
+   * 收起、滑行、展开必须是同一个时长。
+   * 速度不一致时眼睛会把它们读成几段互相打架的运动，一致了才像一个动作。
+   * 这条断言就是把这个约束焊死。
+   */
+  assert.match(source, /const MOTION_DURATION_MS = \d+/)
+  assert.match(source, /const DETAIL_COLLAPSE_MS = MOTION_DURATION_MS/)
+  assert.match(source, /const DETAIL_EXPAND_MS = MOTION_DURATION_MS/)
+  assert.match(source, /const MATCH_LIST_SCROLL_DURATION_MS = MOTION_DURATION_MS/)
+
+  // SGP 请求要在**点击那一刻**发出去，不能等滑行到位才开始等网络 ——
+  // 380ms 的滑行正好能盖住一次往返
+  assert.match(toggleFunction, /primeGameDetailRequest\(match\.gameId\)/)
+  const primeIndex = toggleFunction.indexOf('primeGameDetailRequest(match.gameId)')
+  assert.ok(primeIndex !== -1 && primeIndex < scrollIndex, 'SGP 请求必须早于滚动')
+
+  // 预热过的请求要被复用，不能重复发一次
+  const openDetailFn = source.match(/async function openInlineDetail\(match: MatchHistory\) \{[\s\S]*?\n\}/)?.[0] || ''
+  assert.match(openDetailFn, /await requestGameDetail\(match\.gameId\)/)
+  assert.doesNotMatch(openDetailFn, /apiClient\.getGameDetail\(/)
+
+  // 平滑滚动的全程要高亮被点的那条，给眼睛一个落点
+  assert.match(toggleFunction, /scrollSpotlightGameId\.value = match\.gameId[\s\S]*await scrollMatchListItemToTop/)
+
+  // 滚动自己用 rAF 驱动；不能用原生 scrollIntoView({behavior:'smooth'})
+  const animate = source.match(/function animateScrollerTo\([\s\S]*?\n\}/)?.[0] || ''
+  assert.match(animate, /requestAnimationFrame/)
+  assert.doesNotMatch(animate, /scrollIntoView/)
+  // easeInOutCubic 的公式本体：两头慢中间快。纯 easeOut 一上来就窜出去，短距离下像瞬移
+  assert.match(animate, /1 - Math\.pow\(-2 \* progress \+ 2, 3\) \/ 2/)
+
+  // 帧循环里绝对不能读布局：每帧 getBoundingClientRect 就是 layout thrashing，
+  // 帧会碎，而且目标每帧变会让画面来回窜（走一点→弹回去→再走完）
+  const stepBody = animate.slice(animate.indexOf('const step = (now: number)'))
+  assert.notEqual(stepBody, '', '缺少帧循环')
+  assert.doesNotMatch(stepBody, /getBoundingClientRect|scrollHeight|clientHeight|measureListItemTop/)
+  // 首帧时间戳可能早于 startedAt，必须钳住，否则第一帧会往回弹
+  assert.match(stepBody, /Math\.max\(0, \(now - startedAt\)/)
+
+  // 目标只算一次，而且刻意**不夹**可滚范围：
+  // 夹住就必然到不了顶，就得补第二次，那第二次位移就是用户看到的「顿一下」
+  const measure = source.match(/function measureListItemTop\([\s\S]*?\n\}/)?.[0] || ''
+  assert.match(measure, /Math\.max\(0, raw\)/)
+  assert.doesNotMatch(measure, /Math\.min\(/)
+
+  // 只能有一段滚动动画。以前这里是「主滚动 + 落位校正」两段，
+  // 中间那次布局测量就是那一下停顿。
+  const toTop = source.match(/async function scrollMatchListItemToTop\(gameId: number, collapseShiftPx = 0\): Promise<void> \{[\s\S]*?\n\}/)?.[0] || ''
+  assert.equal((toTop.match(/animateScrollerTo\(/g) || []).length, 1, '只能有一段滚动动画')
+
+  // 底部留白：没有它，列表末尾那几条永远够不到顶部，就又要补第二次
+  assert.match(source, /\.match-list \{[\s\S]*padding-bottom: calc\(100vh - 180px\)/)
+})
+
+test('详情高度跟着内容走并封顶，展开/收起由 JS 钩子驱动', () => {
+  const panel = readFileSync(new URL('./SummonerMatchHistoryPanel.vue', import.meta.url), 'utf8')
+  const detail = readFileSync(new URL('../match-history/MatchHistoryInlineDetail.vue', import.meta.url), 'utf8')
+  const card = readFileSync(new URL('../match-history/MatchHistoryCard.vue', import.meta.url), 'utf8')
+
+  // 封顶而不是写死高度：重开局只有 1 个玩家时不会被撑出一大片空白
+  assert.match(detail, /\.inline-match-detail \{[\s\S]*max-height: var\(--rp-inline-detail-max-height, 572px\)/)
+  // 被 max-height 截住的内容在 body 里内部滚动
+  assert.match(detail, /\.inline-detail-body \{[\s\S]*overflow-y: auto/)
+
+  // 展开/收起：Transition 钩子里按实测高度动，时长只在脚本里定义一份
+  assert.match(panel, /<Transition[\s\S]*@enter="enterInlineDetail"[\s\S]*@leave="leaveInlineDetail"/)
+  // 三个运动共用同一个时长
+  assert.match(panel, /const MOTION_DURATION_MS = \d+/)
+  assert.match(panel, /const DETAIL_EXPAND_MS = MOTION_DURATION_MS/)
+
+  const enterHook = panel.match(/function enterInlineDetail\(el: Element\): void \{[\s\S]*?\n\}/)?.[0] || ''
+  assert.match(enterHook, /offsetHeight/)
+  assert.match(enterHook, /style\.transition = /)
+  // 量的是 offsetHeight：被 max-height 截住时 scrollHeight 会冲过封顶值然后卡住
+  assert.doesNotMatch(enterHook, /scrollHeight/)
+
+  const leaveHook = panel.match(/function leaveInlineDetail\(el: Element\): void \{[\s\S]*?\n\}/)?.[0] || ''
+  assert.match(leaveHook, /DETAIL_COLLAPSE_MS/)
+
+  // 高亮：卡片接 spotlight，滚动时点亮被点的那条
+  assert.match(card, /spotlight\?: boolean/)
+  assert.match(card, /\.match-history-card\.spotlight \{/)
+  assert.match(panel, /:spotlight="scrollSpotlightGameId === match\.gameId"/)
+
+  // 箭头降级成提示：不再是按钮外观，鼠标放到整张卡片上才亮
+  const chevronBlock = card.match(/\.detail-chevron \{[\s\S]*?\n\}/)?.[0] || ''
+  assert.match(chevronBlock, /border: 0/)
+  assert.doesNotMatch(chevronBlock, /border-radius/)
+  assert.match(card, /\.match-history-card:hover \.detail-chevron/)
+  assert.match(card, /\.match-history-card:hover \{[\s\S]*background: var\(--card-bg-hover\)/)
+
+  // 滚动性能（都是实测出来的，见 commit message）：
+  // 鼠标划过列表时每张卡都会进出 hover，阴影要重新栅格化，代价太高，已去掉
+  const hoverBlock = card.match(/\.match-history-card:hover \{[\s\S]*?\n\}/)?.[0] || ''
+  assert.doesNotMatch(hoverBlock, /box-shadow/)
+  assert.doesNotMatch(hoverBlock, /transform/)
+  // 高亮用 outline，不用 box-shadow（阴影在滚动元素上每帧重新栅格化）
+  assert.match(card, /\.match-history-card\.spotlight \{[\s\S]*outline: 2px solid/)
+  // 屏幕外的卡片直接跳过渲染，否则几十张卡每帧都要过一遍绘制和分层
+  assert.match(panel, /\.match-list-item \{[\s\S]*content-visibility: auto/)
+  assert.match(panel, /\.match-list-item \{[\s\S]*contain-intrinsic-size: auto 98px/)
+  // 卡片把样式/布局/绘制关在自己范围内
+  assert.match(card, /contain: layout paint style/)
+
+  // Transition 必须包住详情
+  assert.match(panel, /<Transition[\s\S]*<MatchHistoryInlineDetail[\s\S]*v-if="expandedGameId === match\.gameId"/)
+})

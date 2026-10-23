@@ -57,12 +57,14 @@ const props = withDefaults(defineProps<{
   currentSummonerName?: string
   userTagSummaries?: Record<string, UserTagSummary>
   expanded?: boolean
+  spotlight?: boolean
   savedAiReports?: SavedAiReports
 }>(), {
   currentPuuid: '',
   currentSummonerName: '',
   userTagSummaries: () => ({}),
   expanded: false,
+  spotlight: false,
   savedAiReports: () => ({})
 })
 
@@ -484,7 +486,7 @@ function openSavedAiReport(mode: SavedAiReportMode): void {
 <template>
   <article
     class="match-history-card"
-    :class="{ remake: isRemake, win: !isRemake && isWin, loss: !isRemake && !isWin, expanded }"
+    :class="{ remake: isRemake, win: !isRemake && isWin, loss: !isRemake && !isWin, expanded, spotlight }"
     @click="handleCardClick"
   >
     <div class="match-meta">
@@ -701,7 +703,17 @@ function openSavedAiReport(mode: SavedAiReportMode): void {
   border-radius: 4px;
   background: var(--card-bg);
   cursor: pointer;
+  /* 把样式/布局/绘制的影响范围关在卡片里，滚动时不会连锁重算。 */
+  contain: layout paint style;
   transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+/* 平滑滚动到顶部时的高亮：给眼睛一个落点，滚完淡出。 */
+.match-history-card.spotlight {
+  border-color: rgba(var(--accent-rgb), 0.6);
+  /* 用 outline 而不是 box-shadow：阴影在滚动元素上要每帧重新栅格化。 */
+  outline: 2px solid rgba(var(--accent-rgb), 0.45);
+  outline-offset: -1px;
 }
 
 /* 胜/负用整块色面表达，不再用左边的装饰竖条 */
@@ -1168,6 +1180,11 @@ function openSavedAiReport(mode: SavedAiReportMode): void {
   opacity: 0.55;
 }
 
+/*
+ * 箭头不再做成按钮。它长得像按钮，用户就会以为只有它能点——
+ * 现在它只是个低对比度的小提示，鼠标放到整张卡片上才亮起来，
+ * 告诉人「这张卡可以展开」。真正的可点区域始终是整张卡片。
+ */
 .detail-chevron {
   display: inline-flex;
   align-items: center;
@@ -1175,22 +1192,18 @@ function openSavedAiReport(mode: SavedAiReportMode): void {
   width: 26px;
   height: 26px;
   padding: 0;
-  border: 1px solid rgba(124, 139, 164, 0.18);
-  border-radius: 6px;
-  background: rgba(124, 139, 164, 0.08);
+  border: 0;
+  background: none;
   color: var(--text-secondary);
   cursor: pointer;
-  transition:
-    color 0.16s ease,
-    border-color 0.16s ease,
-    background 0.16s ease;
+  opacity: 0.38;
+  transition: opacity 0.16s ease, color 0.16s ease;
 }
 
-.detail-chevron:hover,
+.match-history-card:hover .detail-chevron,
 .detail-chevron:focus-visible,
 .detail-chevron.expanded {
-  border-color: rgba(var(--accent-rgb), 0.34);
-  background: rgba(var(--accent-rgb), 0.12);
+  opacity: 1;
   color: var(--accent-color);
 }
 

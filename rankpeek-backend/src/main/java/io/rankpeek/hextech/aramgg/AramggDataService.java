@@ -41,8 +41,12 @@ public class AramggDataService {
     private final ObjectMapper objectMapper;
 
     private volatile String dataVersion;
+    /** 全局统计的数据日期（自采包里的 yyyy-MM-dd）。 */
+    private volatile String statsDate;
     private volatile Map<Long, AramggAugmentDefinition> definitions = Map.of();
     private volatile List<AramggAugmentStat> globalStats = List.of();
+    /** 自采包的英雄榜（champions.json 的 stats），没有则为空 → 调用方回退 101。 */
+    private volatile List<AramggChampionStat> championStats = List.of();
     private volatile List<Long> championIds = List.of();
     private volatile Instant refreshedAt;
     private volatile String lastError;
@@ -100,6 +104,21 @@ public class AramggDataService {
         return globalStats;
     }
 
+    /** 自采包的英雄榜（champions.json 的 stats）。 */
+    public List<AramggChampionStat> championStats() {
+        return championStats;
+    }
+
+    /** 全局统计的数据日期（形如 2026-10-22），取不到时为 null。 */
+    public String statsDate() {
+        return statsDate;
+    }
+
+    /** 当前数据版本（如 16.21.1）。 */
+    public String dataVersion() {
+        return dataVersion;
+    }
+
     /** 抓取元数据：配置(0) + 定义(1) + 全局统计(1) + 英雄列表(1)，共约 3 credits。 */
     public synchronized void refreshMetadata() throws Exception {
         if (!isConfigured()) {
@@ -116,7 +135,9 @@ public class AramggDataService {
 
         definitions = AramggParser.parseAugmentDefinitions(definitionsBody);
         globalStats = AramggParser.parseAugmentStats(statsBody);
+        statsDate = AramggParser.parseAugmentStatsDate(statsBody);
         championIds = AramggParser.parseChampionIds(championsBody);
+        championStats = AramggParser.parseChampionStats(championsBody);
 
         writeRaw("definitions.json", definitionsBody);
         writeRaw("global-stats.json", statsBody);
@@ -271,10 +292,14 @@ public class AramggDataService {
                 definitions = AramggParser.parseAugmentDefinitions(Files.readString(definitionsPath));
             }
             if (Files.exists(statsPath)) {
-                globalStats = AramggParser.parseAugmentStats(Files.readString(statsPath));
+                String statsBody = Files.readString(statsPath);
+                globalStats = AramggParser.parseAugmentStats(statsBody);
+                statsDate = AramggParser.parseAugmentStatsDate(statsBody);
             }
             if (Files.exists(championsPath)) {
-                championIds = AramggParser.parseChampionIds(Files.readString(championsPath));
+                String championsBody = Files.readString(championsPath);
+                championIds = AramggParser.parseChampionIds(championsBody);
+                championStats = AramggParser.parseChampionStats(championsBody);
             }
             if (championIds.isEmpty()) {
                 // 服务器下发的数据包里没有 champions.json，英雄列表直接取矩阵目录

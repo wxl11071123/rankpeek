@@ -32,7 +32,7 @@ public record HextechChampionDetail(
             String winRate,
             String numGames,
             String winRateRegion,
-            /** 自建层：国服该英雄该强化的胜率（玩家贡献，未同意贡献时为 null）。 */
+            /** 自建层：国服该英雄该强化的胜率（服务器没发布数据时为 null）。 */
             String selfWinRate,
             /** 自建层：样本局数。 */
             String selfGames

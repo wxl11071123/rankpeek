@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { createLocalDatabase } from './index.ts'
 import { registerDatabaseIpcHandlers } from './ipcHandlers.ts'
+import type { AiMemoryExportResult, DatabaseIpcResult } from './types.ts'
 
 type Handler = (_event: unknown, payload?: unknown) => unknown | Promise<unknown>
 
@@ -178,6 +179,43 @@ test('database IPC handlers expose storage retention, AI memory stats/export, an
 
     assert.equal(ipcMain.handlers.has('db:ai:deleteMemory'), false)
     assert.equal(ipcMain.handlers.has('db:ai:clearMemory'), false)
+  } finally {
+    cleanup()
+  }
+})
+
+test('AI memory export pages through large accounts without changing exported contents', async () => {
+  let exportedRecordCount = 0
+  const { ipcMain, database, cleanup } = createRegisteredHandlers({
+    exportAiMemory: ({ payload }) => {
+      exportedRecordCount = payload.records.length
+      return {
+        filePath: 'C:/RankPeek/ai-memory.json',
+        exportedCount: payload.records.length
+      }
+    }
+  })
+
+  try {
+    for (let index = 1; index <= 205; index += 1) {
+      database.aiAnalyses.saveAnalysisResult({
+        accountPuuid: 'test-puuid',
+        matchId: `HN1_bulk_${index}`,
+        analysisType: 'match_summary',
+        inputHash: `bulk-hash-${index}`,
+        outputJson: { summary: `Bulk ${index}` }
+      })
+    }
+
+    const exported = await ipcMain.invoke('db:ai:exportMemory', 'test-puuid') as DatabaseIpcResult<AiMemoryExportResult>
+
+    if (!exported.success) {
+      assert.fail(exported.error)
+    }
+
+    // 分页只是把一次大查询拆开（每批 200 行 + 批间让出事件循环），内容不能少。
+    assert.equal(exported.data.exportedCount, 205)
+    assert.equal(exportedRecordCount, 205)
   } finally {
     cleanup()
   }

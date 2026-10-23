@@ -2,6 +2,7 @@ package io.rankpeek.hextech;
 
 import io.rankpeek.hextech.aramgg.AramggBundleService;
 import io.rankpeek.hextech.aramgg.AramggChampionMatrix;
+import io.rankpeek.hextech.aramgg.AramggChampionStat;
 import io.rankpeek.hextech.aramgg.AramggDataService;
 import io.rankpeek.hextech.aramgg.AramggChampionAugment;
 import io.rankpeek.model.ApiResponse;
@@ -22,7 +23,9 @@ import java.util.List;
 /**
  * 海斗（海克斯大乱斗）数据接口。
  *
- * <p>数据来源：101.qq.com（腾讯国服公开统计快照），按日更新，本地缓存。
+ * <p>数据来源：强化榜优先取**自采数据包**（{@code rankpeek-self}，见 {@link HextechAugmentBoardService}），
+ * 自采包不可用时回退 101.qq.com（腾讯国服公开统计快照，按日更新，本地缓存）；
+ * 英雄榜 / 强化矩阵仍走各自原有数据源，未改动。
  */
 @RestController
 @RequestMapping("/api/v1/hextech")
@@ -30,52 +33,46 @@ import java.util.List;
 public class HextechController {
 
     private final HextechDataService dataService;
+    private final HextechAugmentBoardService augmentBoardService;
     private final AssetService assetService;
     private final AramggDataService aramggDataService;
     private final AramggBundleService aramggBundleService;
-    private final HextechContributionService contributionService;
     private final HextechSelfDataService selfDataService;
     private final io.rankpeek.service.ChampionSelectService championSelectService;
     private final io.rankpeek.service.GameFlowService gameFlowService;
     private final io.rankpeek.service.SummonerService summonerService;
 
-    /** 数据状态：日期 / 来源 / 条数 / 上次错误。 */
+    /** 数据状态：日期 / 来源 / 条数 / 上次错误。source 会反映当前真实来源（rankpeek-self 或 101.qq.com）。 */
     @GetMapping("/status")
     public ApiResponse<HextechDataService.Status> status() {
-        return ApiResponse.success(dataService.status());
+        return ApiResponse.success(currentStatus());
     }
 
-    /** 强化榜（含本地定义：名称/稀有度/描述/图标）。 */
+    /** 强化榜（含本地定义：名称/稀有度/描述/图标）。自采包优先，101 兜底。 */
     @GetMapping("/augments")
     public ApiResponse<List<HextechAugmentBoardRow>> augments() {
-        List<HextechAugmentBoardRow> rows = dataService.getSnapshot().augments().stream()
-                .map(this::toBoardRow)
-                .toList();
-        return ApiResponse.success(rows);
+        return ApiResponse.success(augmentBoardService.board().rows());
     }
 
-    private HextechAugmentBoardRow toBoardRow(HextechAugmentRank rank) {
-        AssetService.AugmentMetadata meta = assetService.getAugmentMetadata(rank.augmentId()).orElse(null);
-        String description = meta == null ? null
-                : (hasText(meta.tooltip()) ? meta.tooltip() : meta.description());
-        return new HextechAugmentBoardRow(
-                rank.augmentId(),
-                meta == null ? null : meta.name(),
-                meta == null ? null : meta.rarity(),
-                description,
-                assetService.getAugmentIconPath(rank.augmentId()),
-                rank.winRate(),
-                rank.winRank(),
-                rank.winRankChange(),
-                rank.pickRate(),
-                rank.pickRank(),
-                rank.pickRankChange(),
-                rank.bestChampionIds()
-        );
-    }
-
-    private boolean hasText(String value) {
-        return value != null && !value.isBlank();
+    /**
+     * 当前数据口径：把「强化榜实际用的来源」透出到 /status。
+     *
+     * <p>自采包可用时 source=rankpeek-self、条数取自采包条数；否则维持 101 的原状态。
+     */
+    private HextechDataService.Status currentStatus() {
+        HextechAugmentBoardService.Board board = augmentBoardService.board();
+        HextechDataService.Status base = dataService.status();
+        int championCount = aramggDataService.championStats().isEmpty()
+                ? base.championCount()
+                : aramggDataService.championStats().size();
+        return new HextechDataService.Status(
+                board.dataDate() != null ? board.dataDate() : base.dataDate(),
+                board.source(),
+                base.fetchedAt(),
+                board.size(),
+                championCount,
+                base.lastError(),
+                base.lastAttemptAt());
     }
 
     /**
@@ -86,6 +83,21 @@ public class HextechController {
     @GetMapping("/champions")
     public ApiResponse<List<HextechChampionBoardRow>> champions() {
         java.util.Map<Long, List<AramggChampionAugment>> topAugments = aramggDataService.topAugments(3);
+        // 优先用自采包的英雄榜（champions.json 的 stats）；为空再回退 101
+        List<AramggChampionStat> self = aramggDataService.championStats();
+        if (!self.isEmpty()) {
+            return ApiResponse.success(self.stream()
+                    .map(stat -> new HextechChampionBoardRow(
+                            stat.championId(),
+                            parseIntOrZero(stat.rank()),
+                            null,
+                            parseFraction(stat.winRate()),
+                            parseFraction(stat.pickRate()),
+                            topAugments.getOrDefault(stat.championId(), List.of()).stream()
+                                    .map(this::toBoardAugment)
+                                    .toList()))
+                    .toList());
+        }
         List<HextechChampionBoardRow> rows = dataService.getSnapshot().champions().stream()
                 .map(rank -> new HextechChampionBoardRow(
                         rank.championId(),
@@ -98,6 +110,33 @@ public class HextechController {
                                 .toList()))
                 .toList();
         return ApiResponse.success(rows);
+    }
+
+    /** 字符串小数 → double 小数（"0.6089" → 0.6089）；>1 视为百分数折算，解析失败给 0。 */
+    private static double parseFraction(String raw) {
+        if (raw == null || raw.isBlank()) {
+            return 0d;
+        }
+        try {
+            double value = Double.parseDouble(raw.trim());
+            if (value < 0) {
+                return 0d;
+            }
+            return value > 1.0d ? value / 100.0d : value;
+        } catch (NumberFormatException e) {
+            return 0d;
+        }
+    }
+
+    private static int parseIntOrZero(String raw) {
+        if (raw == null || raw.isBlank()) {
+            return 0;
+        }
+        try {
+            return Integer.parseInt(raw.trim());
+        } catch (NumberFormatException e) {
+            return 0;
+        }
     }
 
     private HextechChampionBoardRow.Augment toBoardAugment(AramggChampionAugment augment) {
@@ -179,11 +218,37 @@ public class HextechController {
         } catch (Exception e) {
             // LCU 未连接：phase 保持 null，调用方按"不在对局"处理
         }
-        return ApiResponse.success(new PhaseData(phase));
+        ModeInfo mode = currentModeInfo();
+        return ApiResponse.success(new PhaseData(phase, mode.queueId(), mode.gameMode()));
     }
 
-    /** 游戏阶段（LCU gameflow）。 */
-    public record PhaseData(String phase) {
+    /** 游戏阶段 + 对局模式（LCU gameflow）。 */
+    public record PhaseData(String phase, Integer queueId, String gameMode) {
+    }
+
+    /**
+     * 当前对局的模式信息。
+     *
+     * <p>LCU 未连接、或 {@code gameData.gameMode} 没下发时，两个值都是 null ——
+     * 调用方按「模式未知」处理（前端 {@code shared/hextechMode.ts} 会保守放行，
+     * 免得字段一缺失整个功能就静默失效）。
+     */
+    private ModeInfo currentModeInfo() {
+        try {
+            io.rankpeek.model.GameSession session = gameFlowService.getGameSession();
+            if (session == null || session.getGameData() == null) {
+                return new ModeInfo(null, null);
+            }
+            io.rankpeek.model.GameSession.GameData data = session.getGameData();
+            Integer queueId = data.getQueue() == null ? null : data.getQueue().getId();
+            return new ModeInfo(queueId, data.getGameMode());
+        } catch (Exception e) {
+            return new ModeInfo(null, null);
+        }
+    }
+
+    /** 对局模式信息（拿不到就是 null）。 */
+    public record ModeInfo(Integer queueId, String gameMode) {
     }
 
     /**
@@ -204,7 +269,9 @@ public class HextechController {
         String source = resolved == null ? null
                 : (championId != null && championId > 0 ? "manual" : currentChampionSource);
         HextechChampionDetail detail = resolved == null ? null : championDetail(resolved).getData();
-        return ApiResponse.success(new OverlayData(phase, resolved, source, detail));
+        ModeInfo mode = currentModeInfo();
+        return ApiResponse.success(
+                new OverlayData(phase, mode.queueId(), mode.gameMode(), resolved, source, detail));
     }
 
     /** 最近一次英雄识别的来源，用于前端显示（champ-select / in-game）。 */
@@ -295,44 +362,7 @@ public class HextechController {
     }
 
     /** 悬浮窗数据：当前阶段 + 当前英雄 + 该英雄的强化明细。 */
-    public record OverlayData(String phase, Long championId, String championSource, HextechChampionDetail detail) {
-    }
-
-    // ---------- 匿名数据贡献（只有玩家同意后才上传；撤回后立即停止） ----------
-
-    /** 贡献状态：是否已同意、待上传局数、上次上传结果。 */
-    @GetMapping("/contribution")
-    public ApiResponse<HextechContributionService.Status> contributionStatus() {
-        return ApiResponse.success(contributionService.status());
-    }
-
-    /** 同意 / 撤回同意。 */
-    @PostMapping("/contribution/enabled")
-    public ApiResponse<HextechContributionService.Status> setContributionEnabled(
-            @RequestParam boolean enabled) {
-        contributionService.setEnabled(enabled);
-        return ApiResponse.success(contributionService.status());
-    }
-
-    /** 上传前给玩家看的字段说明与示例（不含任何真实数据）。 */
-    @GetMapping("/contribution/preview")
-    public ApiResponse<HextechContributionService.Preview> contributionPreview() {
-        return ApiResponse.success(contributionService.preview());
-    }
-
-    /** 立即上传（仅本机可调用，且必须已同意）。 */
-    @PostMapping("/contribution/upload")
-    public ApiResponse<HextechContributionService.Status> contributionUpload(
-            jakarta.servlet.http.HttpServletRequest request) {
-        if (!isLocalRequest(request)) {
-            throw new ResponseStatusException(HttpStatus.FORBIDDEN,
-                    "hextech upload is only available from localhost");
-        }
-        try {
-            return ApiResponse.success(contributionService.uploadNow());
-        } catch (IllegalStateException e) {
-            throw new ResponseStatusException(HttpStatus.CONFLICT, e.getMessage());
-        }
+    public record OverlayData(String phase, Integer queueId, String gameMode, Long championId, String championSource, HextechChampionDetail detail) {
     }
 
     /** 自建层数据状态：版本 / 总局数 / 覆盖英雄数。 */
@@ -547,7 +577,7 @@ public class HextechController {
         } catch (Exception e) {
             throw new ResponseStatusException(HttpStatus.BAD_GATEWAY, "海斗数据刷新失败: " + e.getMessage());
         }
-        return ApiResponse.success(dataService.status());
+        return ApiResponse.success(currentStatus());
     }
 
     private boolean isLocalRequest(jakarta.servlet.http.HttpServletRequest request) {

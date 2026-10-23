@@ -6,6 +6,8 @@ export type UpdateCheckOutcome = 'available' | 'latest' | 'failed'
 export interface AppUpdateInfo {
   version: string
   url: string
+  /** 备用下载源（按优先级），主源太慢或失败时自动切换。 */
+  mirrors?: string[]
 }
 
 export interface AppUpdateInstaller {
@@ -81,7 +83,8 @@ export function useAppUpdateInstaller(): AppUpdateInstaller {
       downloadPercent.value = progress.percent
     }) ?? null
     try {
-      installerPath.value = await window.electronAPI?.downloadUpdate?.(info.url) ?? ''
+      const sources = info.mirrors && info.mirrors.length > 0 ? info.mirrors : [info.url]
+      installerPath.value = await window.electronAPI?.downloadUpdate?.(sources) ?? ''
       downloadState.value = installerPath.value ? 'downloaded' : 'error'
       if (downloadState.value === 'downloaded') {
         downloadPercent.value = 100

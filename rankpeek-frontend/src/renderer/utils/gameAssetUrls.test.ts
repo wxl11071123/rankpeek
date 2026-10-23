@@ -440,8 +440,26 @@ test('electron packaging excludes generated game assets from the installer bundl
   const extraResources = JSON.stringify(packageJson.build?.extraResources ?? [])
 
   assert.match(extraResources, /!game-assets\/\*\*/)
-  assert.match(viteConfig, /exclude-game-assets-from-renderer-bundle/)
-  assert.match(viteConfig, /rmSync\([\s\S]*game-assets/)
+  assert.match(viteConfig, /exclude-public-assets-from-renderer-bundle/)
+  // 断言"game-assets 出现在会被 rmSync 删掉的那份名单里"。
+  // （原来写的是 /rmSync([sS]*game-assets/，那依赖"路径直接写在 rmSync 参数里"这个写法；
+  //  改成 for 循环遍历名单之后顺序反了，改成分别断言"名单里有它"和"确实调了 rmSync"。）
+  assert.match(viteConfig, /for \(const name of \[[^\]]*'game-assets'[^\]]*\]\)/)
+  assert.match(viteConfig, /rmSync\(/)
+  // 模型和快照也一样：**主进程是从 resources/public 读的**（见 hextech/recognizer.ts 的
+  // modelDirs、hextech/combo.ts 的 snapshotDirs），渲染层那份永远不会被读到。
+  // 一起删掉，别打进 asar —— 实测这三个目录每个 bundle 各留一份，asar 白胖 17.7MB。
+  assert.match(viteConfig, /hextech-model/)
+  assert.match(viteConfig, /hextech-combo/)
+})
+
+test('main and preload bundles do not copy public/ into their output', () => {
+  // main/preload 都没设 publicDir 时，vite 会把整个 public/ 复制进各自 outDir；
+  // 而主进程运行时找的是 process.resourcesPath/public（查找顺序里的 dist/public 根本不存在）。
+  for (const file of ['vite.config.main.mts', 'vite.config.preload.mts']) {
+    const source = readFileSync(new URL('../../../' + file, import.meta.url), 'utf8')
+    assert.match(source, /publicDir:\s*false/, file + ' 应该设 publicDir: false')
+  }
 })
 
 test('local game asset manifest contains selective objective icons for normal rendering', () => {

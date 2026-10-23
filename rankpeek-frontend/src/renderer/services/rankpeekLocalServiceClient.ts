@@ -1,4 +1,7 @@
-export const DEFAULT_RANKPEEK_LOCAL_SERVICE_BASE_URL = 'http://127.0.0.1:8080'
+import { backendBaseUrl } from '../api/backendUrl.ts'
+
+/** 没配 VITE_RANKPEEK_LOCAL_SERVICE_BASE_URL 时的默认值：主进程挑中的后端端口。 */
+export const DEFAULT_RANKPEEK_LOCAL_SERVICE_BASE_URL = backendBaseUrl()
 
 export const RANKPEEK_LOCAL_SERVICE_BASE_URL = normalizeRankPeekLocalServiceBaseUrl(
   import.meta.env?.VITE_RANKPEEK_LOCAL_SERVICE_BASE_URL

@@ -168,11 +168,16 @@ test('settings page can download and install an update, not just check for one',
   assert.match(source, /checkUpdate:\s*checkForAppUpdate/)
   assert.match(source, /download:\s*downloadAppUpdate/)
   assert.match(source, /install:\s*installAppUpdate/)
-  assert.match(source, /@click="downloadAppUpdate"/)
-  assert.match(source, /@click="installAppUpdate"/)
+  assert.match(source, /@click="handleInstallUpdate"/)
   assert.match(source, /安装并重启/)
-  assert.match(source, /下载中 \{\{ updateDownloadPercent \}\}%/)
   assert.match(source, /class="update-progress"/)
+  // 行为约定：
+  //   已是最新      -> 只显示文字，按钮仍然是「检查更新」（不改按钮）
+  //   发现新版本    -> 按钮变成「安装并重启」，点它先下载再装
+  assert.match(source, /const outcome = await checkForAppUpdate\(\)/)
+  assert.match(source, /v-else-if="updateAvailable"[\s\S]{0,200}安装并重启/)
+  assert.match(source, /handleInstallUpdate[\s\S]{0,320}if \(updateDownloadState\.value !== 'downloaded'\) \{\n    await downloadAppUpdate\(\)/)
+  assert.match(source, /checkingUpdate \? '检查中…' : '检查更新'/)
 })
 
 test('settings page shows compact sponsor codes at the bottom', () => {

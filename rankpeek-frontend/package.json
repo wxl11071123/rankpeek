@@ -1,7 +1,7 @@
 {
   "name": "rankpeek-frontend",
   "productName": "RankPeek",
-  "version": "1.1.3",
+  "version": "1.3.0",
   "description": "RankPeek desktop scout for League of Legends",
   "author": "wxl11071123",
   "main": "dist/main/main.js",
@@ -15,9 +15,10 @@
     "build:electron": "npm run build && electron-builder",
     "preview": "vite preview",
     "test": "node --test \"src/renderer/**/*.test.ts\" \"src/shared/**/*.test.ts\"",
-    "test:main": "node --test src/main/*.test.ts",
+    "test:main": "node --test src/main/*.test.ts src/main/hextech/*.test.ts",
+    "typecheck:main": "tsc -p tsconfig.node.json --noEmit",
+    "typecheck:renderer": "vue-tsc --noEmit -p tsconfig.renderer-check.json",
     "test:db": "node scripts/devtools/run-db-tests.mjs",
-    "ocr:selftest": "node scripts/devtools/ocr-selftest.mjs",
     "lint": "eslint . --ext .vue,.js,.jsx,.cjs,.mjs,.ts,.tsx --fix",
     "lint:check": "eslint . --ext .vue,.js,.jsx,.cjs,.mjs,.ts,.tsx",
     "check:sfc": "node scripts/devtools/check-sfc.mjs",
@@ -26,7 +27,21 @@
     "electron:dev": "npm run build:main && npm run build:preload && concurrently \"vite\" \"wait-on http://localhost:5173 && electron .\"",
     "electron:cdp": "node scripts/devtools/electron-cdp.mjs",
     "cdp": "node scripts/devtools/cdp.mjs",
-    "electron:build": "npm run build && npm run check:secrets && electron-builder --win"
+    "electron:build": "npm run build && npm run check:secrets && electron-builder --win",
+    "hextech:selftest": "node scripts/devtools/hextech-recognizer-selftest.mjs",
+    "hextech:combo-check": "node scripts/devtools/hextech-combo-check.mjs",
+    "hextech:combo-coverage": "node scripts/devtools/hextech-combo-coverage.mjs",
+    "hextech:frames": "node scripts/devtools/hextech-frame-diag.mjs",
+    "hextech:report": "node scripts/devtools/hextech-session-report.mjs",
+    "hextech:procwalk": "node scripts/devtools/hextech-procwalk-check.mjs",
+    "hextech:gate": "node scripts/devtools/hextech-gate-probe.mjs",
+    "hextech:block": "node scripts/devtools/hextech-block-probe.mjs",
+    "hextech:capture:wgc": "electron scripts/devtools/hextech-capture-dataset-wgc.js",
+    "hextech:regress": "node scripts/devtools/hextech-regress.mjs",
+    "hextech:bench": "node scripts/devtools/hextech-pipeline-bench.mjs",
+    "hextech:sweep": "node scripts/devtools/hextech-live-sweep.mjs",
+    "hextech:tab-smoke": "npm run build:preload && node scripts/devtools/hextech-tab-smoke/run.mjs",
+    "hextech:page-smoke": "npm run build:preload && node scripts/devtools/hextech-overlay-page-smoke.mjs"
   },
   "dependencies": {
     "@stomp/stompjs": "^7.0.0",
@@ -34,8 +49,6 @@
     "better-sqlite3": "^11.9.1",
     "compare-versions": "^6.1.1",
     "koffi": "^3.0.2",
-    "onnxruntime-web": "^1.30.0",
-    "paddleocr": "^1.2.0",
     "pinia": "^2.1.7",
     "sockjs-client": "^1.6.1",
     "vue": "^3.3.11",
@@ -76,9 +89,6 @@
       "!dist/**/*.map",
       "!**/*.map",
       "!node_modules/**/*.map",
-      "!dist/main/ocr-models/**",
-      "!dist/preload/ocr-models/**",
-      "!dist/renderer/ocr-models/**",
       "package.json"
     ],
     "extraResources": [
@@ -99,8 +109,8 @@
     "asarUnpack": [
       "**/*.node",
       "**/koffi/**/*",
-      "**/onnxruntime-web/**",
-      "**/paddleocr/**"
+      "**/better-sqlite3/**/*",
+      "dist/main/**"
     ],
     "win": {
       "target": [

@@ -7,9 +7,14 @@ export default defineConfig({
   plugins: [
     vue(),
     {
-      name: 'exclude-game-assets-from-renderer-bundle',
+      name: 'exclude-public-assets-from-renderer-bundle',
+      // 渲染层不需要这几份：game-assets 走本地后端 / 清单；模型和快照是**主进程**从
+      // resources/public 读的（见 modelDirs / snapshotDirs 的查找顺序）。
+      // 留在这里等于每个 bundle 白带一份，打进 asar 白占体积。
       closeBundle() {
-        rmSync(resolve(__dirname, 'dist/renderer/game-assets'), { recursive: true, force: true })
+        for (const name of ['game-assets', 'hextech-model', 'hextech-combo', 'hextech-templates']) {
+          rmSync(resolve(__dirname, 'dist/renderer', name), { recursive: true, force: true })
+        }
       }
     }
   ],

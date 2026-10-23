@@ -36,7 +36,19 @@ public class SgpHttpClient {
     private static final Duration DEFAULT_TIMEOUT = Duration.ofMillis(12_500);
     private static final int DEFAULT_MATCH_HISTORY_COUNT = 20;
     private static final int MAX_MATCH_HISTORY_COUNT = 200;
-    private static final ExecutorService REQUEST_EXECUTOR = Executors.newVirtualThreadPerTaskExecutor();
+    /**
+     * SGP 请求原先走虚拟线程。
+     *
+     * <p>原生镜像里跑虚拟线程出过整进程崩溃（访问违例 0xC0000005，不是 Java 异常能产生的），
+     * 而这个本地单用户后端同时最多几个请求 —— 换成固定大小的平台线程池，
+     * 把虚拟线程这个变量从服务端彻底去掉。
+     */
+    private static final AtomicInteger REQUEST_THREAD_SEQ = new AtomicInteger();
+    private static final ExecutorService REQUEST_EXECUTOR = Executors.newFixedThreadPool(8, runnable -> {
+        Thread thread = new Thread(runnable, "sgp-request-" + REQUEST_THREAD_SEQ.incrementAndGet());
+        thread.setDaemon(true);
+        return thread;
+    });
     private static final ScheduledExecutorService REQUEST_TIMEOUT_EXECUTOR =
             Executors.newSingleThreadScheduledExecutor(runnable -> {
                 Thread thread = new Thread(runnable, "sgp-request-deadline");

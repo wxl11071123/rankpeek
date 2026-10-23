@@ -18,6 +18,8 @@ public record AramggAugmentStat(
         String useRank,
         String useRankDelta,
         String source,
-        String region
+        String region,
+        /** 最适配英雄：逗号分隔的 championId。自采包 2026-10-22 起提供；旧包为 null。 */
+        String bestChampionIds
 ) {
 }

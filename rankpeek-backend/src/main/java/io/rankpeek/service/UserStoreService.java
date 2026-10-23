@@ -75,27 +75,6 @@ public class UserStoreService {
         }
     }
 
-    /**
-     * 玩家是否同意贡献海斗匿名数据。
-     *
-     * <p>默认关闭：只有玩家在「海斗」页明确同意后才会开启，随时可以在同一处关闭。
-     */
-    public boolean isHextechContributionEnabled() {
-        synchronized (writeLock) {
-            ensureLoaded();
-            return readHextechContributionEnabled(snapshot.getSettings());
-        }
-    }
-
-    public void setHextechContributionEnabled(boolean enabled) {
-        synchronized (writeLock) {
-            ensureLoaded();
-            UserStoreSnapshot nextSnapshot = copySnapshot(snapshot);
-            nextSnapshot.setSettings(withHextechContributionEnabled(nextSnapshot.getSettings(), enabled));
-            saveSnapshotLocked(nextSnapshot, true);
-        }
-    }
-
     public List<TagConfig> getTagConfigs() {
         synchronized (writeLock) {
             ensureLoaded();
@@ -270,24 +249,6 @@ public class UserStoreService {
 
         Map<String, Object> matchSettings = objectMap(settings.get("match"));
         return normalizeQueueMode(toInt(matchSettings.get("defaultQueueMode")));
-    }
-
-    private boolean readHextechContributionEnabled(Map<String, Object> settings) {
-        if (settings == null) {
-            return false;
-        }
-        Map<String, Object> hextechSettings = objectMap(settings.get("hextech"));
-        return toBoolean(hextechSettings.get("contributionEnabled"));
-    }
-
-    private Map<String, Object> withHextechContributionEnabled(Map<String, Object> settings, boolean enabled) {
-        Map<String, Object> nextSettings = settings == null
-                ? new LinkedHashMap<>()
-                : new LinkedHashMap<>(settings);
-        Map<String, Object> hextechSettings = objectMap(nextSettings.get("hextech"));
-        hextechSettings.put("contributionEnabled", enabled);
-        nextSettings.put("hextech", hextechSettings);
-        return nextSettings;
     }
 
     private boolean toBoolean(Object value) {

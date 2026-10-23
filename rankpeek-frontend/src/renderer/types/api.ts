@@ -742,7 +742,7 @@ export interface HextechChampionAugmentRow {
   winRate: string | null
   numGames: string | null
   winRateRegion: string | null
-  /** 自建层：国服该英雄该强化的胜率（玩家贡献；没有样本时为 null）。 */
+  /** 自建层：国服该英雄该强化的胜率（服务器没发布数据时为 null）。 */
   selfWinRate: string | null
   /** 自建层：样本局数。 */
   selfGames: string | null
@@ -755,37 +755,34 @@ export interface HextechAugmentDefinition {
   rarity: string | null
 }
 
+/**
+ * 快照口径的强化统计（**我们自己的 324 万局**）。
+ *
+ * 局内面板的"普通胜率 / 选取率 / 排名"全部走它，不再吃后端那份第三方英雄矩阵 ——
+ * 两个源混着显示时同一个格子会对不上（实测女枪×冰寒后端 44.33%、快照 48.51%）。
+ */
+export interface HextechAugmentStat {
+  augmentId: number
+  /** 胜率（0~1）；样本不够时 null。 */
+  winRate: number | null
+  samples: number
+  pickRate: number | null
+  rank: number | null
+  ranked: number
+}
+
 /** 局内悬浮窗数据：当前阶段 + 自动识别的英雄 + 该英雄的强化明细。 */
 export interface HextechOverlayData {
   phase: string | null
+  /** 对局模式（海斗 = KIWI）；后端拿不到时为 null，前端按「模式未知」保守放行。 */
+  queueId?: number | null
+  gameMode?: string | null
   championId: number | null
   championSource: 'champ-select' | 'in-game' | 'manual' | null
   detail: HextechChampionDetail | null
 }
 
-/** 海斗匿名数据贡献状态。 */
-export interface HextechContributionStatus {
-  enabled: boolean
-  uploadConfigured: boolean
-  ingestHost: string | null
-  pendingGames: number
-  uploadedGames: number
-  /** 本期（当前游戏版本）里玩家贡献的局数。老记录没有 patch，不计入。 */
-  contributedThisPatch: number
-  lastUploadAt: string | null
-  lastUploadMessage: string | null
-  installIdHint: string | null
-}
-
-/** 上传前展示的字段说明（不含真实数据）。 */
-export interface HextechContributionPreview {
-  schemaVersion: number
-  fields: string[]
-  neverUploaded: string[]
-  sampleJson: string
-}
-
-/** 自建层（玩家贡献）数据状态。 */
+/** 自建层数据状态。 */
 export interface HextechSelfDataSummary {
   available: boolean
   dataVersion: string | null

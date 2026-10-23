@@ -29,6 +29,13 @@ public class GameSession {
         @JsonProperty("isCustomGame")
         private Boolean isCustomGame;
 
+        /**
+         * 对局模式（海斗 = KIWI）。LCU 不一定下发，拿不到时按「模式未知」处理
+         * —— 前端会保守放行，见 src/shared/hextechMode.ts。
+         */
+        @JsonProperty("gameMode")
+        private String gameMode;
+
         @JsonProperty("queue")
         private Queue queue;
 

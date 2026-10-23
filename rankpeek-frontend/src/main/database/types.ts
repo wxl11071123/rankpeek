@@ -194,6 +194,17 @@ export interface AiAnalysisResult {
   updatedAt: string
 }
 
+/**
+ * AI 记忆导出的分页游标。
+ *
+ * 按 (created_at DESC, id DESC) 键集（keyset）翻页，而不是 OFFSET：
+ * 一边读一边把事件循环让出去的时候，新写入不会让游标漂移导致重复/漏记录。
+ */
+export interface AiAnalysisCursor {
+  createdAt: string
+  id: number
+}
+
 export interface AiAnalysisListOptions {
   limit?: number
   offset?: number
@@ -238,6 +249,17 @@ export interface AiMemoryExportResult {
   canceled?: boolean
 }
 
+/**
+ * 一页 AI 记忆（键集游标分页的结果）。
+ *
+ * 为什么导出不用 Generator：远程（宿主进程）模式下 LocalDatabase 是跨进程 Proxy，
+ * 生成器没法序列化过去；改成一页一页地要数据，既能跨进程，也保持"一次只读一批"的内存占用。
+ */
+export interface AiAnalysisPage {
+  records: AiAnalysisResult[]
+  nextCursor: AiAnalysisCursor | null
+}
+
 export interface AiAnalysisRepository {
   saveAnalysisResult(result: AiAnalysisResultInput): AiAnalysisResult
   listAnalysisResultsByAccount(accountPuuid: string, options?: AiAnalysisListOptions): AiAnalysisResult[]
@@ -246,6 +268,16 @@ export interface AiAnalysisRepository {
   deleteAnalysisResultsByAccount(accountPuuid: string, options?: AiAnalysisDeleteOptions): AiAnalysisDeleteResult
   getMemoryStats(accountPuuid: string): AiMemoryStats
   exportMemory(accountPuuid: string): AiMemoryExportPayload
+  /**
+   * 分批读取某个账号的全部 AI 记忆（键集游标分页）。
+   * 导出等一次性大查询用它边读边让出事件循环，避免一次同步扫全表卡住主进程。
+   */
+  iterateAnalysisResultsByAccount(accountPuuid: string, batchSize?: number): Generator<AiAnalysisResult[]>
+  /**
+   * 读一页（键集游标），cursor 传上一页的 nextCursor，首页传 null。
+   * 进程内实现与宿主进程实现都提供它；AI 记忆导出走这条路径（见 ipcHandlers）。
+   */
+  listAnalysisResultsPage(accountPuuid: string, cursor: AiAnalysisCursor | null, batchSize?: number): AiAnalysisPage
 }
 
 export interface AccountMatchCount {

@@ -148,6 +148,7 @@ import {
 } from '@/services/rankpeekDataClient.ts'
 import type { ChampionOption, SessionData, Summoner } from '@/types/api'
 import { championOptionMatchesSearch } from '@/utils/championSearchAliases'
+import { createVisibilityAwarePolling, type VisibilityAwarePolling } from '@/utils/visibilityAwarePolling'
 
 type OpggMode = 'ranked' | 'aram' | 'arena' | 'urf' | 'nexus_blitz'
 type OpggRegion = 'kr'
@@ -227,7 +228,13 @@ const opggLoading = ref(false)
 const opggError = ref('')
 const lastListRequestKey = ref('')
 const lastDetailRequestKey = ref('')
-let pollTimer: ReturnType<typeof setInterval> | null = null
+/**
+ * 「跟随当前对局」的兜底轮询间隔。
+ * 换英雄靠后端会话接口，原先每 4 秒轮询一次，和后端 5 秒 LCU 轮询叠加；
+ * 放宽到 15 秒，窗口不可见时暂停（初始查询/手动筛选仍会立刻拉数据）。
+ */
+const CURRENT_GAME_POLL_INTERVAL_MS = 15_000
+let currentGamePolling: VisibilityAwarePolling | null = null
 let removeInitialQueryListener: (() => void) | null = null
 let applyingAutoFilter = false
 let defaultPositionPuuid = ''
@@ -291,6 +298,20 @@ const activeDetailCounters = computed(() => {
   return (selectedDetailPositionStats.value?.counters || []).slice(0, 3)
 })
 
+function startCurrentGamePolling() {
+  if (!currentGamePolling) {
+    currentGamePolling = createVisibilityAwarePolling(() => {
+      void refreshCurrentGameQuery({ apply: 'champion-change' })
+    }, CURRENT_GAME_POLL_INTERVAL_MS)
+  }
+  currentGamePolling.start()
+}
+
+function stopCurrentGamePolling() {
+  currentGamePolling?.stop()
+  currentGamePolling = null
+}
+
 onMounted(() => {
   void loadChampionOptions()
   void refreshDefaultRankedFilters()
@@ -299,9 +320,7 @@ onMounted(() => {
     handleInitialQuery(query)
   }) || null
   void refreshCurrentGameQuery({ apply: 'initial' })
-  pollTimer = setInterval(() => {
-    void refreshCurrentGameQuery({ apply: 'champion-change' })
-  }, 4000)
+  startCurrentGamePolling()
 })
 
 watch(() => gameStore.currentRank, () => {
@@ -315,10 +334,7 @@ watch(() => gameStore.currentSummoner?.puuid, () => {
 onBeforeUnmount(() => {
   removeInitialQueryListener?.()
   removeInitialQueryListener = null
-  if (pollTimer) {
-    clearInterval(pollTimer)
-    pollTimer = null
-  }
+  stopCurrentGamePolling()
 })
 
 async function loadChampionOptions() {

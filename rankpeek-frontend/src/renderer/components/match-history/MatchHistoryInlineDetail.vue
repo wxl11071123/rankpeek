@@ -4617,6 +4617,13 @@ function isRenderableGameDetail(detail: GameDetail | null): detail is GameDetail
   --rp-empty-border: rgba(143, 162, 216, 0.24);
   width: 100%;
   min-width: 0;
+  /*
+   * 封顶而不是写死：内容少（比如重开局只有 1 个玩家）就自然矮，
+   * 内容多（满编 5v5）才封在 572px，多出来的部分在 body 里内部滚动。
+   */
+  max-height: var(--rp-inline-detail-max-height, 572px);
+  display: flex;
+  flex-direction: column;
   margin-top: 8px;
   padding: 10px;
   border: 1px solid rgba(124, 139, 164, 0.14);
@@ -4728,6 +4735,16 @@ function isRenderableGameDetail(detail: GameDetail | null): detail is GameDetail
 .chart-tab {
   min-width: 0;
 }
+
+/* 被 max-height 截住之后，多出来的内容在这里内部滚动。 */
+.inline-detail-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+}
+
 
 .overview-tab {
   display: grid;

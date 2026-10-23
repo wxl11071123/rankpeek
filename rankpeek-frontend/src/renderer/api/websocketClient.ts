@@ -1,6 +1,7 @@
 import { Client, type IMessage } from '@stomp/stompjs'
 import SockJS from 'sockjs-client'
 import type { GameState, CacheUpdateEvent } from '@/types/api'
+import { backendBaseUrl } from './backendUrl.ts'
 
 type GameStateCallback = (state: GameState) => void
 type CacheUpdateCallback = (event: CacheUpdateEvent) => void
@@ -24,7 +25,7 @@ class WebSocketClient {
     const reconnectDelay = this.calculateReconnectDelay()
 
     const client = new Client({
-      webSocketFactory: () => new SockJS('http://127.0.0.1:8080/ws'),
+      webSocketFactory: () => new SockJS(backendBaseUrl() + '/ws'),
       reconnectDelay,
       onConnect: () => {
         if (this.client !== client) {

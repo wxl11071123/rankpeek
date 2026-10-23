@@ -10,6 +10,7 @@ import type {
 import { hasCompleteMatchRecordSummary } from '../../../shared/matchQuality.ts'
 import {
   booleanToInteger,
+  createStatementCache,
   integerToBoolean,
   jsonText,
   normalizedLimit,
@@ -17,7 +18,8 @@ import {
   nullableNumber,
   nullableString,
   nowIso,
-  optionalJsonText
+  optionalJsonText,
+  type PreparedStatementCache
 } from './helpers.ts'
 
 interface MatchRecordRow {
@@ -108,6 +110,8 @@ interface MatchRecordParameters {
 }
 
 export function createMatchRepository(connection: SqliteDatabase): MatchRepository {
+  const prepareCached = createStatementCache(connection)
+
   const upsertRecord = connection.prepare(`
     INSERT INTO match_records (
       region,
@@ -221,6 +225,12 @@ export function createMatchRepository(connection: SqliteDatabase): MatchReposito
     WHERE region = ? AND match_id = ? AND account_puuid = ?
   `)
 
+  const getMatchDetailStatement = connection.prepare(`
+    SELECT *
+    FROM match_details
+    WHERE region = ? AND match_id = ?
+  `)
+
   const upsertDetail = connection.prepare(`
     INSERT INTO match_details (
       region,
@@ -277,13 +287,11 @@ export function createMatchRepository(connection: SqliteDatabase): MatchReposito
     },
 
     listMatchRecordsByAccount(accountPuuid, options) {
-      return listMatchRecords(connection, accountPuuid, options)
+      return listMatchRecords(prepareCached, accountPuuid, options)
     },
 
     getMatchDetail(region, matchId) {
-      const row = connection
-        .prepare('SELECT * FROM match_details WHERE region = ? AND match_id = ?')
-        .get(region, matchId) as MatchDetailRow | undefined
+      const row = getMatchDetailStatement.get(region, matchId) as MatchDetailRow | undefined
 
       return row ? mapMatchDetailRow(row) : null
     },
@@ -295,7 +303,7 @@ export function createMatchRepository(connection: SqliteDatabase): MatchReposito
 }
 
 function listMatchRecords(
-  connection: SqliteDatabase,
+  prepareCached: PreparedStatementCache,
   accountPuuid: string,
   options: MatchRecordListOptions | undefined
 ): MatchRecord[] {
@@ -316,15 +324,15 @@ function listMatchRecords(
     parameters.championId = options.championId
   }
 
-  const rows = connection
-    .prepare(`
-      SELECT *
-      FROM match_records
-      WHERE ${conditions.join(' AND ')}
-      ORDER BY game_creation DESC, id DESC
-      LIMIT @limit OFFSET @offset
-    `)
-    .all(parameters) as MatchRecordRow[]
+  // LIMIT + OFFSET 分页（默认 50 / 上限 200），配合 prepared statement 缓存：
+  // 同一筛选组合只编译一次 SQL，避免轮询时反复 prepare。
+  const rows = prepareCached(`
+    SELECT *
+    FROM match_records
+    WHERE ${conditions.join(' AND ')}
+    ORDER BY game_creation DESC, id DESC
+    LIMIT @limit OFFSET @offset
+  `).all(parameters) as MatchRecordRow[]
 
   return rows.map(mapMatchRecordRow)
 }

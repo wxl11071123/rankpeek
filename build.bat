@@ -171,6 +171,9 @@ if %errorlevel% neq 0 (
 )
 echo [OK] Output integrity labels fixed
 
+:: 产物名跟着 package.json 走，别再手写版本号（这里以前写死 1.0.2，落后了十几个版本）
+for /f "delims=" %%v in ('node -p "require('%FRONTEND_DIR%/package.json').version"') do set "RP_VERSION=%%v"
+
 :: Calculate elapsed time
 set "END_TIME=%time%"
 call :CalculateTime "%START_TIME%" "%END_TIME%"
@@ -181,7 +184,7 @@ echo   Build completed! Elapsed: %ELAPSED%
 echo ========================================
 echo.
 echo Output files:
-echo   - Installer: %FRONTEND_DIR%\release\RankPeek Setup 1.0.2.exe
+echo   - Installer: %FRONTEND_DIR%\release\RankPeek Setup %RP_VERSION%.exe
 echo   - Portable: %FRONTEND_DIR%\release\win-unpacked\
 echo.
 echo File sizes:

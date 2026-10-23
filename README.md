@@ -4,9 +4,9 @@
 
 **赛前看队友，海斗选强化。**
 
-![License](https://img.shields.io/badge/license-MIT-blue.svg)
+![License](https://img.shields.io/badge/license-AGPL--3.0-blue.svg)
 ![Platform](https://img.shields.io/badge/platform-Windows%2010%2B-lightgrey.svg)
-![Version](https://img.shields.io/badge/version-1.1.1-green.svg)
+![Version](https://img.shields.io/badge/version-1.3.0-green.svg)
 
 官网与下载：<https://rankpeek.cn> · [GitHub Releases](https://github.com/wxl11071123/rankpeek/releases)
 
@@ -64,25 +64,23 @@
    rankpeek-backend（在你电脑上）
    Spring Boot · 127.0.0.1:8080
         │
-        │  只有你主动点过「同意贡献」才走这条线
+        │  启动时打一次匿名计数：sha256(本机编号 + 当天日期) + 版本号
         ▼
-   自建服务器（可选，默认关闭）
-   只接收：英雄 / 强化 / 胜负
-        └─ 不含账号、昵称、聊天
+   自建服务器
+   只留：某天有多少台机器 · 版本分布
+        └─ 不含账号、昵称、对局数据，也不记 IP
 ```
 
 ### 每条声明都能核对
 
 | 声明 | 去哪看 |
 | --- | --- |
-| 上传默认关闭 | `rankpeek-frontend/src/renderer/views/HextechView.vue` |
-| 客户端到底发了什么 | `rankpeek-backend/src/main/java/io/rankpeek/hextech/HextechContributionService.java` |
-| 字段白名单 / 绝不上传清单 | `rankpeek-server/service/hextech_ingest.py` |
-| 不存明细，只落匿名计数 | 同上（收到即并计数，不保留逐局记录） |
-| 本机编号只存哈希 | 同上（`sha256(installId + 服务端盐)`） |
-| 去重键跨客户端一致 | `rankpeek-backend/src/test/java/io/rankpeek/hextech/HextechContributionGameKeyTest.java` |
+| 启动时到底发了什么 | `rankpeek-frontend/src/main/dailyPing.ts` |
+| 服务端收到之后做了什么 | `rankpeek-server/service/aggregate_ping.py`（原始日志读完即删） |
+| 原始日志里没有 IP | nginx 该接口的 `log_format` 只取 `$arg_d $arg_k $arg_v` |
+| 跨天对不上是同一个人 | `sha256(本机编号 + 当天日期)` —— 换一天就是另一个值 |
 
-完整的字段白名单、对局哈希算法、保留期为什么不能靠过期删除、怎么撤回，全部写在 **[PRIVACY.md](PRIVACY.md)**。
+完整的字段、去关联方式与保留期，全部写在 **[PRIVACY.md](PRIVACY.md)**。
 
 ## 下载
 

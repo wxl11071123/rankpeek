@@ -37,6 +37,8 @@ export interface RankPeekAnnouncement {
   linkUrl: string | null
   startsAt: string | null
   endsAt: string | null
+  /** panel = 只进铃铛面板；modal = 启动时弹窗。服务端默认 panel。 */
+  display?: 'panel' | 'modal' | null
   isUpdate?: boolean
   createdAt?: string
 }

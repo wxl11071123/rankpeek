@@ -29,7 +29,7 @@
         </span>
         <span v-if="status || dataPackage" class="meta-item">
           {{ t('hextech.dataUpdatedAt') }}
-          <b>{{ dataPackage?.updatedAt ? new Date(dataPackage.updatedAt).toLocaleString() : '-' }}</b>
+          <b>{{ dataUpdatedText }}</b>
         </span>
         <button class="ghost-button" type="button" :disabled="checkingUpdate" @click="reload">
           {{ checkingUpdate ? t('hextech.dataChecking') : t('hextech.checkUpdate') }}
@@ -65,41 +65,13 @@
       </div>
       <!-- 照参考项目 ARAMGG 的做法，把「独占全屏会挡住浮窗」直接写在开关下面 -->
       <p class="overlay-hint">{{ t('hextech.overlayFullscreenHint') }}</p>
-    </section>
-
-    <!-- 匿名数据贡献：未同意时是引导条，已同意时是状态条 -->
-    <section v-if="contribution && !contribution.enabled && !contributeBarHidden" class="contribute-bar">
-      <p class="contribute-copy">{{ t('hextech.contributeBar') }}</p>
-      <div class="contribute-actions">
-        <button class="contribute-accept" type="button" @click="openContributeDialog">
-          {{ t('hextech.contributeBarAgree') }}
-        </button>
-        <button class="ghost-button" type="button" @click="hideContributeBar">
-          {{ t('hextech.contributeBarNever') }}
-        </button>
-      </div>
-    </section>
-
-    <section v-else-if="contribution && contribution.enabled" class="contribute-bar contribute-bar-active">
-      <div class="contribute-copy">
-        <p>
-          <b>{{ t('hextech.contributeEnabled') }}</b>
-          <span v-if="contribution.contributedThisPatch > 0">
-            · {{ t('hextech.contributeUploaded', { games: contribution.contributedThisPatch }) }}
-          </span>
-        </p>
-        <p v-if="contribution.lastUploadMessage" class="contribute-sub">
-          {{ t('hextech.contributeLastUpload', { message: contribution.lastUploadMessage || '' }) }}
-        </p>
-        <p v-else-if="contribution.pendingGames === 0" class="contribute-sub">
-          {{ t('hextech.contributeNoClient') }}
-        </p>
-      </div>
-      <div class="contribute-actions">
-        <button class="ghost-button" type="button" :disabled="savingContribution" @click="disableContribution">
-          {{ t('hextech.contributeDisable') }}
-        </button>
-      </div>
+      <!-- TAB 唤出需要管理员权限（游戏进程是高完整性的，普通权限读不到它的按键）。
+           **放在这里而不是局内面板**：那是游戏里，玩家看到一行说明也做不了什么；
+           这里是设置页，看完就能去改启动方式。不显示给已经是管理员的玩家。 -->
+      <p v-if="!tabAvailable" class="overlay-hint">{{ t('hextech.overlayTabNeedsAdmin') }}</p>
+      <!-- 游戏跑到副屏时提示。**游戏没在跑时 onPrimary 是 null，不提示** ——
+           没游戏的时候弹这条只会让人困惑。 -->
+      <p v-if="gameOnPrimary === false" class="overlay-hint">{{ t('hextech.overlayNotOnPrimary') }}</p>
     </section>
 
     <nav class="tabs" role="tablist">
@@ -325,38 +297,6 @@
       </ol>
     </section>
 
-    <!-- 首次进入海斗页时的同意弹窗（拒绝后不再自动弹出） -->
-    <div v-if="contributeDialogOpen" class="dialog-backdrop" @click.self="closeContributeDialog">
-      <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="hextech-contribute-title">
-        <h2 id="hextech-contribute-title">{{ t('hextech.contributeTitle') }}</h2>
-        <p class="dialog-intro">{{ t('hextech.contributeIntro') }}</p>
-
-        <div class="dialog-columns">
-          <div>
-            <h3>{{ t('hextech.contributeFieldsTitle') }}</h3>
-            <ul class="field-list">
-              <li v-for="field in contributionPreview?.fields || []" :key="field">{{ field }}</li>
-            </ul>
-          </div>
-          <div>
-            <h3>{{ t('hextech.contributeNeverTitle') }}</h3>
-            <ul class="field-list field-list-never">
-              <li v-for="field in contributionPreview?.neverUploaded || []" :key="field">{{ field }}</li>
-            </ul>
-          </div>
-        </div>
-
-        <p class="dialog-footer">{{ t('hextech.contributeFooter') }}</p>
-        <div class="dialog-actions">
-          <button class="ghost-button" type="button" @click="declineContribution">
-            {{ t('hextech.contributeDecline') }}
-          </button>
-          <button class="contribute-accept" type="button" :disabled="savingContribution" @click="acceptContribution">
-            {{ t('hextech.contributeAccept') }}
-          </button>
-        </div>
-      </div>
-    </div>
   </div>
 </template>
 
@@ -377,13 +317,12 @@ import type {
   HextechChampionDetail,
   HextechChampionRank,
   HextechChampionTopAugment,
-  HextechContributionPreview,
-  HextechContributionStatus,
   HextechDataPackageStatus,
   HextechStatus
 } from '@/types/api'
 import { championOptionMatchesSearch } from '@/utils/championSearchAliases.ts'
 import { getAugmentIconUrl, getAugmentRarityClass, getChampionIconUrl } from '@/utils/gameAssetUrls'
+import { createVisibilityAwarePolling, type VisibilityAwarePolling } from '@/utils/visibilityAwarePolling'
 
 const { t } = useI18n()
 const route = useRoute()
@@ -404,6 +343,51 @@ const error = ref('')
 const dataPackage = ref<HextechDataPackageStatus | null>(null)
 const checkingUpdate = ref(false)
 
+/**
+ * 游戏内"按 TAB 唤出面板"是否可用。**非管理员运行时为 false**。
+ *
+ * 为什么在这页提示而不是局内面板：那是游戏里，玩家看到说明也做不了什么；
+ * 这里是设置页，看完就能去改启动方式。已经是管理员的玩家看不到这行。
+ *
+ * 默认 true（不显示）—— 拉不到就当作可用，免得在非 Electron 环境里误报。
+ */
+const tabAvailable = ref(true)
+
+/**
+ * 游戏在不在主显示器上。**null = 游戏没在跑 / 读不到 → 不提示**。
+ *
+ * 局内悬浮窗和抓屏区域都按主显示器算，游戏放副屏会错位。
+ * 默认 null（不提示）—— 拿不到就别说，免得没开游戏也弹一条。
+ */
+const gameOnPrimary = ref<boolean | null>(null)
+
+/**
+ * 局内组合/装备快照的状态。**只用来显示"数据版本"** —— 快照在主进程里，
+ * 渲染层通过 `hextech-combo:status` 问它一句就够了。
+ */
+const comboSnapshot = ref<{ patch?: string; games?: number; generatedAt?: number } | null>(null)
+
+async function loadComboSnapshot(): Promise<void> {
+  try {
+    comboSnapshot.value = (await (window as unknown as {
+      electronAPI?: { hextechComboStatus?: () => Promise<{ patch?: string; games?: number; generatedAt?: number }> }
+    }).electronAPI?.hextechComboStatus?.()) ?? null
+  } catch {
+    comboSnapshot.value = null
+  }
+}
+
+async function loadGameOnPrimary(): Promise<void> {
+  try {
+    const r = await (window as unknown as {
+      electronAPI?: { getHextechGameOnPrimary?: () => Promise<{ onPrimary: boolean | null }> }
+    }).electronAPI?.getHextechGameOnPrimary?.()
+    gameOnPrimary.value = r?.onPrimary ?? null
+  } catch {
+    gameOnPrimary.value = null
+  }
+}
+
 const ringState = computed<'ok' | 'loading' | 'error'>(() => {
   if (checkingUpdate.value) return 'loading'
   const state = dataPackage.value?.state
@@ -412,8 +396,25 @@ const ringState = computed<'ok' | 'loading' | 'error'>(() => {
   return 'ok'
 })
 
-/** 数据包没拿到时退回 101 的数据日期，避免这一行空着。 */
-const dataVersionText = computed(() => dataPackage.value?.dataVersion || status.value?.dataDate || '-')
+/**
+ * 数据版本。
+ *
+ * **优先显示我们自己快照的游戏版本**（如 `16.20`），不是 aramgg 那个第三方包的版本 ——
+ * 实测原来显示的是 aramgg 的 `16.19.3`（2026-10-07 的包），而我们的数据是 `16.20`，
+ * 玩家看到的和实际用的对不上。拿不到快照时再退回 aramgg / 101 日期，避免这行空着。
+ */
+const dataVersionText = computed(
+  () => comboSnapshot.value?.patch || dataPackage.value?.dataVersion || status.value?.dataDate || '-'
+)
+
+/** 更新时间：和上面的数据版本对得上（优先用我们自己快照的生成时间）。 */
+const dataUpdatedText = computed(() => {
+  const ours = comboSnapshot.value?.generatedAt
+  if (ours) {
+    return new Date(ours).toLocaleString()
+  }
+  return dataPackage.value?.updatedAt ? new Date(dataPackage.value.updatedAt).toLocaleString() : '-'
+})
 
 const ringTitle = computed(() => {
   if (ringState.value === 'error') {
@@ -444,86 +445,6 @@ const championDetail = ref<HextechChampionDetail | null>(null)
 const championDetailLoading = ref(false)
 
 const hasData = computed(() => augments.value.length > 0 || champions.value.length > 0)
-
-// 匿名数据贡献：默认关闭，只有玩家明确同意后才上传
-const CONTRIBUTE_DIALOG_SEEN_KEY = 'rankpeek.hextech.contributeDialogSeen'
-const contribution = ref<HextechContributionStatus | null>(null)
-const contributionPreview = ref<HextechContributionPreview | null>(null)
-const contributeDialogOpen = ref(false)
-const contributeBarHidden = ref(false)
-const savingContribution = ref(false)
-
-async function loadContribution(): Promise<void> {
-  try {
-    contribution.value = await apiClient.getHextechContribution()
-  } catch {
-    contribution.value = null
-  }
-}
-
-function isContributeDialogSeen(): boolean {
-  try {
-    return window.localStorage.getItem(CONTRIBUTE_DIALOG_SEEN_KEY) === '1'
-  } catch {
-    return true
-  }
-}
-
-function markContributeDialogSeen(): void {
-  try {
-    window.localStorage.setItem(CONTRIBUTE_DIALOG_SEEN_KEY, '1')
-  } catch {
-    // 存储失败时下次仍会提示，不影响功能
-  }
-}
-
-async function openContributeDialog(): Promise<void> {
-  contributeDialogOpen.value = true
-  if (!contributionPreview.value) {
-    try {
-      contributionPreview.value = await apiClient.getHextechContributionPreview()
-    } catch {
-      // 预览失败时弹窗只显示通用说明
-    }
-  }
-}
-
-function closeContributeDialog(): void {
-  contributeDialogOpen.value = false
-}
-
-function hideContributeBar(): void {
-  contributeBarHidden.value = true
-}
-
-async function acceptContribution(): Promise<void> {
-  savingContribution.value = true
-  try {
-    contribution.value = await apiClient.setHextechContributionEnabled(true)
-    markContributeDialogSeen()
-    contributeDialogOpen.value = false
-  } catch {
-    // 失败时保持弹窗打开，玩家可以重试
-  } finally {
-    savingContribution.value = false
-  }
-}
-
-function declineContribution(): void {
-  markContributeDialogSeen()
-  contributeDialogOpen.value = false
-}
-
-async function disableContribution(): Promise<void> {
-  savingContribution.value = true
-  try {
-    contribution.value = await apiClient.setHextechContributionEnabled(false)
-  } catch {
-    // 取消失败时保留原状态
-  } finally {
-    savingContribution.value = false
-  }
-}
 
 const augmentRows = computed(() =>
   [...augments.value].sort((a, b) => (sortKey.value === 'winRate' ? a.winRank - b.winRank : a.pickRank - b.pickRank))
@@ -781,7 +702,13 @@ interface HextechOverlayBridge {
   setHextechOverlayAutoOpen?: (enabled: boolean) => Promise<{ open: boolean; inGameOpen: boolean; autoOpen: boolean }>
 }
 
-let overlayStateTimer: number | null = null
+/**
+ * 悬浮窗开关状态 / 当前对局阵营的兜底刷新间隔。
+ * 开关状态由主进程持有、对局信息由后端缓存，5 秒一次只是兜底；放宽到 15 秒，
+ * 窗口不可见时暂停（手动开关/页面操作仍会立刻刷新状态）。
+ */
+const OVERLAY_STATE_POLL_INTERVAL_MS = 15_000
+let overlayStatePolling: VisibilityAwarePolling | null = null
 
 function overlayApi(): HextechOverlayBridge | undefined {
   return (window as unknown as { electronAPI?: HextechOverlayBridge }).electronAPI
@@ -831,21 +758,29 @@ async function toggleOverlayAutoOpen(): Promise<void> {
 }
 
 onMounted(async () => {
+  // 主动拉一次（不能靠推送：局内窗口那边才订阅）。
+  void (window as unknown as {
+    electronAPI?: { getHextechTabAvailable?: () => Promise<{ available: boolean }> }
+  }).electronAPI?.getHextechTabAvailable?.().then((r) => {
+    if (r && typeof r.available === 'boolean') {
+      tabAvailable.value = r.available
+    }
+  })
   void load()
   void loadDataPackage()
   void loadOverlayState()
-  overlayStateTimer = window.setInterval(() => void loadOverlayState(), 5000)
-  await loadContribution()
-  if (contribution.value && !contribution.value.enabled && !isContributeDialogSeen()) {
-    await openContributeDialog()
-  }
+  overlayStatePolling = createVisibilityAwarePolling(() => {
+    void loadOverlayState()
+    void loadGameOnPrimary()
+  }, OVERLAY_STATE_POLL_INTERVAL_MS)
+  overlayStatePolling.start()
+  void loadGameOnPrimary()
+  void loadComboSnapshot()
 })
 
 onUnmounted(() => {
-  if (overlayStateTimer !== null) {
-    window.clearInterval(overlayStateTimer)
-    overlayStateTimer = null
-  }
+  overlayStatePolling?.stop()
+  overlayStatePolling = null
 })
 </script>
 
@@ -1057,136 +992,6 @@ onUnmounted(() => {
   background: var(--accent-color);
 }
 
-/* ---------- 匿名数据贡献 ---------- */
-.contribute-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 12px 16px;
-  border: 1px solid var(--border-color);
-  border-radius: 4px;
-  background: var(--bg-secondary);
-}
-
-.contribute-bar-active {
-  border-left: 3px solid var(--accent-color);
-}
-
-.contribute-copy {
-  min-width: 0;
-  font-size: 13px;
-  line-height: 1.6;
-  color: var(--text-secondary);
-}
-
-.contribute-copy b {
-  color: var(--text-primary);
-}
-
-.contribute-sub {
-  margin: 2px 0 0;
-  font-size: 12px;
-  color: var(--text-tertiary);
-}
-
-.contribute-actions {
-  display: flex;
-  flex-shrink: 0;
-  gap: 8px;
-}
-
-.contribute-accept {
-  padding: 6px 14px;
-  border: 1px solid var(--accent-color);
-  border-radius: 4px;
-  background: var(--accent-color);
-  color: #fff;
-  font-size: 13px;
-  cursor: pointer;
-  transition: opacity 120ms ease;
-}
-
-.contribute-accept:hover:not(:disabled) {
-  opacity: 0.88;
-}
-
-.contribute-accept:disabled {
-  opacity: 0.55;
-  cursor: default;
-}
-
-.dialog-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 40;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 24px;
-  background: rgba(0, 0, 0, 0.45);
-}
-
-.dialog {
-  width: min(720px, 100%);
-  max-height: 86vh;
-  overflow: auto;
-  padding: 22px 24px;
-  border: 1px solid var(--border-color);
-  border-radius: 4px;
-  background: var(--bg-primary);
-}
-
-.dialog h2 {
-  margin: 0 0 10px;
-  font-size: 17px;
-  color: var(--text-primary);
-}
-
-.dialog-intro {
-  margin: 0 0 16px;
-  font-size: 13px;
-  line-height: 1.7;
-  color: var(--text-secondary);
-}
-
-.dialog-columns {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 18px;
-}
-
-.dialog-columns h3 {
-  margin: 0 0 8px;
-  font-size: 13px;
-  color: var(--text-primary);
-}
-
-.field-list {
-  margin: 0;
-  padding-left: 18px;
-  font-size: 12px;
-  line-height: 1.8;
-  color: var(--text-secondary);
-}
-
-.field-list-never {
-  color: #d9534f;
-}
-
-.dialog-footer {
-  margin: 16px 0 0;
-  font-size: 12px;
-  line-height: 1.7;
-  color: var(--text-secondary);
-}
-
-.dialog-actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 8px;
-  margin-top: 18px;
-}
 
 .page-head {
   display: flex;

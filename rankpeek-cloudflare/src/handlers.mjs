@@ -7,13 +7,47 @@ const JSON_HEADERS = {
   'access-control-allow-headers': 'content-type, authorization'
 }
 
-const HEXTECH_PROXY_ROUTES = new Map([
-  ['/hextech/upload', '/api/v1/upload/batch'],
-  ['/hextech/heartbeat', '/api/v1/telemetry/heartbeat']
-])
-const HEXTECH_MAX_BODY_BYTES = 64 * 1024
-const HEXTECH_MAX_PER_MINUTE = 12
-const hextechRateBuckets = new Map()
+/**
+ * 下载计数用的分类。
+ *
+ * <p>为什么要在 Worker 里自己数：R2 的 B 类操作是混合量 —— 同一台机器「升级」会被算两次
+ * （拉 latest.yml + 下安装包），迅雷这类多线程下载器还会把一次下载拆成几十个 Range 请求。
+ * 那个数字只能当热度趋势，看不出「到底多少次启动、多少次下载」。
+ *
+ * <p>这里按请求形态分开记，不碰任何用户信息：只有「哪天、哪种请求、哪个文件、多少次」。
+ */
+function classifyDownload(fileName, request) {
+  const lower = String(fileName ?? '').toLowerCase()
+  if (lower === 'latest.yml') {
+    return 'update_check'
+  }
+  if (lower.endsWith('.blockmap')) {
+    return 'blockmap'
+  }
+  if (lower.endsWith('.exe')) {
+    // 带 Range 的几乎都是多线程下载器的分片，单独记，免得跟真实下载混在一起
+    return request?.headers?.get('range') ? 'installer_range' : 'installer'
+  }
+  return 'other'
+}
+
+/** 按北京时间的自然日分桶，跟后台看数的时间对得上。 */
+function cnDayKey(date = new Date()) {
+  return new Date(date.getTime() + 8 * 60 * 60 * 1000).toISOString().slice(0, 10)
+}
+
+async function recordDownloadHit(fileName, request, env) {
+  if (!env || !env.DB) {
+    return
+  }
+  const kind = classifyDownload(fileName, request)
+  const now = new Date().toISOString()
+  await env.DB.prepare(
+    'insert into download_hits (day, kind, file, hits, first_seen_at, updated_at) '
+    + 'values (?, ?, ?, 1, ?, ?) '
+    + 'on conflict(day, kind, file) do update set hits = hits + 1, updated_at = excluded.updated_at'
+  ).bind(cnDayKey(), kind, String(fileName ?? '').slice(0, 200), now, now).run()
+}
 
 const FEEDBACK_MAX_PER_HOUR = 5
 const FEEDBACK_CATEGORIES = new Set(['bug', 'suggestion', 'other'])
@@ -27,12 +61,23 @@ export async function handleRequest(request, env, options = {}) {
   const url = new URL(request.url)
   const downloadMatch = url.pathname.match(/^\/download\/(.+)$/)
   if (downloadMatch && request.method === 'GET') {
-    return handleDownload(decodeURIComponent(downloadMatch[1]), env, request)
-  }
-
-  const hextechTarget = HEXTECH_PROXY_ROUTES.get(url.pathname)
-  if (hextechTarget && request.method === 'POST') {
-    return handleHextechProxy(request, env, hextechTarget)
+    const fileName = decodeURIComponent(downloadMatch[1])
+    // 只有真的命中对象才计数：否则扫描器 / 失效的旧链接只要打到 /download/xxx.exe
+    // 就会凭空多算一次"下载"。
+    let pendingHit = null
+    const onHit = () => {
+      pendingHit = recordDownloadHit(fileName, request, env).catch(() => {})
+    }
+    const response = await handleDownload(fileName, env, request, onHit)
+    if (pendingHit) {
+      // 计数失败绝不能影响下载：优先丢给 waitUntil，异常已经在上面吞掉了
+      if (options.ctx && typeof options.ctx.waitUntil === 'function') {
+        options.ctx.waitUntil(pendingHit)
+      } else {
+        await pendingHit
+      }
+    }
+    return response
   }
 
   if (url.pathname === '/app/feedback' && request.method === 'POST') {
@@ -167,7 +212,7 @@ async function handleAnnouncements(url, env, options) {
   const result = await env.DB.prepare(`
     select
       id, title, body, level, link_url, min_version, max_version,
-      platforms, locales, channels, starts_at, ends_at, enabled, created_at
+      platforms, locales, channels, starts_at, ends_at, display, enabled, created_at
     from announcements
     where enabled = 1
     order by created_at desc
@@ -196,7 +241,7 @@ async function handleAnnouncementArchive(url, env, options) {
   const result = await env.DB.prepare(`
     select
       id, title, body, level, link_url, min_version, max_version,
-      platforms, locales, channels, starts_at, ends_at, enabled, created_at
+      platforms, locales, channels, starts_at, ends_at, display, enabled, created_at
     from announcements
     where enabled = 1
     order by created_at desc
@@ -219,7 +264,7 @@ async function handleAdminAnnouncementList(env) {
   const result = await env.DB.prepare(`
     select
       id, title, body, level, link_url, min_version, max_version,
-      platforms, locales, channels, starts_at, ends_at, enabled, created_at, updated_at
+      platforms, locales, channels, starts_at, ends_at, display, enabled, created_at, updated_at
     from announcements
     order by created_at desc
     limit 100
@@ -253,8 +298,8 @@ async function handleAdminAnnouncementCreate(request, env, options) {
   await env.DB.prepare(`
     insert into announcements (
       id, title, body, level, link_url, min_version, max_version,
-      platforms, locales, channels, starts_at, ends_at, enabled, created_at, updated_at
-    ) values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      platforms, locales, channels, starts_at, ends_at, display, enabled, created_at, updated_at
+    ) values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
   `).bind(
     announcement.id,
     announcement.title,
@@ -268,6 +313,7 @@ async function handleAdminAnnouncementCreate(request, env, options) {
     announcement.channels,
     announcement.startsAt,
     announcement.endsAt,
+    announcement.display,
     announcement.enabled ? 1 : 0,
     announcement.createdAt,
     announcement.updatedAt
@@ -354,7 +400,13 @@ function downloadHeaders(object, filename) {
   const headers = new Headers()
   object.writeHttpMetadata(headers)
   headers.set('content-disposition', `attachment; filename="${filename}"`)
-  headers.set('cache-control', 'public, max-age=86400')
+  // 更新清单必须每次回源：它是「有没有新版本」的唯一判据，被缓存住的话
+  // 发版会延迟、撤回更危险（最多 24 小时内还在把用户往已撤回的版本上引）。
+  // 其余对象（安装包、blockmap）内容不会变，长缓存没坏处。
+  headers.set(
+    'cache-control',
+    filename === 'latest.yml' ? 'no-cache, must-revalidate' : 'public, max-age=86400'
+  )
   headers.set('access-control-allow-origin', '*')
   headers.set('accept-ranges', 'bytes')
   return headers
@@ -388,7 +440,7 @@ function parseRangeHeader(header) {
  * 服务端忽略 Range 返回 200 整包时，客户端会把 225MB 的完整安装包当成一个差分块写进去，
  * 文件直接损坏 —— 这就是 1.1.0 没敢发布 .blockmap 的原因。
  */
-async function handleDownload(filename, env, request) {
+async function handleDownload(filename, env, request, onHit) {
   if (!env.DOWNLOADS) {
     return new Response('Storage not configured', { status: 503 })
   }
@@ -400,6 +452,7 @@ async function handleDownload(filename, env, request) {
     if (!object) {
       return new Response(`File not found: ${filename}`, { status: 404 })
     }
+    onHit?.()
     const headers = downloadHeaders(object, filename)
     headers.set('content-length', String(object.size))
     return new Response(object.body, { status: 200, headers })
@@ -409,6 +462,7 @@ async function handleDownload(filename, env, request) {
   if (!head) {
     return new Response(`File not found: ${filename}`, { status: 404 })
   }
+  onHit?.()
   const total = head.size
   const start = parsed.suffix === undefined ? parsed.start : Math.max(0, total - parsed.suffix)
   const end = parsed.suffix !== undefined || parsed.end === null
@@ -433,74 +487,6 @@ async function handleDownload(filename, env, request) {
   headers.set('content-range', `bytes ${start}-${end}/${total}`)
   headers.set('content-length', String(end - start + 1))
   return new Response(object.body, { status: 206, headers })
-}
-
-/**
- * 把客户端的匿名海斗数据转发到自建服务器。
- *
- * 客户端 -> https://api.rankpeek.cn/hextech/upload（TLS）-> http://<自建 IP>/api/v1/upload/batch
- * 共享密钥只存在于 Worker secret 与服务器上，客户端拿不到；服务端会拒绝没有密钥的写入。
- */
-async function handleHextechProxy(request, env, targetPath) {
-  const baseUrl = String(env.HEXTECH_INGEST_URL || '').replace(/\/+$/, '')
-  if (!baseUrl) {
-    return jsonResponse({ success: false, error: { code: 'PROXY_NOT_CONFIGURED', message: 'ingest host is not configured' } }, 503)
-  }
-  const secret = env.HEXTECH_PROXY_SECRET
-  if (!secret) {
-    return jsonResponse({ success: false, error: { code: 'PROXY_NOT_CONFIGURED', message: 'ingest proxy is not configured' } }, 503)
-  }
-
-  const declaredLength = Number(request.headers.get('content-length') || 0)
-  if (Number.isFinite(declaredLength) && declaredLength > HEXTECH_MAX_BODY_BYTES) {
-    return jsonResponse({ success: false, error: { code: 'PAYLOAD_TOO_LARGE' } }, 413)
-  }
-
-  const ipHash = await hashRequestIp(request, env)
-  if (isHextechRateLimited(ipHash)) {
-    return jsonResponse({ success: false, error: { code: 'RATE_LIMITED' } }, 429)
-  }
-
-  const body = await request.text()
-  if (body.length > HEXTECH_MAX_BODY_BYTES) {
-    return jsonResponse({ success: false, error: { code: 'PAYLOAD_TOO_LARGE' } }, 413)
-  }
-
-  let upstream
-  try {
-    upstream = await fetch(baseUrl + targetPath, {
-      method: 'POST',
-      headers: { 'content-type': 'application/json', 'x-rankpeek-proxy': secret },
-      body
-    })
-  } catch (error) {
-    return jsonResponse({ success: false, error: { code: 'UPSTREAM_UNAVAILABLE', message: String(error) } }, 502)
-  }
-
-  const text = await upstream.text()
-  return new Response(text, {
-    status: upstream.status,
-    headers: {
-      'content-type': 'application/json; charset=utf-8',
-      'cache-control': 'no-store'
-    }
-  })
-}
-
-function isHextechRateLimited(ipHash) {
-  const minute = Math.floor(Date.now() / 60000)
-  const suffix = ':' + minute
-  const key = ipHash + suffix
-  const count = (hextechRateBuckets.get(key) || 0) + 1
-  hextechRateBuckets.set(key, count)
-  if (hextechRateBuckets.size > 4096) {
-    for (const existing of hextechRateBuckets.keys()) {
-      if (!existing.endsWith(suffix)) {
-        hextechRateBuckets.delete(existing)
-      }
-    }
-  }
-  return count > HEXTECH_MAX_PER_MINUTE
 }
 
 async function readJsonBody(request) {
@@ -549,6 +535,18 @@ function normalizeFeedbackPayload(value) {
   }
 }
 
+/*
+ * 公告的展示方式。
+ *   panel —— 只进铃铛面板（默认，历史行为）
+ *   modal —— 启动时弹窗，用户关掉后记在本地，不再重复弹
+ */
+const ANNOUNCEMENT_DISPLAYS = new Set(['panel', 'modal'])
+
+function normalizeAnnouncementDisplay(value) {
+  const display = normalizeString(value, 20)
+  return ANNOUNCEMENT_DISPLAYS.has(display) ? display : 'panel'
+}
+
 function normalizeAnnouncementPayload(value) {
   if (!isRecord(value)) {
     return { ok: false, message: 'Announcement payload must be an object' }
@@ -593,7 +591,8 @@ function normalizeAnnouncementPayload(value) {
       channels: normalizeCsvSetting(value.channels, 'stable'),
       startsAt: startsAt.value,
       endsAt: endsAt.value,
-      enabled: value.enabled !== false
+      enabled: value.enabled !== false,
+      display: normalizeAnnouncementDisplay(value.display)
     }
   }
 }
@@ -877,7 +876,8 @@ function mapAnnouncementRow(row) {
     level: row.level || 'info',
     linkUrl: row.link_url || null,
     startsAt: row.starts_at || null,
-    endsAt: row.ends_at || null
+    endsAt: row.ends_at || null,
+    display: row.display || 'panel'
   }
 }
 

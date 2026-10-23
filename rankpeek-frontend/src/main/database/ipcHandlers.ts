@@ -1,4 +1,6 @@
 import type {
+  AiAnalysisCursor,
+  AiAnalysisResult,
   AiMemoryExportPayload,
   AiMemoryExportResult,
   AiAnalysisDeleteOptions,
@@ -12,6 +14,7 @@ import type {
   MatchRecordListOptions,
   SummonerAccountInput
 } from './types.ts'
+import { AI_MEMORY_EXPORT_BATCH_SIZE } from './repositories/aiAnalysisRepository.ts'
 
 type IpcHandler = (_event: unknown, payload?: unknown) => unknown | Promise<unknown>
 
@@ -177,8 +180,12 @@ export function registerDatabaseIpcHandlers(
       return failure('AI memory export is unavailable')
     }
 
-    return runDatabaseHandlerAsync('db:ai:exportMemory', logger, async () => {
-      const exportPayload = getDatabase().aiAnalyses.exportMemory(payload)
+    return runDatabaseHandler('db:ai:exportMemory', logger, async () => {
+      // 导出可能包含上千条 AI 记录（每条都带 output_json 大文本）：
+      // 以前是一次 .all() 同步扫全表再写文件，整段都堵在主线程上。
+      // 现在按批读取 + 每批之间 setImmediate 让出事件循环，悬浮窗/鼠标不会被卡住；
+      // 返回的数据内容和顺序（created_at DESC, id DESC）保持不变。
+      const exportPayload = await collectAiMemoryExportPayload(getDatabase(), payload)
       return options.exportAiMemory?.({
         accountPuuid: payload,
         payload: exportPayload
@@ -195,27 +202,18 @@ export function registerDatabaseIpcHandlers(
   ))
 }
 
-function runDatabaseHandler<T>(
+/**
+ * 统一的 handler 包装。
+ *
+ * 必须是 async：远程（宿主进程）模式下 getDatabase() 是 Proxy，每个调用返回 Promise。
+ * 如果这里同步返回 { success: true, data: Promise }，Electron 序列化这个信封时会直接抛
+ * "An object could not be cloned"，所以这里一律 await 之后再装信封。
+ * 进程内模式下 await 一个普通值同样是原语义，行为不变。
+ */
+async function runDatabaseHandler<T>(
   channel: string,
   logger: LocalDatabaseLogger,
-  operation: () => T
-): DatabaseIpcResult<T> {
-  try {
-    return {
-      success: true,
-      data: operation()
-    }
-  } catch (error) {
-    const message = error instanceof Error ? error.message : String(error)
-    logger.error(`Database IPC handler failed (${channel}): ${message}`)
-    return failure(message)
-  }
-}
-
-async function runDatabaseHandlerAsync<T>(
-  channel: string,
-  logger: LocalDatabaseLogger,
-  operation: () => Promise<T> | T
+  operation: () => T | Promise<T>
 ): Promise<DatabaseIpcResult<T>> {
   try {
     return {
@@ -227,6 +225,53 @@ async function runDatabaseHandlerAsync<T>(
     logger.error(`Database IPC handler failed (${channel}): ${message}`)
     return failure(message)
   }
+}
+
+/**
+ * 分批组装 AI 记忆导出数据。
+ *
+ * - 用仓库的键集游标分页逐批读取（每批最多 AI_MEMORY_EXPORT_BATCH_SIZE 行），
+ *   不会一次性把整张表的 output_json 全读进内存；
+ * - 每批之间 await 一个 setImmediate，把主线程还给窗口/IPC/鼠标事件，
+ *   单次同步执行时间从「整表导出」降到「一批」；
+ * - 用 listAnalysisResultsPage 而不是原来的 Generator：远程（宿主进程）模式下
+ *   生成器没法跨进程传递，分页调用才能在两种模式下走同一条代码路径。
+ * - exportedAt / stats / records 的顺序和含义与原来 db.aiAnalyses.exportMemory() 完全一致。
+ */
+async function collectAiMemoryExportPayload(
+  database: LocalDatabase,
+  accountPuuid: string
+): Promise<AiMemoryExportPayload> {
+  const exportedAt = new Date().toISOString()
+  const stats = await database.aiAnalyses.getMemoryStats(accountPuuid)
+  const records: AiAnalysisResult[] = []
+  let cursor: AiAnalysisCursor | null = null
+
+  while (true) {
+    const page = await database.aiAnalyses.listAnalysisResultsPage(accountPuuid, cursor, AI_MEMORY_EXPORT_BATCH_SIZE)
+    records.push(...page.records)
+
+    if (!page.nextCursor) {
+      break
+    }
+
+    cursor = page.nextCursor
+    await yieldToEventLoop()
+  }
+
+  return {
+    accountPuuid,
+    exportedAt,
+    stats,
+    records
+  }
+}
+
+/** 让出一轮事件循环：批与批之间把主线程留给窗口/IPC/鼠标事件。 */
+function yieldToEventLoop(): Promise<void> {
+  return new Promise((resolve) => {
+    setImmediate(resolve)
+  })
 }
 
 function failure(error: string): DatabaseIpcResult<never> {

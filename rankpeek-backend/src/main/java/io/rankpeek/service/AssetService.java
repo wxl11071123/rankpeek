@@ -60,6 +60,18 @@ public class AssetService {
     private final Map<Long, PerkMetadata> perkMetadataCache = new ConcurrentHashMap<>();
     private volatile long lastPerkMetadataRefreshAttemptAt = 0L;
     private volatile long lastAssetRefreshAttemptAt = 0L;
+    /**
+     * 同一份资产刚有人加载过就别再拉一遍。
+     *
+     * <p>并发首访（比如海斗页一次铺开好几个图标）会让多个线程同时命中缓存未命中分支，
+     * 同一份 {@code cherry-augments.json} 被反序列化好几遍 —— 日志里实测同时拉了 3 次。
+     * 加锁 + 这个时间窗之后，只有第一个线程真去拉。
+     */
+    private static final long LCU_ASSET_LOAD_MIN_GAP_MS = 10_000L;
+    private volatile long lastChampionLoadAt = 0L;
+    private volatile long lastItemLoadAt = 0L;
+    private volatile long lastSpellLoadAt = 0L;
+    private volatile long lastAugmentLoadAt = 0L;
     // 海克斯强化缓存 (id -> iconPath)
     private final Map<Long, String> augmentIconPathCache = new ConcurrentHashMap<>();
     private final Map<Long, AugmentMetadata> augmentMetadataCache = new ConcurrentHashMap<>();
@@ -162,7 +174,12 @@ public class AssetService {
     /**
      * 加载英雄列表
      */
-    private void loadChampions() {
+    private synchronized void loadChampions() {
+        long loadStartedAt = System.currentTimeMillis();
+        if (!championCache.isEmpty() && loadStartedAt - lastChampionLoadAt < LCU_ASSET_LOAD_MIN_GAP_MS) {
+            return;
+        }
+        lastChampionLoadAt = loadStartedAt;
         try {
             // 路径必须带 .json 后缀，否则 LCU 返回 400 "Failed to serve"。
             Champion[] champions = lcuHttpClient.get("lol-game-data/assets/v1/champion-summary.json", Champion[].class);
@@ -192,7 +209,12 @@ public class AssetService {
     /**
      * 加载装备列表
      */
-    private void loadItems() {
+    private synchronized void loadItems() {
+        long loadStartedAt = System.currentTimeMillis();
+        if (!itemIconPathCache.isEmpty() && loadStartedAt - lastItemLoadAt < LCU_ASSET_LOAD_MIN_GAP_MS) {
+            return;
+        }
+        lastItemLoadAt = loadStartedAt;
         try {
             Item[] items = lcuHttpClient.get("lol-game-data/assets/v1/items.json", Item[].class);
             if (items != null) {
@@ -214,7 +236,12 @@ public class AssetService {
     /**
      * 加载召唤师技能列表
      */
-    private void loadSpells() {
+    private synchronized void loadSpells() {
+        long loadStartedAt = System.currentTimeMillis();
+        if (!spellIconPathCache.isEmpty() && loadStartedAt - lastSpellLoadAt < LCU_ASSET_LOAD_MIN_GAP_MS) {
+            return;
+        }
+        lastSpellLoadAt = loadStartedAt;
         try {
             Spell[] spells = lcuHttpClient.get("lol-game-data/assets/v1/summoner-spells.json", Spell[].class);
             if (spells != null) {
@@ -655,7 +682,12 @@ public class AssetService {
     /**
      * 加载海克斯强化列表 (cherry-augments)
      */
-    private void loadAugments() {
+    private synchronized void loadAugments() {
+        long loadStartedAt = System.currentTimeMillis();
+        if (!augmentMetadataCache.isEmpty() && loadStartedAt - lastAugmentLoadAt < LCU_ASSET_LOAD_MIN_GAP_MS) {
+            return;
+        }
+        lastAugmentLoadAt = loadStartedAt;
         try {
             CherryAugment[] augments = lcuHttpClient.get("lol-game-data/assets/v1/cherry-augments.json", CherryAugment[].class);
             if (augments != null) {

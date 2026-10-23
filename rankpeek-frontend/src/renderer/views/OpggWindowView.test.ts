@@ -72,7 +72,7 @@ test('OP.GG champion search includes common Chinese nicknames beyond the officia
 test('OP.GG polling ignores rank position and other player changes after the initial auto jump', () => {
   const source = readFileSync(new URL('./OpggWindowView.vue', import.meta.url), 'utf8')
   const autoApply = source.match(/function applyCurrentGameQueryForTrigger\(query: OpggChampionQuery, trigger\?: OpggAutoApplyTrigger\) \{[\s\S]*?function applyCurrentGameQuery\(query: OpggChampionQuery\)/)?.[0] || ''
-  const pollBlock = source.match(/pollTimer = setInterval\(\(\) => \{[\s\S]*?\}, 4000\)/)?.[0] || ''
+  const pollBlock = source.match(/function startCurrentGamePolling\(\) \{[\s\S]*?\n\}/)?.[0] || ''
 
   assert.match(autoApply, /if \(!followCurrentGame\.value \|\| !trigger\)/)
   assert.match(autoApply, /if \(trigger === 'initial'\)/)
@@ -85,6 +85,10 @@ test('OP.GG polling ignores rank position and other player changes after the ini
   assert.doesNotMatch(autoApply, /buildAutoQueryKey/)
   assert.doesNotMatch(autoApply, /resolveRankedTier\(query\.tier\)[\s\S]*resolveRankedPosition\(query\.position\)/)
   assert.match(pollBlock, /refreshCurrentGameQuery\(\{ apply: 'champion-change' \}\)/)
+  // 轮询从 4 秒放宽到 15 秒，且窗口不可见时由 visibility-aware 工具暂停
+  assert.match(source, /const CURRENT_GAME_POLL_INTERVAL_MS = 15_000/)
+  assert.match(source, /createVisibilityAwarePolling\(/)
+  assert.match(source, /stopCurrentGamePolling\(\)/)
 })
 
 test('OP.GG default filter refresh keeps the last tier during transient rank reloads', () => {

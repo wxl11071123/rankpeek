@@ -5,7 +5,8 @@ import { readFileSync } from 'node:fs'
 test('standalone routes hide the sidebar and skip main-window auto navigation', () => {
   const source = readFileSync(new URL('./App.vue', import.meta.url), 'utf8')
 
-  assert.doesNotMatch(source, /import AppAnnouncements from '@\/components\/AppAnnouncements\.vue'/)
+  // 启动弹窗挂回来了：只有服务端标了 display === 'modal' 的公告才会弹
+  assert.match(source, /import AppAnnouncements from '@\/components\/AppAnnouncements\.vue'/)
   assert.match(source, /const isStandaloneRoute = computed\(\(\) => isStandaloneRuntimeRoute\(\)\)/)
   // 先看窗口自己的 hash：挂载时路由还没解析完，只看 currentRoute 会让悬浮窗被当成普通窗口
   assert.match(
@@ -13,12 +14,15 @@ test('standalone routes hide the sidebar and skip main-window auto navigation', 
     /function isStandaloneRuntimeRoute\(\) \{[\s\S]*hash\.startsWith\('#\/overlay'\)[\s\S]*hash\.startsWith\('#\/opgg'\)[\s\S]*meta\.standalone === true/
   )
   assert.match(source, /if \(!isStandaloneRuntimeRoute\(\)\) \{[\s\S]*void gameStore\.initConnection\(\)/)
-  assert.match(source, /if \(isStandaloneRoute\.value\) \{[\s\S]*void gameStore\.checkConnection\(\)[\s\S]*standaloneConnectionTimer = setInterval/)
+  assert.match(source, /if \(isStandaloneRoute\.value\) \{[\s\S]*void gameStore\.checkConnection\(\)[\s\S]*createVisibilityAwarePolling\([\s\S]*standaloneConnectionPolling\.start\(\)/)
   assert.match(source, /if \(!isStandaloneRoute\.value\) \{[\s\S]*createGameflowAutoNavigator\(router\)/)
-  assert.match(source, /clearInterval\(standaloneConnectionTimer\)/)
+  // 独立窗口的兜底轮询：15 秒一次 + 不可见暂停（不是 5 秒一直打）
+  assert.match(source, /const STANDALONE_CONNECTION_POLL_INTERVAL_MS = 15_000/)
+  assert.match(source, /import \{ createVisibilityAwarePolling, type VisibilityAwarePolling \} from '@\/utils\/visibilityAwarePolling'/)
+  assert.match(source, /standaloneConnectionPolling\?\.stop\(\)/)
   assert.match(source, /<TitleBar v-if="!isOverlayWindow" \/>/)
   assert.match(source, /<Sidebar v-if="!isStandaloneRoute" \/>/)
-  assert.doesNotMatch(source, /<AppAnnouncements v-if="!isStandaloneRoute" \/>/)
+  assert.match(source, /<AppAnnouncements v-if="!isStandaloneRoute" \/>/)
   assert.match(
     source,
     /:class="\{ 'main-content-standalone': isStandaloneRoute, 'main-content-overlay': isOverlayWindow \}"/

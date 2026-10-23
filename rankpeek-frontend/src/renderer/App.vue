@@ -3,9 +3,10 @@ import { computed, onBeforeUnmount, onMounted, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import TitleBar from '@/components/layout/TitleBar.vue'
 import Sidebar from '@/components/layout/Sidebar.vue'
+import AppAnnouncements from '@/components/AppAnnouncements.vue'
 import { createGameflowAutoNavigator } from '@/services/gameflowAutoNavigation'
-import { createHextechAutoNavigator } from '@/services/hextechAutoNavigation'
 import { useGameStore } from '@/stores/game'
+import { createVisibilityAwarePolling, type VisibilityAwarePolling } from '@/utils/visibilityAwarePolling'
 
 const gameStore = useGameStore()
 const router = useRouter()
@@ -30,8 +31,14 @@ watch(
 
 let removeTrayNavigateListener: (() => void) | null = null
 let stopGameflowAutoNavigation: (() => void) | null = null
-let stopHextechAutoNavigation: (() => void) | null = null
-let standaloneConnectionTimer: ReturnType<typeof setInterval> | null = null
+let standaloneConnectionPolling: VisibilityAwarePolling | null = null
+
+/**
+ * 独立窗口（悬浮窗 / OP.GG）的连接巡检间隔。
+ * 连接状态由事件推送主导，这里只是兜底：窗口不可见时暂停，可见时立即补一次，
+ * 间隔从 5 秒放宽到 15 秒，避免和后端自己的 5 秒 LCU 轮询叠加。
+ */
+const STANDALONE_CONNECTION_POLL_INTERVAL_MS = 15_000
 
 if (!isStandaloneRuntimeRoute()) {
   void gameStore.initConnection()
@@ -55,15 +62,17 @@ function isStandaloneRuntimeRoute() {
 
 onMounted(() => {
   if (isStandaloneRoute.value) {
+    // 先拉一次，再挂低频兜底轮询（同一数据只保留一个定时器，重复挂载也不会叠加）。
     void gameStore.checkConnection()
-    standaloneConnectionTimer = setInterval(() => {
+    standaloneConnectionPolling = createVisibilityAwarePolling(() => {
       void gameStore.checkConnection()
-    }, 5000)
+    }, STANDALONE_CONNECTION_POLL_INTERVAL_MS)
+    standaloneConnectionPolling.start()
   }
 
   if (!isStandaloneRoute.value) {
+    // 海斗选人的自动跳转已移除：它和「BP 自动进对战信息」会抢路由，两边打架
     stopGameflowAutoNavigation = createGameflowAutoNavigator(router)
-    stopHextechAutoNavigation = createHextechAutoNavigator(router)
   }
 
   if (isStandaloneRoute.value || !window.electronAPI?.onTrayNavigate) {
@@ -84,18 +93,15 @@ onBeforeUnmount(() => {
   removeTrayNavigateListener = null
   stopGameflowAutoNavigation?.()
   stopGameflowAutoNavigation = null
-  stopHextechAutoNavigation?.()
-  stopHextechAutoNavigation = null
-  if (standaloneConnectionTimer) {
-    clearInterval(standaloneConnectionTimer)
-    standaloneConnectionTimer = null
-  }
+  standaloneConnectionPolling?.stop()
+  standaloneConnectionPolling = null
 })
 </script>
 
 <template>
   <div class="app-container" :class="{ 'app-container-overlay': isOverlayWindow }">
     <TitleBar v-if="!isOverlayWindow" />
+    <AppAnnouncements v-if="!isStandaloneRoute" />
     <div class="app-content">
       <Sidebar v-if="!isStandaloneRoute" />
       <main
@@ -103,7 +109,9 @@ onBeforeUnmount(() => {
         :class="{ 'main-content-standalone': isStandaloneRoute, 'main-content-overlay': isOverlayWindow }"
       >
         <router-view v-slot="{ Component }">
-          <transition name="fade" mode="out-in">
+          <!-- 透明局内窗口不走路由淡出等待：遮挡／热更新时可能卡在空占位，连监听与扫描也被卸载。 -->
+          <component v-if="isOverlayWindow" :is="Component" />
+          <transition v-else name="fade" mode="out-in">
             <component :is="Component" />
           </transition>
         </router-view>

@@ -612,15 +612,6 @@
         "allPublicFields":  true
     },
     {
-        "name":  "io.rankpeek.hextech.HextechContributionService$State",
-        "allDeclaredConstructors":  true,
-        "allPublicConstructors":  true,
-        "allDeclaredMethods":  true,
-        "allPublicMethods":  true,
-        "allDeclaredFields":  true,
-        "allPublicFields":  true
-    },
-    {
         "name":  "io.rankpeek.hextech.HextechSnapshot",
         "allDeclaredConstructors":  true,
         "allPublicConstructors":  true,
