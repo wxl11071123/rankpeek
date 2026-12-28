@@ -1,0 +1,24 @@
+{
+  "accountId": 123456789,
+  "displayName": "",
+  "gameName": "测试玩家",
+  "internalName": "",
+  "nameChangeFlag": false,
+  "percentCompleteForNextLevel": 20,
+  "privacy": "PUBLIC",
+  "profileIconId": 3546,
+  "puuid": "00000000-0000-0000-0000-00000000aaaa",
+  "rerollPoints": {
+    "currentPoints": 0,
+    "maxRolls": 2,
+    "numberOfRolls": 0,
+    "pointsCostToRoll": 250,
+    "pointsToReroll": 250
+  },
+  "summonerId": 123456789,
+  "summonerLevel": 110,
+  "tagLine": "12345",
+  "unnamed": true,
+  "xpSinceLastLevel": 622,
+  "xpUntilNextLevel": 3072
+}

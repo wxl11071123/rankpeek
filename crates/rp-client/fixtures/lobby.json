@@ -1,0 +1,38 @@
+{
+  "lobbyId": "lobby-1",
+  "queueId": 420,
+  "gameConfig": {
+    "queueId": 420,
+    "gameMode": "CLASSIC",
+    "isCustom": false
+  },
+  "members": [
+    {
+      "puuid": "me-puuid-0001",
+      "summonerId": 1001,
+      "summonerName": "测试本人",
+      "isLeader": true,
+      "ready": true,
+      "teamId": 1,
+      "position": "mid"
+    },
+    {
+      "puuid": "ally-puuid-0002",
+      "summonerId": 1002,
+      "summonerName": "队友甲",
+      "isLeader": false,
+      "ready": true,
+      "teamId": 1,
+      "position": "top"
+    },
+    {
+      "puuid": "ally-puuid-0003",
+      "summonerId": 1003,
+      "summonerName": "队友乙",
+      "isLeader": false,
+      "ready": false,
+      "teamId": 1,
+      "position": ""
+    }
+  ]
+}

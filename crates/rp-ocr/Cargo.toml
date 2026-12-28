@@ -1,0 +1,22 @@
+[package]
+name = "rp-ocr"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "OCR 与推荐（工位5）：模型/快照读取、卡牌识别、推荐排序、选牌状态"
+
+[dependencies]
+rp-core = { workspace = true }
+serde = { workspace = true }
+# float_roundtrip：serde_json 默认的快速浮点解析会差 1 ULP，golden 对拍（f64 阈值/探针）
+# 必须逐位一致，因此开启正确舍入的解析路径。
+serde_json = { workspace = true, features = ["float_roundtrip"] }
+thiserror = { workspace = true }
+# gzip：combo.bin / playstyle-augments.bin.gz / equipment/*.pack.gz 都是 gzip 压缩（旧版用 node:zlib）。
+flate2 = "1.1"
+
+[dev-dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true, features = ["float_roundtrip"] }
+# 只给 offline_pipeline 示例读真实 PNG 帧用（不进发布二进制）。
+png = "0.18"

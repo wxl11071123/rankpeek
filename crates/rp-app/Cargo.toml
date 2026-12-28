@@ -1,0 +1,35 @@
+[package]
+name = "rp-app"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "RankPeek Rust 原生桌面入口（eframe）"
+
+[[bin]]
+name = "rankpeek"
+path = "src/main.rs"
+
+[dependencies]
+tempfile = "3.27"
+rp-recommend = { path = "../rp-recommend" }
+rp-core = { workspace = true }
+rp-overlay = { workspace = true }
+rp-client = { workspace = true }
+eframe = { workspace = true }
+egui = { workspace = true }
+# 只用于解码旧版 RankPeek 的 icon.png（窗口图标）与头像（LCU JPEG）。
+png = "0.18"
+image = { version = "0.25", default-features = false, features = ["jpeg", "png"] }
+# 海斗榜单页：本地自采数据包解析 + 只读榜单查询（工位7）。
+rp-business = { path = "../rp-business" }
+# 设置持久化：复用旧版 user-store JSON 结构（工位3），写到新的用户目录。
+rp-store = { path = "../rp-store" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+
+# 单实例提示框（MessageBoxW）；仅 Windows。
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_UI_WindowsAndMessaging", "Win32_UI_Controls_Dialogs"] }
+
+[features]
+portable = []

@@ -1,0 +1,37 @@
+[
+  {
+    "name": "home",
+    "label": "首页",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M3.8 11.2 12 4.4l8.2 6.8\"></path>\n  <path d=\"M6.4 10v8.4c0 .7.5 1.2 1.2 1.2h8.8c.7 0 1.2-.5 1.2-1.2V10\"></path>\n  <path d=\"M10 19.6v-5.2h4v5.2\"></path>\n</svg>"
+  },
+  {
+    "name": "gaming",
+    "label": "对战信息",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M7.3 9.2h9.4c2 0 3.5 1.5 3.8 3.5l.5 3.7c.2 1.4-.9 2.6-2.3 2.6-.7 0-1.3-.3-1.7-.8l-1.5-1.8h-7l-1.5 1.8c-.4.5-1 .8-1.7.8-1.4 0-2.5-1.2-2.3-2.6l.5-3.7c.3-2 1.8-3.5 3.8-3.5Z\"></path>\n  <path d=\"M8.2 12.4v3.2\"></path>\n  <path d=\"M6.6 14h3.2\"></path>\n  <path d=\"M15.8 13.1h.1\"></path>\n  <path d=\"M18 15h.1\"></path>\n</svg>"
+  },
+  {
+    "name": "summoner",
+    "label": "战绩查询",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <circle cx=\"10\" cy=\"7.3\" r=\"3.4\"></circle>\n  <path d=\"M3.8 19.4c.7-3.4 2.9-5.1 6.2-5.1 1.7 0 3 .4 4.1 1.2\"></path>\n  <circle cx=\"17\" cy=\"17\" r=\"2.8\"></circle>\n  <path d=\"m19.1 19.1 2 2\"></path>\n</svg>"
+  },
+  {
+    "name": "match-history",
+    "label": "我的战绩",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M4.5 19.2h15\"></path>\n  <path d=\"M6.8 16.3V11\"></path>\n  <path d=\"M12 16.3V6.1\"></path>\n  <path d=\"M17.2 16.3V8.8\"></path>\n  <path d=\"M5.2 5.8h3.1\"></path>\n  <path d=\"M15.8 5.8h3.1\"></path>\n</svg>"
+  },
+  {
+    "name": "ai-analysis",
+    "label": "AI 分析",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M12 3.8l1.4 4.1 4.1 1.4-4.1 1.4L12 14.8l-1.4-4.1-4.1-1.4 4.1-1.4L12 3.8Z\"></path>\n  <path d=\"M5.6 14.6l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z\"></path>\n  <path d=\"M18.2 13.8l.7 1.9 1.9.7-1.9.7-.7 1.9-.7-1.9-1.9-.7 1.9-.7.7-1.9Z\"></path>\n</svg>"
+  },
+  {
+    "name": "hextech",
+    "label": "海斗",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M12 3.2l7 4v9.6l-7 4-7-4V7.2l7-4Z\"></path>\n  <path d=\"M12 8.4l1.5 3.1 3.1 1.5-3.1 1.5L12 17.6l-1.5-3.1L7.4 13l3.1-1.5L12 8.4Z\"></path>\n</svg>"
+  },
+  {
+    "name": "settings",
+    "label": "设置",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" data-icon-name=\"settings-gear\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z\"></path>\n  <circle cx=\"12\" cy=\"12\" r=\"3\"></circle>\n</svg>"
+  }
+]

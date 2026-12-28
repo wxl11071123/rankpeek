@@ -1,0 +1,20 @@
+[package]
+name = "rp-store"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "本地存储与旧数据迁移（工位3）：用户数据、SQLite 兼容、升级/回滚"
+
+[dependencies]
+rp-core = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+# 只读兼容旧版 better-sqlite3 用户库；bundled 自带 SQLite 源码，避免依赖系统 DLL。
+rusqlite = { version = "0.37", features = ["bundled"] }
+# 迁移前后内容校验和（行摘要 / 文件 sha256）。
+sha2 = "0.10"
+rusty-leveldb = "4.0.2"
+
+[dev-dependencies]
+tempfile = "3"

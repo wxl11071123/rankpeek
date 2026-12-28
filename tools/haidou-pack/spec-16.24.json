@@ -1,0 +1,3726 @@
+{
+ "patch": "16.24",
+ "items": [
+  {
+   "name": "万世催化石",
+   "type": "散件",
+   "canonical_ids": [
+    3803
+   ]
+  },
+  {
+   "name": "三相之力",
+   "type": "成装",
+   "canonical_ids": [
+    3078
+   ]
+  },
+  {
+   "name": "不朽盾弓",
+   "type": "成装",
+   "canonical_ids": [
+    6673
+   ]
+  },
+  {
+   "name": "中娅沙漏",
+   "type": "成装",
+   "canonical_ids": [
+    3157
+   ]
+  },
+  {
+   "name": "亡者的板甲",
+   "type": "成装",
+   "canonical_ids": [
+    3742
+   ]
+  },
+  {
+   "name": "亵渎九头蛇",
+   "type": "成装",
+   "canonical_ids": [
+    6698
+   ]
+  },
+  {
+   "name": "仙女护符",
+   "type": "散件",
+   "canonical_ids": [
+    1004
+   ]
+  },
+  {
+   "name": "以太精魂",
+   "type": "散件",
+   "canonical_ids": [
+    3113
+   ]
+  },
+  {
+   "name": "你也有份",
+   "type": "其他",
+   "canonical_ids": [
+    3400
+   ]
+  },
+  {
+   "name": "公理圆弧",
+   "type": "成装",
+   "canonical_ids": [
+    6696
+   ]
+  },
+  {
+   "name": "兰德里的折磨",
+   "type": "成装",
+   "canonical_ids": [
+    6653
+   ]
+  },
+  {
+   "name": "兰顿之兆",
+   "type": "成装",
+   "canonical_ids": [
+    3143
+   ]
+  },
+  {
+   "name": "冰川圆盾",
+   "type": "散件",
+   "canonical_ids": [
+    3024
+   ]
+  },
+  {
+   "name": "冰脉护手",
+   "type": "成装",
+   "canonical_ids": [
+    6662
+   ]
+  },
+  {
+   "name": "冰霜之心",
+   "type": "成装",
+   "canonical_ids": [
+    3110
+   ]
+  },
+  {
+   "name": "净蚀",
+   "type": "散件",
+   "canonical_ids": [
+    3044
+   ]
+  },
+  {
+   "name": "凛冬之临",
+   "type": "成装",
+   "canonical_ids": [
+    3119
+   ]
+  },
+  {
+   "name": "凡性的提醒",
+   "type": "成装",
+   "canonical_ids": [
+    3033
+   ]
+  },
+  {
+   "name": "剑翎",
+   "type": "散件",
+   "canonical_ids": [
+    6690
+   ]
+  },
+  {
+   "name": "十字镐",
+   "type": "散件",
+   "canonical_ids": [
+    1037
+   ]
+  },
+  {
+   "name": "千变者贾修",
+   "type": "成装",
+   "canonical_ids": [
+    6665
+   ]
+  },
+  {
+   "name": "卡莉丝塔的黑色长矛",
+   "type": "其他",
+   "canonical_ids": [
+    3599,
+    3600
+   ]
+  },
+  {
+   "name": "卢安娜的飓风",
+   "type": "成装",
+   "canonical_ids": [
+    3085
+   ]
+  },
+  {
+   "name": "卢登的回声",
+   "type": "成装",
+   "canonical_ids": [
+    6655
+   ]
+  },
+  {
+   "name": "原生质护带",
+   "type": "成装",
+   "canonical_ids": [
+    2525
+   ]
+  },
+  {
+   "name": "反曲之弓",
+   "type": "散件",
+   "canonical_ids": [
+    1043
+   ]
+  },
+  {
+   "name": "吸血鬼节杖",
+   "type": "散件",
+   "canonical_ids": [
+    1053
+   ]
+  },
+  {
+   "name": "命定灰烬",
+   "type": "散件",
+   "canonical_ids": [
+    2508
+   ]
+  },
+  {
+   "name": "基克的聚合",
+   "type": "成装",
+   "canonical_ids": [
+    3050
+   ]
+  },
+  {
+   "name": "增幅典籍",
+   "type": "散件",
+   "canonical_ids": [
+    1052
+   ]
+  },
+  {
+   "name": "复用型药水",
+   "type": "散件",
+   "canonical_ids": [
+    2031
+   ]
+  },
+  {
+   "name": "多米尼克领主的致意",
+   "type": "成装",
+   "canonical_ids": [
+    3036
+   ]
+  },
+  {
+   "name": "夜之锋刃",
+   "type": "成装",
+   "canonical_ids": [
+    3814
+   ]
+  },
+  {
+   "name": "大天使之杖",
+   "type": "成装",
+   "canonical_ids": [
+    3003
+   ]
+  },
+  {
+   "name": "夺萃之镰",
+   "type": "成装",
+   "canonical_ids": [
+    3508
+   ]
+  },
+  {
+   "name": "女妖面纱",
+   "type": "成装",
+   "canonical_ids": [
+    3102
+   ]
+  },
+  {
+   "name": "女神之泪",
+   "type": "散件",
+   "canonical_ids": [
+    3070
+   ]
+  },
+  {
+   "name": "守护者之刃",
+   "type": "散件",
+   "canonical_ids": [
+    3177
+   ]
+  },
+  {
+   "name": "守护者号角",
+   "type": "散件",
+   "canonical_ids": [
+    2051
+   ]
+  },
+  {
+   "name": "守护者战锤",
+   "type": "散件",
+   "canonical_ids": [
+    3184
+   ]
+  },
+  {
+   "name": "守护者法球",
+   "type": "散件",
+   "canonical_ids": [
+    3112
+   ]
+  },
+  {
+   "name": "守望者铠甲",
+   "type": "散件",
+   "canonical_ids": [
+    3082
+   ]
+  },
+  {
+   "name": "实现器",
+   "type": "成装",
+   "canonical_ids": [
+    2522
+   ]
+  },
+  {
+   "name": "岚切",
+   "type": "成装",
+   "canonical_ids": [
+    3095
+   ]
+  },
+  {
+   "name": "巨人腰带",
+   "type": "散件",
+   "canonical_ids": [
+    1011
+   ]
+  },
+  {
+   "name": "巨型九头蛇",
+   "type": "成装",
+   "canonical_ids": [
+    3748
+   ]
+  },
+  {
+   "name": "巨蛇之牙",
+   "type": "成装",
+   "canonical_ids": [
+    6695
+   ]
+  },
+  {
+   "name": "巫妖之祸",
+   "type": "成装",
+   "canonical_ids": [
+    3100
+   ]
+  },
+  {
+   "name": "巫术合剂",
+   "type": "散件",
+   "canonical_ids": [
+    2139
+   ]
+  },
+  {
+   "name": "布甲",
+   "type": "散件",
+   "canonical_ids": [
+    1029
+   ]
+  },
+  {
+   "name": "帝国指令",
+   "type": "成装",
+   "canonical_ids": [
+    4005
+   ]
+  },
+  {
+   "name": "带翼的月板甲",
+   "type": "散件",
+   "canonical_ids": [
+    3066
+   ]
+  },
+  {
+   "name": "幻影之舞",
+   "type": "成装",
+   "canonical_ids": [
+    3046
+   ]
+  },
+  {
+   "name": "幽梦之灵",
+   "type": "成装",
+   "canonical_ids": [
+    3142
+   ]
+  },
+  {
+   "name": "幽魂弯刀",
+   "type": "成装",
+   "canonical_ids": [
+    4004
+   ]
+  },
+  {
+   "name": "幽魂斗篷",
+   "type": "散件",
+   "canonical_ids": [
+    3211
+   ]
+  },
+  {
+   "name": "幽魂面具",
+   "type": "散件",
+   "canonical_ids": [
+    3147
+   ]
+  },
+  {
+   "name": "影焰",
+   "type": "成装",
+   "canonical_ids": [
+    4645
+   ]
+  },
+  {
+   "name": "心之钢",
+   "type": "成装",
+   "canonical_ids": [
+    3084
+   ]
+  },
+  {
+   "name": "恶魔法典",
+   "type": "散件",
+   "canonical_ids": [
+    3108
+   ]
+  },
+  {
+   "name": "愤怒合剂",
+   "type": "散件",
+   "canonical_ids": [
+    2140
+   ]
+  },
+  {
+   "name": "抗魔斗篷",
+   "type": "散件",
+   "canonical_ids": [
+    1033
+   ]
+  },
+  {
+   "name": "振奋盔甲",
+   "type": "成装",
+   "canonical_ids": [
+    3065
+   ]
+  },
+  {
+   "name": "挺进破坏者",
+   "type": "成装",
+   "canonical_ids": [
+    6631
+   ]
+  },
+  {
+   "name": "掘道钻头",
+   "type": "散件",
+   "canonical_ids": [
+    2021
+   ]
+  },
+  {
+   "name": "探索者的护臂",
+   "type": "散件",
+   "canonical_ids": [
+    2420
+   ]
+  },
+  {
+   "name": "提亚马特",
+   "type": "散件",
+   "canonical_ids": [
+    3077
+   ]
+  },
+  {
+   "name": "收集者",
+   "type": "成装",
+   "canonical_ids": [
+    6676
+   ]
+  },
+  {
+   "name": "放血者的诅咒",
+   "type": "成装",
+   "canonical_ids": [
+    8010
+   ]
+  },
+  {
+   "name": "救生索",
+   "type": "散件",
+   "canonical_ids": [
+    4003
+   ]
+  },
+  {
+   "name": "救赎",
+   "type": "成装",
+   "canonical_ids": [
+    3107
+   ]
+  },
+  {
+   "name": "斑比的熔渣",
+   "type": "散件",
+   "canonical_ids": [
+    6660
+   ]
+  },
+  {
+   "name": "斥候弹弓",
+   "type": "散件",
+   "canonical_ids": [
+    3144
+   ]
+  },
+  {
+   "name": "斯塔缇克电刃",
+   "type": "成装",
+   "canonical_ids": [
+    3087
+   ]
+  },
+  {
+   "name": "斯特拉克的挑战护手",
+   "type": "成装",
+   "canonical_ids": [
+    3053
+   ]
+  },
+  {
+   "name": "无尽之刃",
+   "type": "成装",
+   "canonical_ids": [
+    3031
+   ]
+  },
+  {
+   "name": "无用大棒",
+   "type": "散件",
+   "canonical_ids": [
+    1058
+   ]
+  },
+  {
+   "name": "无穷饥渴",
+   "type": "成装",
+   "canonical_ids": [
+    2517
+   ]
+  },
+  {
+   "name": "无终恨意",
+   "type": "成装",
+   "canonical_ids": [
+    2502
+   ]
+  },
+  {
+   "name": "日炎圣盾",
+   "type": "成装",
+   "canonical_ids": [
+    3068
+   ]
+  },
+  {
+   "name": "时光之杖",
+   "type": "成装",
+   "canonical_ids": [
+    6657
+   ]
+  },
+  {
+   "name": "明朗之靴",
+   "type": "鞋子",
+   "canonical_ids": [
+    3158
+   ]
+  },
+  {
+   "name": "星界驱驰",
+   "type": "成装",
+   "canonical_ids": [
+    4629
+   ]
+  },
+  {
+   "name": "星蚀",
+   "type": "成装",
+   "canonical_ids": [
+    6692
+   ]
+  },
+  {
+   "name": "晶体护腕",
+   "type": "散件",
+   "canonical_ids": [
+    3801
+   ]
+  },
+  {
+   "name": "智慧末刃",
+   "type": "成装",
+   "canonical_ids": [
+    3091
+   ]
+  },
+  {
+   "name": "暴风之剑",
+   "type": "散件",
+   "canonical_ids": [
+    1038
+   ]
+  },
+  {
+   "name": "暴食胫甲",
+   "type": "鞋子",
+   "canonical_ids": [
+    3008
+   ]
+  },
+  {
+   "name": "最后的轻语",
+   "type": "散件",
+   "canonical_ids": [
+    3035
+   ]
+  },
+  {
+   "name": "月石再生器",
+   "type": "成装",
+   "canonical_ids": [
+    6617
+   ]
+  },
+  {
+   "name": "朔极之矛",
+   "type": "成装",
+   "canonical_ids": [
+    3161
+   ]
+  },
+  {
+   "name": "末日寒冬",
+   "type": "成装",
+   "canonical_ids": [
+    3121
+   ]
+  },
+  {
+   "name": "枯萎珠宝",
+   "type": "散件",
+   "canonical_ids": [
+    4630
+   ]
+  },
+  {
+   "name": "棘刺背心",
+   "type": "散件",
+   "canonical_ids": [
+    3076
+   ]
+  },
+  {
+   "name": "歌之权冠",
+   "type": "成装",
+   "canonical_ids": [
+    2530
+   ]
+  },
+  {
+   "name": "正午箭袋",
+   "type": "散件",
+   "canonical_ids": [
+    6670
+   ]
+  },
+  {
+   "name": "死亡之舞",
+   "type": "成装",
+   "canonical_ids": [
+    6333
+   ]
+  },
+  {
+   "name": "死刑宣告",
+   "type": "散件",
+   "canonical_ids": [
+    3123
+   ]
+  },
+  {
+   "name": "残暴之力",
+   "type": "散件",
+   "canonical_ids": [
+    2020
+   ]
+  },
+  {
+   "name": "残疫",
+   "type": "成装",
+   "canonical_ids": [
+    3118
+   ]
+  },
+  {
+   "name": "毁坏仪式",
+   "type": "其他",
+   "canonical_ids": [
+    123430
+   ]
+  },
+  {
+   "name": "水银之靴",
+   "type": "鞋子",
+   "canonical_ids": [
+    3111
+   ]
+  },
+  {
+   "name": "水银弯刀",
+   "type": "成装",
+   "canonical_ids": [
+    3139
+   ]
+  },
+  {
+   "name": "水银饰带",
+   "type": "散件",
+   "canonical_ids": [
+    3140
+   ]
+  },
+  {
+   "name": "沃格勒特的巫师帽",
+   "type": "其他",
+   "canonical_ids": [
+    228002
+   ]
+  },
+  {
+   "name": "治疗宝珠",
+   "type": "散件",
+   "canonical_ids": [
+    1006
+   ]
+  },
+  {
+   "name": "法师之靴",
+   "type": "鞋子",
+   "canonical_ids": [
+    3020
+   ]
+  },
+  {
+   "name": "流水法杖",
+   "type": "成装",
+   "canonical_ids": [
+    6616
+   ]
+  },
+  {
+   "name": "海克斯注力刚壁",
+   "type": "成装",
+   "canonical_ids": [
+    3073
+   ]
+  },
+  {
+   "name": "海克斯科技发电机",
+   "type": "散件",
+   "canonical_ids": [
+    3145
+   ]
+  },
+  {
+   "name": "海克斯科技枪刃",
+   "type": "成装",
+   "canonical_ids": [
+    3146
+   ]
+  },
+  {
+   "name": "海克斯科技火箭腰带",
+   "type": "成装",
+   "canonical_ids": [
+    3152
+   ]
+  },
+  {
+   "name": "海克斯镜片 C44",
+   "type": "成装",
+   "canonical_ids": [
+    2523
+   ]
+  },
+  {
+   "name": "海克斯饮魔刀",
+   "type": "散件",
+   "canonical_ids": [
+    3155
+   ]
+  },
+  {
+   "name": "海力亚的回响",
+   "type": "成装",
+   "canonical_ids": [
+    6620
+   ]
+  },
+  {
+   "name": "海妖杀手",
+   "type": "成装",
+   "canonical_ids": [
+    6672
+   ]
+  },
+  {
+   "name": "深渊面具",
+   "type": "成装",
+   "canonical_ids": [
+    8020
+   ]
+  },
+  {
+   "name": "湮灭宝珠",
+   "type": "散件",
+   "canonical_ids": [
+    3916
+   ]
+  },
+  {
+   "name": "灭世者的死亡之帽",
+   "type": "成装",
+   "canonical_ids": [
+    3089
+   ]
+  },
+  {
+   "name": "灵巧披风",
+   "type": "散件",
+   "canonical_ids": [
+    1018
+   ]
+  },
+  {
+   "name": "炼金朋克链锯剑",
+   "type": "成装",
+   "canonical_ids": [
+    6609
+   ]
+  },
+  {
+   "name": "炽天使之拥",
+   "type": "成装",
+   "canonical_ids": [
+    3040
+   ]
+  },
+  {
+   "name": "炽热香炉",
+   "type": "成装",
+   "canonical_ids": [
+    3504
+   ]
+  },
+  {
+   "name": "焚天",
+   "type": "成装",
+   "canonical_ids": [
+    6610
+   ]
+  },
+  {
+   "name": "燃烧宝石",
+   "type": "散件",
+   "canonical_ids": [
+    3067
+   ]
+  },
+  {
+   "name": "爆裂魔杖",
+   "type": "散件",
+   "canonical_ids": [
+    1026
+   ]
+  },
+  {
+   "name": "狂妄",
+   "type": "成装",
+   "canonical_ids": [
+    126697
+   ]
+  },
+  {
+   "name": "狂徒铠甲",
+   "type": "成装",
+   "canonical_ids": [
+    3083
+   ]
+  },
+  {
+   "name": "狂战士胫甲",
+   "type": "鞋子",
+   "canonical_ids": [
+    3006
+   ]
+  },
+  {
+   "name": "狂热",
+   "type": "散件",
+   "canonical_ids": [
+    3086
+   ]
+  },
+  {
+   "name": "猎魔人弩箭",
+   "type": "成装",
+   "canonical_ids": [
+    2512
+   ]
+  },
+  {
+   "name": "玛莫提乌斯之噬",
+   "type": "成装",
+   "canonical_ids": [
+    3156
+   ]
+  },
+  {
+   "name": "班德尔玻璃镜",
+   "type": "散件",
+   "canonical_ids": [
+    4642
+   ]
+  },
+  {
+   "name": "班德尔音管",
+   "type": "成装",
+   "canonical_ids": [
+    2524
+   ]
+  },
+  {
+   "name": "瑞莱的冰晶节杖",
+   "type": "成装",
+   "canonical_ids": [
+    3116
+   ]
+  },
+  {
+   "name": "璀璨回响",
+   "type": "成装",
+   "canonical_ids": [
+    6664
+   ]
+  },
+  {
+   "name": "电震涡流剑",
+   "type": "成装",
+   "canonical_ids": [
+    6699
+   ]
+  },
+  {
+   "name": "界弓",
+   "type": "成装",
+   "canonical_ids": [
+    3302
+   ]
+  },
+  {
+   "name": "疾射火炮",
+   "type": "成装",
+   "canonical_ids": [
+    3094
+   ]
+  },
+  {
+   "name": "短剑",
+   "type": "散件",
+   "canonical_ids": [
+    1042
+   ]
+  },
+  {
+   "name": "破舰者",
+   "type": "成装",
+   "canonical_ids": [
+    3181
+   ]
+  },
+  {
+   "name": "破败王者之刃",
+   "type": "成装",
+   "canonical_ids": [
+    3153
+   ]
+  },
+  {
+   "name": "碎裂的护臂",
+   "type": "散件",
+   "canonical_ids": [
+    2421
+   ]
+  },
+  {
+   "name": "禁忌雕像",
+   "type": "散件",
+   "canonical_ids": [
+    3114
+   ]
+  },
+  {
+   "name": "米凯尔的祝福",
+   "type": "成装",
+   "canonical_ids": [
+    3222
+   ]
+  },
+  {
+   "name": "红水晶",
+   "type": "散件",
+   "canonical_ids": [
+    1028
+   ]
+  },
+  {
+   "name": "纳什之牙",
+   "type": "成装",
+   "canonical_ids": [
+    3115
+   ]
+  },
+  {
+   "name": "纳沃利烁刃",
+   "type": "成装",
+   "canonical_ids": [
+    6675
+   ]
+  },
+  {
+   "name": "终极九头蛇",
+   "type": "成装",
+   "canonical_ids": [
+    226668
+   ]
+  },
+  {
+   "name": "缚炉之斧",
+   "type": "散件",
+   "canonical_ids": [
+    3051
+   ]
+  },
+  {
+   "name": "翠绿屏障",
+   "type": "散件",
+   "canonical_ids": [
+    4632
+   ]
+  },
+  {
+   "name": "耀光",
+   "type": "散件",
+   "canonical_ids": [
+    3057
+   ]
+  },
+  {
+   "name": "考尔菲德的战锤",
+   "type": "散件",
+   "canonical_ids": [
+    3133
+   ]
+  },
+  {
+   "name": "耳语头环",
+   "type": "成装",
+   "canonical_ids": [
+    2526
+   ]
+  },
+  {
+   "name": "育恩塔尔荒野箭",
+   "type": "成装",
+   "canonical_ids": [
+    3032
+   ]
+  },
+  {
+   "name": "自然之力",
+   "type": "成装",
+   "canonical_ids": [
+    4401
+   ]
+  },
+  {
+   "name": "舒瑞娅的战歌",
+   "type": "成装",
+   "canonical_ids": [
+    2065
+   ]
+  },
+  {
+   "name": "花晓之剑",
+   "type": "成装",
+   "canonical_ids": [
+    124011
+   ]
+  },
+  {
+   "name": "荆棘之甲",
+   "type": "成装",
+   "canonical_ids": [
+    3075
+   ]
+  },
+  {
+   "name": "草间人",
+   "type": "其他",
+   "canonical_ids": [
+    3330
+   ]
+  },
+  {
+   "name": "荧尘",
+   "type": "散件",
+   "canonical_ids": [
+    2022
+   ]
+  },
+  {
+   "name": "莫雷洛秘典",
+   "type": "成装",
+   "canonical_ids": [
+    3165
+   ]
+  },
+  {
+   "name": "蓝水晶",
+   "type": "散件",
+   "canonical_ids": [
+    1027
+   ]
+  },
+  {
+   "name": "虚空之杖",
+   "type": "成装",
+   "canonical_ids": [
+    3135
+   ]
+  },
+  {
+   "name": "虚空献祭",
+   "type": "特殊装备",
+   "canonical_ids": [
+    223069
+   ]
+  },
+  {
+   "name": "蜕生",
+   "type": "成装",
+   "canonical_ids": [
+    3137
+   ]
+  },
+  {
+   "name": "裂隙制造者",
+   "type": "成装",
+   "canonical_ids": [
+    4633
+   ]
+  },
+  {
+   "name": "视界专注",
+   "type": "成装",
+   "canonical_ids": [
+    4628
+   ]
+  },
+  {
+   "name": "负极斗篷",
+   "type": "散件",
+   "canonical_ids": [
+    1057
+   ]
+  },
+  {
+   "name": "败魔",
+   "type": "成装",
+   "canonical_ids": [
+    2504
+   ]
+  },
+  {
+   "name": "贪欲九头蛇",
+   "type": "成装",
+   "canonical_ids": [
+    3074
+   ]
+  },
+  {
+   "name": "赛瑞尔达的怨恨",
+   "type": "成装",
+   "canonical_ids": [
+    6694
+   ]
+  },
+  {
+   "name": "轻灵之靴",
+   "type": "鞋子",
+   "canonical_ids": [
+    3009
+   ]
+  },
+  {
+   "name": "遗失的章节",
+   "type": "散件",
+   "canonical_ids": [
+    3802
+   ]
+  },
+  {
+   "name": "金铲铲",
+   "type": "特殊装备",
+   "canonical_ids": [
+    994403
+   ]
+  },
+  {
+   "name": "钢铁印章",
+   "type": "散件",
+   "canonical_ids": [
+    2019
+   ]
+  },
+  {
+   "name": "钢铁合剂",
+   "type": "散件",
+   "canonical_ids": [
+    2138
+   ]
+  },
+  {
+   "name": "钢铁烈阳之匣",
+   "type": "成装",
+   "canonical_ids": [
+    3190
+   ]
+  },
+  {
+   "name": "铁板靴",
+   "type": "鞋子",
+   "canonical_ids": [
+    3047
+   ]
+  },
+  {
+   "name": "锁子甲",
+   "type": "散件",
+   "canonical_ids": [
+    1031
+   ]
+  },
+  {
+   "name": "锯齿短匕",
+   "type": "散件",
+   "canonical_ids": [
+    3134
+   ]
+  },
+  {
+   "name": "长剑",
+   "type": "散件",
+   "canonical_ids": [
+    1036
+   ]
+  },
+  {
+   "name": "阿塔玛的清算",
+   "type": "成装",
+   "canonical_ids": [
+    3039
+   ]
+  },
+  {
+   "name": "霸王血铠",
+   "type": "成装",
+   "canonical_ids": [
+    2501
+   ]
+  },
+  {
+   "name": "鞋子",
+   "type": "鞋子",
+   "canonical_ids": [
+    1001
+   ]
+  },
+  {
+   "name": "风暴狂涌",
+   "type": "成装",
+   "canonical_ids": [
+    4646
+   ]
+  },
+  {
+   "name": "饮血剑",
+   "type": "成装",
+   "canonical_ids": [
+    3072
+   ]
+  },
+  {
+   "name": "骑士之誓",
+   "type": "成装",
+   "canonical_ids": [
+    3109
+   ]
+  },
+  {
+   "name": "鬼索的狂暴之刃",
+   "type": "成装",
+   "canonical_ids": [
+    3124
+   ]
+  },
+  {
+   "name": "魄罗佳肴",
+   "type": "其他",
+   "canonical_ids": [
+    2052
+   ]
+  },
+  {
+   "name": "魔切",
+   "type": "成装",
+   "canonical_ids": [
+    3042
+   ]
+  },
+  {
+   "name": "魔宗",
+   "type": "成装",
+   "canonical_ids": [
+    3004
+   ]
+  },
+  {
+   "name": "黄昏与黎明",
+   "type": "成装",
+   "canonical_ids": [
+    2510
+   ]
+  },
+  {
+   "name": "黎明核心",
+   "type": "成装",
+   "canonical_ids": [
+    6621
+   ]
+  },
+  {
+   "name": "黑色切割者",
+   "type": "成装",
+   "canonical_ids": [
+    3071
+   ]
+  },
+  {
+   "name": "黯影阔剑",
+   "type": "成装",
+   "canonical_ids": [
+    3179
+   ]
+  },
+  {
+   "name": "黯炎火炬",
+   "type": "成装",
+   "canonical_ids": [
+    2503
+   ]
+  }
+ ],
+ "champions": [
+  {
+   "id": 1,
+   "name": "安妮"
+  },
+  {
+   "id": 2,
+   "name": "奥拉夫"
+  },
+  {
+   "id": 3,
+   "name": "加里奥"
+  },
+  {
+   "id": 4,
+   "name": "崔斯特"
+  },
+  {
+   "id": 5,
+   "name": "赵信"
+  },
+  {
+   "id": 6,
+   "name": "厄加特"
+  },
+  {
+   "id": 7,
+   "name": "乐芙兰"
+  },
+  {
+   "id": 8,
+   "name": "弗拉基米尔"
+  },
+  {
+   "id": 9,
+   "name": "费德提克"
+  },
+  {
+   "id": 10,
+   "name": "凯尔"
+  },
+  {
+   "id": 11,
+   "name": "易"
+  },
+  {
+   "id": 12,
+   "name": "阿利斯塔"
+  },
+  {
+   "id": 13,
+   "name": "瑞兹"
+  },
+  {
+   "id": 14,
+   "name": "赛恩"
+  },
+  {
+   "id": 15,
+   "name": "希维尔"
+  },
+  {
+   "id": 16,
+   "name": "索拉卡"
+  },
+  {
+   "id": 17,
+   "name": "提莫"
+  },
+  {
+   "id": 18,
+   "name": "崔丝塔娜"
+  },
+  {
+   "id": 19,
+   "name": "沃里克"
+  },
+  {
+   "id": 20,
+   "name": "努努和威朗普"
+  },
+  {
+   "id": 21,
+   "name": "厄运小姐"
+  },
+  {
+   "id": 22,
+   "name": "艾希"
+  },
+  {
+   "id": 23,
+   "name": "泰达米尔"
+  },
+  {
+   "id": 24,
+   "name": "贾克斯"
+  },
+  {
+   "id": 25,
+   "name": "莫甘娜"
+  },
+  {
+   "id": 26,
+   "name": "基兰"
+  },
+  {
+   "id": 27,
+   "name": "辛吉德"
+  },
+  {
+   "id": 28,
+   "name": "伊芙琳"
+  },
+  {
+   "id": 29,
+   "name": "图奇"
+  },
+  {
+   "id": 30,
+   "name": "卡尔萨斯"
+  },
+  {
+   "id": 31,
+   "name": "科加斯"
+  },
+  {
+   "id": 32,
+   "name": "阿木木"
+  },
+  {
+   "id": 33,
+   "name": "拉莫斯"
+  },
+  {
+   "id": 34,
+   "name": "艾尼维亚"
+  },
+  {
+   "id": 35,
+   "name": "萨科"
+  },
+  {
+   "id": 36,
+   "name": "蒙多医生"
+  },
+  {
+   "id": 37,
+   "name": "娑娜"
+  },
+  {
+   "id": 38,
+   "name": "卡萨丁"
+  },
+  {
+   "id": 39,
+   "name": "艾瑞莉娅"
+  },
+  {
+   "id": 40,
+   "name": "迦娜"
+  },
+  {
+   "id": 41,
+   "name": "普朗克"
+  },
+  {
+   "id": 42,
+   "name": "库奇"
+  },
+  {
+   "id": 43,
+   "name": "卡尔玛"
+  },
+  {
+   "id": 44,
+   "name": "塔里克"
+  },
+  {
+   "id": 45,
+   "name": "维迦"
+  },
+  {
+   "id": 48,
+   "name": "特朗德尔"
+  },
+  {
+   "id": 50,
+   "name": "斯维因"
+  },
+  {
+   "id": 51,
+   "name": "凯特琳"
+  },
+  {
+   "id": 53,
+   "name": "布里茨"
+  },
+  {
+   "id": 54,
+   "name": "墨菲特"
+  },
+  {
+   "id": 55,
+   "name": "卡特琳娜"
+  },
+  {
+   "id": 56,
+   "name": "魔腾"
+  },
+  {
+   "id": 57,
+   "name": "茂凯"
+  },
+  {
+   "id": 58,
+   "name": "雷克顿"
+  },
+  {
+   "id": 59,
+   "name": "嘉文四世"
+  },
+  {
+   "id": 60,
+   "name": "伊莉丝"
+  },
+  {
+   "id": 61,
+   "name": "奥莉安娜"
+  },
+  {
+   "id": 62,
+   "name": "孙悟空"
+  },
+  {
+   "id": 63,
+   "name": "布兰德"
+  },
+  {
+   "id": 64,
+   "name": "李青"
+  },
+  {
+   "id": 67,
+   "name": "薇恩"
+  },
+  {
+   "id": 68,
+   "name": "兰博"
+  },
+  {
+   "id": 69,
+   "name": "卡西奥佩娅"
+  },
+  {
+   "id": 72,
+   "name": "斯卡纳"
+  },
+  {
+   "id": 74,
+   "name": "黑默丁格"
+  },
+  {
+   "id": 75,
+   "name": "内瑟斯"
+  },
+  {
+   "id": 76,
+   "name": "奈德丽"
+  },
+  {
+   "id": 77,
+   "name": "乌迪尔"
+  },
+  {
+   "id": 78,
+   "name": "波比"
+  },
+  {
+   "id": 79,
+   "name": "古拉加斯"
+  },
+  {
+   "id": 80,
+   "name": "潘森"
+  },
+  {
+   "id": 81,
+   "name": "伊泽瑞尔"
+  },
+  {
+   "id": 82,
+   "name": "莫德凯撒"
+  },
+  {
+   "id": 83,
+   "name": "约里克"
+  },
+  {
+   "id": 84,
+   "name": "阿卡丽"
+  },
+  {
+   "id": 85,
+   "name": "凯南"
+  },
+  {
+   "id": 86,
+   "name": "盖伦"
+  },
+  {
+   "id": 89,
+   "name": "蕾欧娜"
+  },
+  {
+   "id": 90,
+   "name": "玛尔扎哈"
+  },
+  {
+   "id": 91,
+   "name": "泰隆"
+  },
+  {
+   "id": 92,
+   "name": "锐雯"
+  },
+  {
+   "id": 96,
+   "name": "克格莫"
+  },
+  {
+   "id": 98,
+   "name": "慎"
+  },
+  {
+   "id": 99,
+   "name": "拉克丝"
+  },
+  {
+   "id": 101,
+   "name": "泽拉斯"
+  },
+  {
+   "id": 102,
+   "name": "希瓦娜"
+  },
+  {
+   "id": 103,
+   "name": "阿狸"
+  },
+  {
+   "id": 104,
+   "name": "格雷福斯"
+  },
+  {
+   "id": 105,
+   "name": "菲兹"
+  },
+  {
+   "id": 106,
+   "name": "沃利贝尔"
+  },
+  {
+   "id": 107,
+   "name": "雷恩加尔"
+  },
+  {
+   "id": 110,
+   "name": "韦鲁斯"
+  },
+  {
+   "id": 111,
+   "name": "诺提勒斯"
+  },
+  {
+   "id": 112,
+   "name": "维克托"
+  },
+  {
+   "id": 113,
+   "name": "瑟庄妮"
+  },
+  {
+   "id": 114,
+   "name": "菲奥娜"
+  },
+  {
+   "id": 115,
+   "name": "吉格斯"
+  },
+  {
+   "id": 117,
+   "name": "璐璐"
+  },
+  {
+   "id": 119,
+   "name": "德莱文"
+  },
+  {
+   "id": 120,
+   "name": "赫卡里姆"
+  },
+  {
+   "id": 121,
+   "name": "卡兹克"
+  },
+  {
+   "id": 122,
+   "name": "德莱厄斯"
+  },
+  {
+   "id": 126,
+   "name": "杰斯"
+  },
+  {
+   "id": 127,
+   "name": "丽桑卓"
+  },
+  {
+   "id": 131,
+   "name": "黛安娜"
+  },
+  {
+   "id": 133,
+   "name": "奎因"
+  },
+  {
+   "id": 134,
+   "name": "辛德拉"
+  },
+  {
+   "id": 136,
+   "name": "奥瑞利安·索尔"
+  },
+  {
+   "id": 141,
+   "name": "凯隐"
+  },
+  {
+   "id": 142,
+   "name": "佐伊"
+  },
+  {
+   "id": 143,
+   "name": "婕拉"
+  },
+  {
+   "id": 145,
+   "name": "卡莎"
+  },
+  {
+   "id": 147,
+   "name": "萨勒芬妮"
+  },
+  {
+   "id": 150,
+   "name": "纳尔"
+  },
+  {
+   "id": 154,
+   "name": "扎克"
+  },
+  {
+   "id": 157,
+   "name": "亚索"
+  },
+  {
+   "id": 161,
+   "name": "维克兹"
+  },
+  {
+   "id": 163,
+   "name": "塔莉垭"
+  },
+  {
+   "id": 164,
+   "name": "卡蜜尔"
+  },
+  {
+   "id": 166,
+   "name": "阿克尚"
+  },
+  {
+   "id": 200,
+   "name": "卑尔维斯"
+  },
+  {
+   "id": 201,
+   "name": "布隆"
+  },
+  {
+   "id": 202,
+   "name": "烬"
+  },
+  {
+   "id": 203,
+   "name": "千珏"
+  },
+  {
+   "id": 221,
+   "name": "泽丽"
+  },
+  {
+   "id": 222,
+   "name": "金克丝"
+  },
+  {
+   "id": 223,
+   "name": "塔姆"
+  },
+  {
+   "id": 233,
+   "name": "贝蕾亚"
+  },
+  {
+   "id": 234,
+   "name": "佛耶戈"
+  },
+  {
+   "id": 235,
+   "name": "赛娜"
+  },
+  {
+   "id": 236,
+   "name": "卢锡安"
+  },
+  {
+   "id": 238,
+   "name": "劫"
+  },
+  {
+   "id": 240,
+   "name": "克烈"
+  },
+  {
+   "id": 245,
+   "name": "艾克"
+  },
+  {
+   "id": 246,
+   "name": "奇亚娜"
+  },
+  {
+   "id": 254,
+   "name": "蔚"
+  },
+  {
+   "id": 266,
+   "name": "亚托克斯"
+  },
+  {
+   "id": 267,
+   "name": "娜美"
+  },
+  {
+   "id": 268,
+   "name": "阿兹尔"
+  },
+  {
+   "id": 350,
+   "name": "悠米"
+  },
+  {
+   "id": 360,
+   "name": "莎弥拉"
+  },
+  {
+   "id": 412,
+   "name": "锤石"
+  },
+  {
+   "id": 420,
+   "name": "俄洛伊"
+  },
+  {
+   "id": 421,
+   "name": "雷克塞"
+  },
+  {
+   "id": 427,
+   "name": "艾翁"
+  },
+  {
+   "id": 429,
+   "name": "卡莉丝塔"
+  },
+  {
+   "id": 432,
+   "name": "巴德"
+  },
+  {
+   "id": 497,
+   "name": "洛"
+  },
+  {
+   "id": 498,
+   "name": "霞"
+  },
+  {
+   "id": 516,
+   "name": "奥恩"
+  },
+  {
+   "id": 517,
+   "name": "塞拉斯"
+  },
+  {
+   "id": 518,
+   "name": "妮蔻"
+  },
+  {
+   "id": 523,
+   "name": "厄斐琉斯"
+  },
+  {
+   "id": 526,
+   "name": "芮尔"
+  },
+  {
+   "id": 555,
+   "name": "派克"
+  },
+  {
+   "id": 711,
+   "name": "薇古丝"
+  },
+  {
+   "id": 777,
+   "name": "永恩"
+  },
+  {
+   "id": 799,
+   "name": "安蓓萨"
+  },
+  {
+   "id": 800,
+   "name": "梅尔"
+  },
+  {
+   "id": 804,
+   "name": "芸阿娜"
+  },
+  {
+   "id": 805,
+   "name": "洛克"
+  },
+  {
+   "id": 875,
+   "name": "瑟提"
+  },
+  {
+   "id": 876,
+   "name": "莉莉娅"
+  },
+  {
+   "id": 887,
+   "name": "格温"
+  },
+  {
+   "id": 888,
+   "name": "烈娜塔 · 戈拉斯克"
+  },
+  {
+   "id": 893,
+   "name": "阿萝拉"
+  },
+  {
+   "id": 895,
+   "name": "尼菈"
+  },
+  {
+   "id": 897,
+   "name": "奎桑提"
+  },
+  {
+   "id": 901,
+   "name": "斯莫德"
+  },
+  {
+   "id": 902,
+   "name": "米利欧"
+  },
+  {
+   "id": 904,
+   "name": "亚恒"
+  },
+  {
+   "id": 910,
+   "name": "彗"
+  },
+  {
+   "id": 950,
+   "name": "纳亚菲利"
+  }
+ ],
+ "augments": [
+  {
+   "id": 1001,
+   "name": "泰坦的坚决",
+   "rarity": 2,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1002,
+   "name": "尖端发明家",
+   "rarity": 1,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1004,
+   "name": "回归基本功",
+   "rarity": 2,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1005,
+   "name": "喂呜喂呜",
+   "rarity": 1,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1006,
+   "name": "利刃华尔兹",
+   "rarity": 2,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1007,
+   "name": "大力",
+   "rarity": 0,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1011,
+   "name": "你摸不到",
+   "rarity": 2,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1013,
+   "name": "星界躯体",
+   "rarity": 1,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1015,
+   "name": "死亡之环",
+   "rarity": 2,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1018,
+   "name": "巨像的勇气",
+   "rarity": 2,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1019,
+   "name": "全凭身法",
+   "rarity": 2,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1020,
+   "name": "黎明使者的坚决",
+   "rarity": 1,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1022,
+   "name": "灵巧",
+   "rarity": 0,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1025,
+   "name": "俯冲轰炸",
+   "rarity": 0,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1026,
+   "name": "唯快不破",
+   "rarity": 0,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1027,
+   "name": "大地苏醒",
+   "rarity": 2,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1028,
+   "name": "侵蚀",
+   "rarity": 0,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1029,
+   "name": "虚幻武器",
+   "rarity": 1,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1030,
+   "name": "尤里卡",
+   "rarity": 2,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1034,
+   "name": "防护面纱",
+   "rarity": 0,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1036,
+   "name": "火上浇油",
+   "rarity": 1,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1037,
+   "name": "急救用具",
+   "rarity": 0,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1038,
+   "name": "有始有终",
+   "rarity": 1,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1041,
+   "name": "歌利亚巨人",
+   "rarity": 2,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1044,
+   "name": "冰寒",
+   "rarity": 0,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1045,
+   "name": "炼狱导管",
+   "rarity": 2,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1046,
+   "name": "炼狱龙魂",
+   "rarity": 0,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1047,
+   "name": "关键暴击",
+   "rarity": 1,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1048,
+   "name": "珠光护手",
+   "rarity": 2,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1051,
+   "name": "点亮他们！",
+   "rarity": 0,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1053,
+   "name": "科学狂人",
+   "rarity": 2,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1054,
+   "name": "物法皆修",
+   "rarity": 2,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1056,
+   "name": "由心及物",
+   "rarity": 0,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1057,
+   "name": "山脉龙魂",
+   "rarity": 0,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1058,
+   "name": "秘术冲拳",
+   "rarity": 2,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1060,
+   "name": "海洋龙魂",
+   "rarity": 0,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1061,
+   "name": "回力OK镖",
+   "rarity": 1,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1062,
+   "name": "全能龙魂",
+   "rarity": 2,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1063,
+   "name": "狂徒豪气",
+   "rarity": 1,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1067,
+   "name": "活力焕发",
+   "rarity": 1,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1068,
+   "name": "循环往复",
+   "rarity": 1,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1071,
+   "name": "更万用的瞄准镜",
+   "rarity": 1,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1072,
+   "name": "炽烈黎明",
+   "rarity": 1,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1073,
+   "name": "暗影疾奔",
+   "rarity": 0,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1074,
+   "name": "缩小射线",
+   "rarity": 1,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1076,
+   "name": "天音爆",
+   "rarity": 0,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1077,
+   "name": "灵魂虹吸",
+   "rarity": 1,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1079,
+   "name": "战争交响乐",
+   "rarity": 2,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1080,
+   "name": "会心防御",
+   "rarity": 0,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1081,
+   "name": "踢踏舞",
+   "rarity": 2,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1084,
+   "name": "穿针引线",
+   "rarity": 1,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1087,
+   "name": "台风",
+   "rarity": 0,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1088,
+   "name": "终极刷新",
+   "rarity": 2,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1092,
+   "name": "易损",
+   "rarity": 1,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1095,
+   "name": "风语者的祝福",
+   "rarity": 2,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1097,
+   "name": "巫师式思考",
+   "rarity": 0,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1098,
+   "name": "急急小子",
+   "rarity": 1,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1103,
+   "name": "面包和黄油",
+   "rarity": 1,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1104,
+   "name": "仆从大师",
+   "rarity": 1,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1105,
+   "name": "家园卫士",
+   "rarity": 0,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1112,
+   "name": "终极不可阻挡",
+   "rarity": 0,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1113,
+   "name": "老练狙神",
+   "rarity": 1,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1115,
+   "name": "最万用的瞄准镜",
+   "rarity": 2,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1116,
+   "name": "闪现向前",
+   "rarity": 1,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1118,
+   "name": "会心治疗",
+   "rarity": 1,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1129,
+   "name": "神射法师",
+   "rarity": 1,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1133,
+   "name": "魔法飞弹",
+   "rarity": 1,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1134,
+   "name": "亮出你的剑",
+   "rarity": 2,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1136,
+   "name": "扇巴掌",
+   "rarity": 0,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1138,
+   "name": "渴血",
+   "rarity": 0,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1141,
+   "name": "全心为你",
+   "rarity": 1,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1149,
+   "name": "不动如山",
+   "rarity": 1,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1150,
+   "name": "面包和果酱",
+   "rarity": 1,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1151,
+   "name": "面包和奶酪",
+   "rarity": 1,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1152,
+   "name": "钢化你心",
+   "rarity": 1,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1154,
+   "name": "海牛阿福的勇士",
+   "rarity": 2,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1156,
+   "name": "沃格勒特的巫师帽",
+   "rarity": 2,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1170,
+   "name": "万用瞄准镜",
+   "rarity": 0,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1180,
+   "name": "超强大脑",
+   "rarity": 1,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1181,
+   "name": "重量级打击手",
+   "rarity": 0,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1187,
+   "name": "闪光弹",
+   "rarity": 0,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1194,
+   "name": "精怪魔法",
+   "rarity": 2,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1195,
+   "name": "巨人杀手",
+   "rarity": 2,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1204,
+   "name": "叠角龙",
+   "rarity": 0,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1205,
+   "name": "物理转魔法",
+   "rarity": 0,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1206,
+   "name": "魔法转物理",
+   "rarity": 0,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1211,
+   "name": "杀戮时间到了",
+   "rarity": 1,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1214,
+   "name": "旋转至胜",
+   "rarity": 0,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1225,
+   "name": "双刀流",
+   "rarity": 2,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1237,
+   "name": "质变：黄金阶",
+   "rarity": 0,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1238,
+   "name": "质变：棱彩阶",
+   "rarity": 1,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1243,
+   "name": "质变：混沌",
+   "rarity": 2,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1301,
+   "name": "神圣干预",
+   "rarity": 1,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1305,
+   "name": "练腿日",
+   "rarity": 0,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1308,
+   "name": "火狐",
+   "rarity": 0,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1310,
+   "name": "小丑学院",
+   "rarity": 2,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1311,
+   "name": "溢流",
+   "rarity": 1,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1314,
+   "name": "强力护盾",
+   "rarity": 0,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1315,
+   "name": "快中求稳",
+   "rarity": 0,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1318,
+   "name": "升级：中娅",
+   "rarity": 0,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1319,
+   "name": "升级：献祭",
+   "rarity": 0,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1320,
+   "name": "升级：收集者",
+   "rarity": 0,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1322,
+   "name": "罪恶快感",
+   "rarity": 1,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1323,
+   "name": "残忍",
+   "rarity": 2,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1324,
+   "name": "蛋白粉奶昔",
+   "rarity": 2,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1325,
+   "name": "玻璃大炮",
+   "rarity": 2,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1326,
+   "name": "夜狩",
+   "rarity": 1,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1328,
+   "name": "暴击律动",
+   "rarity": 1,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1329,
+   "name": "史上最大雪球",
+   "rarity": 2,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1331,
+   "name": "至高天诺言",
+   "rarity": 2,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1332,
+   "name": "不祥契约",
+   "rarity": 2,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1333,
+   "name": "逃跑计划",
+   "rarity": 0,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1335,
+   "name": "夺金",
+   "rarity": 2,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1336,
+   "name": "升级：无尽之刃",
+   "rarity": 1,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1337,
+   "name": "尊我为王",
+   "rarity": 2,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1344,
+   "name": "最终形态",
+   "rarity": 2,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1347,
+   "name": "吵闹鬼",
+   "rarity": 0,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1348,
+   "name": "闪闪现现",
+   "rarity": 0,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1349,
+   "name": "终极唤醒",
+   "rarity": 2,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1353,
+   "name": "坦克引擎",
+   "rarity": 1,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1358,
+   "name": "弹球",
+   "rarity": 1,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1361,
+   "name": "艾卡西亚的陷落",
+   "rarity": 2,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1373,
+   "name": "缩小引擎",
+   "rarity": 1,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1375,
+   "name": "吞噬灵魂",
+   "rarity": 1,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1379,
+   "name": "升级：花晓之剑",
+   "rarity": 2,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1384,
+   "name": "捐赠",
+   "rarity": 1,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1386,
+   "name": "转得我眩晕了",
+   "rarity": 0,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1388,
+   "name": "无限循环往复",
+   "rarity": 2,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1389,
+   "name": "男爵之手",
+   "rarity": 2,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1390,
+   "name": "超凡邪恶",
+   "rarity": 1,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1392,
+   "name": "神圣雪球",
+   "rarity": 2,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1401,
+   "name": "生机迸发",
+   "rarity": 1,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1402,
+   "name": "属性叠属性叠属性！",
+   "rarity": 2,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1403,
+   "name": "属性叠属性！",
+   "rarity": 1,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1404,
+   "name": "属性！",
+   "rarity": 0,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1413,
+   "name": "和我一起困在这里",
+   "rarity": 2,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1415,
+   "name": "双生火焰",
+   "rarity": 0,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1416,
+   "name": "海克斯科技龙魂",
+   "rarity": 0,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1420,
+   "name": "咏叹奏鸣",
+   "rarity": 1,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1421,
+   "name": "舞会女王",
+   "rarity": 2,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 1996,
+   "name": "升级：耀光",
+   "rarity": 1,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 2004,
+   "name": "信念者的强化",
+   "rarity": 2,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 2005,
+   "name": "扳机炼狱",
+   "rarity": 2,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 2009,
+   "name": "狂热者",
+   "rarity": 0,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 2010,
+   "name": "双发快射",
+   "rarity": 2,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 2016,
+   "name": "注魔",
+   "rarity": 0,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 2018,
+   "name": "纯粹主义者 - 术师",
+   "rarity": 0,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 2026,
+   "name": "杀意翻涌",
+   "rarity": 0,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 2032,
+   "name": "鲨鱼诱饵",
+   "rarity": 1,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 2043,
+   "name": "自然即是治愈",
+   "rarity": 1,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 2054,
+   "name": "三重射击",
+   "rarity": 2,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 2055,
+   "name": "多重射击",
+   "rarity": 2,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 2062,
+   "name": "回响施放",
+   "rarity": 2,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 2064,
+   "name": "快步",
+   "rarity": 1,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 2065,
+   "name": "惊惧",
+   "rarity": 1,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 2072,
+   "name": "咒语裂变",
+   "rarity": 2,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 2073,
+   "name": "虹吸",
+   "rarity": 0,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 2076,
+   "name": "保持坚定",
+   "rarity": 0,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 2077,
+   "name": "贪欲束缚",
+   "rarity": 1,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 2078,
+   "name": "连锁反应",
+   "rarity": 1,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 2083,
+   "name": "牙仙子",
+   "rarity": 1,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 2087,
+   "name": "大法师",
+   "rarity": 2,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 2088,
+   "name": "下雪天",
+   "rarity": 0,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 2091,
+   "name": "无尽大杀四方",
+   "rarity": 1,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 2096,
+   "name": "小小的额外帮助",
+   "rarity": 1,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 2098,
+   "name": "吃过路兵",
+   "rarity": 2,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 2099,
+   "name": "飞升仪式",
+   "rarity": 2,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 2100,
+   "name": "急速之追求",
+   "rarity": 1,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 2102,
+   "name": "高压锅",
+   "rarity": 1,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 2103,
+   "name": "狙神飞星",
+   "rarity": 1,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 2104,
+   "name": "灵魄炸弹",
+   "rarity": 2,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 2107,
+   "name": "濒死悟道",
+   "rarity": 2,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 2111,
+   "name": "邦！",
+   "rarity": 1,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 2115,
+   "name": "软弹啪叽抓",
+   "rarity": 2,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 2116,
+   "name": "威能之追求",
+   "rarity": 1,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 2119,
+   "name": "过量延伸者",
+   "rarity": 1,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 2123,
+   "name": "超负荷",
+   "rarity": 2,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 2125,
+   "name": "前进时间到",
+   "rarity": 0,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 2127,
+   "name": "大师铸就",
+   "rarity": 0,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 2129,
+   "name": "地形专家",
+   "rarity": 1,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 2131,
+   "name": "别停止引导",
+   "rarity": 0,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 2132,
+   "name": "术士果汁盒",
+   "rarity": 1,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 2133,
+   "name": "仁慈打击",
+   "rarity": 1,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 2134,
+   "name": "电涌力场",
+   "rarity": 2,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 2135,
+   "name": "针插垫",
+   "rarity": 2,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 2136,
+   "name": "可靠武器",
+   "rarity": 0,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 2138,
+   "name": "自适应防护",
+   "rarity": 0,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 2139,
+   "name": "豪猪",
+   "rarity": 1,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 2140,
+   "name": "升级：贪欲九头蛇",
+   "rarity": 1,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 2141,
+   "name": "终极九头蛇",
+   "rarity": 2,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 2143,
+   "name": "升级：焚天",
+   "rarity": 1,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 2144,
+   "name": "加固护盾",
+   "rarity": 0,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 2157,
+   "name": "升级：死亡之舞",
+   "rarity": 0,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 3004,
+   "name": "罪恶快感！",
+   "rarity": 1,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 3016,
+   "name": "伤不过三",
+   "rarity": 2,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 3018,
+   "name": "大腕",
+   "rarity": 2,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 3025,
+   "name": "音之屏障",
+   "rarity": 0,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 3036,
+   "name": "翻倍时间",
+   "rarity": 1,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 3039,
+   "name": "拯救",
+   "rarity": 1,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 3048,
+   "name": "弹跳蜜蜂",
+   "rarity": 2,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 3049,
+   "name": "装甲冲击",
+   "rarity": 1,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 3051,
+   "name": "蓝色屏障",
+   "rarity": 0,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 3052,
+   "name": "远射天资",
+   "rarity": 0,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 3053,
+   "name": "热舞怪兽",
+   "rarity": 2,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 3055,
+   "name": "终极循环往复",
+   "rarity": 0,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 3058,
+   "name": "嗡嗡怪兽",
+   "rarity": 1,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 3059,
+   "name": "没法力，没问题",
+   "rarity": 0,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 3060,
+   "name": "单曲红人",
+   "rarity": 1,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 3063,
+   "name": "溺水之赠礼",
+   "rarity": 0,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 3071,
+   "name": "黄铜爆音",
+   "rarity": 1,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 3075,
+   "name": "反冲",
+   "rarity": 1,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 3078,
+   "name": "鼓声暴起 低音轰鸣",
+   "rarity": 1,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 3079,
+   "name": "死之舞",
+   "rarity": 2,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 3081,
+   "name": "命运之武器",
+   "rarity": 1,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 3085,
+   "name": "灵魂乐流",
+   "rarity": 0,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 3086,
+   "name": "小蜜蜂！！！",
+   "rarity": 1,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 3088,
+   "name": "深红钴蓝闪光",
+   "rarity": 1,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 3094,
+   "name": "巫妖大脑",
+   "rarity": 0,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 3116,
+   "name": "将他们放倒倒倒",
+   "rarity": 1,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 3118,
+   "name": "奥术公理",
+   "rarity": 1,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 3121,
+   "name": "水果化",
+   "rarity": 0,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 3123,
+   "name": "珠光手镯",
+   "rarity": 1,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 3129,
+   "name": "吸元秘术",
+   "rarity": 1,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 3131,
+   "name": "屹立不倒",
+   "rarity": 1,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 3132,
+   "name": "王冠之重",
+   "rarity": 1,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 3134,
+   "name": "孤勇者",
+   "rarity": 0,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 3149,
+   "name": "一起抱抱",
+   "rarity": 2,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 3150,
+   "name": "升级：风暴狂涌",
+   "rarity": 1,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 3159,
+   "name": "登峰造极境",
+   "rarity": 2,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 3163,
+   "name": "迷人蝴蝶",
+   "rarity": 1,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 3262,
+   "name": "史莱姆时间",
+   "rarity": 0,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 3263,
+   "name": "超坚定风采",
+   "rarity": 1,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 3264,
+   "name": "秘术卫士",
+   "rarity": 0,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 3265,
+   "name": "坚不可破",
+   "rarity": 0,
+   "band_role": null,
+   "recommendable": true
+  },
+  {
+   "id": 12317,
+   "name": "潘朵拉的盒子",
+   "rarity": 2,
+   "band_role": null,
+   "recommendable": true
+  }
+ ]
+}

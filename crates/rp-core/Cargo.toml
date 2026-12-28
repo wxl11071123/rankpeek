@@ -1,0 +1,10 @@
+[package]
+name = "rp-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "RankPeek Rust 版共享类型：连接状态、游戏阶段、画面区域、识别与推荐结果"
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }

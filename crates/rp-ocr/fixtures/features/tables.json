@@ -1,0 +1,10 @@
+{
+ "itemDim": 19,
+ "priorDim": 5,
+ "itemCount": 531,
+ "heroCount": 174,
+ "W_sha256": "99bb29ae0f392e51e2c76d44854ffb1d3e3adf4ba8ed95aa42a99f660fa747a5",
+ "P_sha256": "d4affe788aae08a005c127894514c5e7afe3a466a7ba955b4b1b714d51a72e97",
+ "source_W": "output/模型公平比较-20261103/实验装备机制标签.npz:vectors",
+ "source_P": "output/玩法阵容选取模型-20261102/调整实验-v2/敌方历史玩法概率.npz:prior"
+}

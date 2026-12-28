@@ -1,0 +1,39 @@
+[package]
+name = "rp-overlay"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "局内原生浮窗（工位6）：选人/局内窗口、TAB、置顶、点透、DPI、生命周期"
+
+[dependencies]
+image={version="0.25",default-features=false,features=["png","jpeg"]}
+rp-capture.workspace=true
+rp-ocr={path="../rp-ocr"}
+rp-recommend = { path = "../rp-recommend" }
+rp-core = { workspace = true }
+thiserror = { workspace = true }
+eframe = { workspace = true }
+egui = { workspace = true }
+raw-window-handle = "0.6"
+serde = { workspace = true }
+serde_json = { workspace = true }
+
+[[bin]]
+name = "rp-overlay"
+path = "src/main.rs"
+
+[[bin]]
+name = "rp-overlay-probe"
+path = "src/bin/click_probe.rs"
+
+[[bin]]
+name = "ipc-child"
+path = "src/bin/ipc_child.rs"
+
+[[bin]]
+name = "ipc-probe"
+path = "src/bin/ipc_probe.rs"
+
+[[bin]]
+name = "overlay-ipc-child"
+path = "src/bin/overlay_ipc_child.rs"

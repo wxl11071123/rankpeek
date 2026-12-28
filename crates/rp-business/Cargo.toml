@@ -1,0 +1,26 @@
+[package]
+name = "rp-business"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "其它业务与发布（工位7）：数据接口、静态资产、榜单、报告、更新"
+
+[dependencies]
+rp-core = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+# 海斗自采数据包是 .json.gz，按旧版行为需要 gzip 解压
+flate2 = "1.0"
+# 数据包完整性校验（旧版校验 manifest 的 sha256 + bytes）
+sha2 = "0.10"
+getrandom = "0.4"
+tempfile = "3.27"
+# 真实网络请求（超时 / UA / 错误类型）；native-tls 在 Windows 上走 schannel，
+# 不引入 rustls/ring 的 C 构建依赖。离线测试用 http::MockTransport，不联网。
+ureq = { version = "2.12", default-features = false, features = ["native-tls"] }
+# latest.yml 的安装包完整性是 base64 编码的 sha512，需要解码后比对
+base64 = "0.22"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = {version="0.61",features=["Win32_Foundation","Win32_Security_Cryptography"]}

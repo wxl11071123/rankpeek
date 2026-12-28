@@ -1,0 +1,4 @@
+# NSIS 中间产物与安装器二进制（不入库；交付走 artifacts/delivery 与证据记录）
+build/
+dist/
+staging/

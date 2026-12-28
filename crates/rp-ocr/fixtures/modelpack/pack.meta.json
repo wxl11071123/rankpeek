@@ -1,0 +1,3752 @@
+{
+ "schema": "rankpeek-modelpack-meta-v1",
+ "generator": "rankpeek-frontend/scripts/devtools/modelpack/export.py",
+ "model": {
+  "path": "output/模型公平比较-20261103/enemy-counter_profile-continued.txt",
+  "text_bytes": 14905669,
+  "text_sha256": "1048ef280018ec653c44a0643eed75875b6ccb57eee69ced6bd81c88e650f465",
+  "objective": "binary sigmoid:1",
+  "n_trees": 1600,
+  "n_features": 136,
+  "n_cat_features": 7,
+  "total_nodes": 73600,
+  "total_leaves": 75200,
+  "max_nodes": 46,
+  "total_cat_boundaries": 71823,
+  "total_cat_words": 1469423,
+  "numeric_splits": 3377,
+  "numeric_threshold_f32_exact": 5,
+  "categorical_splits": 70223,
+  "decision_type_hist": {
+   "1": 430,
+   "2": 3377,
+   "9": 69793
+  },
+  "cat_span_words_by_feature": {
+   "0": {
+    "3": 14,
+    "4": 32,
+    "5": 721,
+    "6": 7376
+   },
+   "1": {
+    "17": 1,
+    "18": 2,
+    "19": 2,
+    "21": 2,
+    "22": 1,
+    "23": 2,
+    "24": 2,
+    "25": 2,
+    "26": 3,
+    "27": 11,
+    "28": 3,
+    "29": 12,
+    "30": 22,
+    "31": 25,
+    "32": 22,
+    "33": 72,
+    "34": 74,
+    "35": 102,
+    "36": 255,
+    "37": 215,
+    "38": 454,
+    "39": 818,
+    "40": 1440,
+    "41": 3356,
+    "42": 3718,
+    "43": 8923,
+    "44": 5331
+   },
+   "2": {
+    "1": 430
+   },
+   "3": {
+    "1": 33,
+    "3": 1,
+    "4": 9,
+    "5": 11,
+    "6": 54,
+    "7": 126,
+    "8": 145,
+    "9": 127,
+    "10": 1276,
+    "11": 11048,
+    "14": 2139
+   },
+   "4": {
+    "3": 1,
+    "4": 39,
+    "5": 155,
+    "6": 517,
+    "7": 564,
+    "8": 292
+   },
+   "5": {
+    "1": 5,
+    "3": 1,
+    "4": 5,
+    "5": 9,
+    "6": 56,
+    "7": 96,
+    "8": 411,
+    "9": 4462,
+    "10": 3261
+   },
+   "6": {
+    "1": 4,
+    "7": 4,
+    "8": 18,
+    "9": 1252,
+    "10": 10659
+   }
+  },
+  "audit": {
+   "child_leaf_encoding_ok": true,
+   "cat_boundaries_consistent": true,
+   "numeric_thresholds_finite": true,
+   "categorical_features_within_n_cat_features": true,
+   "tree_indices_sequential": true
+  }
+ },
+ "pack": {
+  "file": "model-item.pack",
+  "bytes": 7662876,
+  "sha256": "e100fcea1c649d624a1492cacb34ad6a14dc777a3a3e0bc43fbdd4911d115851",
+  "payload_sha256": "27d0f0723af00803fb9e3335837af827cee5cbd9b11a4418dda831453f76cad2",
+  "payload_sha256_rule": "整文件 sha256，计算时 header offset 56..87 的 32 字节置 0",
+  "header_bytes": 96,
+  "section_table_bytes": 168,
+  "node_bytes": 16,
+  "padding_bytes": 16,
+  "total_bytes": 7662876,
+  "header": {
+   "magic": 1263554642,
+   "format_version": 1,
+   "kind": 1,
+   "flags": 0,
+   "n_trees": 1600,
+   "total_nodes": 73600,
+   "total_leaves": 75200,
+   "max_nodes": 46,
+   "n_features": 136,
+   "n_cat_features": 7,
+   "n_sections": 7,
+   "reserved": 0,
+   "section_table_off": 96
+  },
+  "header_fields": [
+   {
+    "offset": 0,
+    "size": 4,
+    "name": "magic",
+    "dtype": "u32"
+   },
+   {
+    "offset": 4,
+    "size": 2,
+    "name": "format_version",
+    "dtype": "u16"
+   },
+   {
+    "offset": 6,
+    "size": 2,
+    "name": "kind",
+    "dtype": "u16"
+   },
+   {
+    "offset": 8,
+    "size": 4,
+    "name": "flags",
+    "dtype": "u32"
+   },
+   {
+    "offset": 12,
+    "size": 4,
+    "name": "n_trees",
+    "dtype": "u32"
+   },
+   {
+    "offset": 16,
+    "size": 4,
+    "name": "total_nodes",
+    "dtype": "u32"
+   },
+   {
+    "offset": 20,
+    "size": 4,
+    "name": "total_leaves",
+    "dtype": "u32"
+   },
+   {
+    "offset": 24,
+    "size": 4,
+    "name": "max_nodes",
+    "dtype": "u32"
+   },
+   {
+    "offset": 28,
+    "size": 2,
+    "name": "n_features",
+    "dtype": "u16"
+   },
+   {
+    "offset": 30,
+    "size": 2,
+    "name": "n_cat_features",
+    "dtype": "u16"
+   },
+   {
+    "offset": 32,
+    "size": 4,
+    "name": "n_sections",
+    "dtype": "u32"
+   },
+   {
+    "offset": 36,
+    "size": 4,
+    "name": "reserved",
+    "dtype": "u32"
+   },
+   {
+    "offset": 40,
+    "size": 8,
+    "name": "section_table_off",
+    "dtype": "u64"
+   },
+   {
+    "offset": 48,
+    "size": 8,
+    "name": "total_bytes",
+    "dtype": "u64"
+   },
+   {
+    "offset": 56,
+    "size": 32,
+    "name": "payload_sha256",
+    "dtype": "bytes32"
+   },
+   {
+    "offset": 88,
+    "size": 8,
+    "name": "pad",
+    "dtype": "u64"
+   }
+  ],
+  "node_fields": [
+   {
+    "offset": 0,
+    "size": 1,
+    "name": "feature",
+    "dtype": "u8"
+   },
+   {
+    "offset": 1,
+    "size": 1,
+    "name": "decision_type",
+    "dtype": "u8"
+   },
+   {
+    "offset": 2,
+    "size": 2,
+    "name": "left",
+    "dtype": "u16"
+   },
+   {
+    "offset": 4,
+    "size": 2,
+    "name": "right",
+    "dtype": "u16"
+   },
+   {
+    "offset": 6,
+    "size": 2,
+    "name": "cat_idx",
+    "dtype": "u16"
+   },
+   {
+    "offset": 8,
+    "size": 8,
+    "name": "threshold",
+    "dtype": "f64"
+   }
+  ],
+  "section_fields": [
+   {
+    "offset": 0,
+    "size": 4,
+    "name": "id",
+    "dtype": "u32"
+   },
+   {
+    "offset": 4,
+    "size": 4,
+    "name": "elem_size",
+    "dtype": "u32"
+   },
+   {
+    "offset": 8,
+    "size": 8,
+    "name": "offset",
+    "dtype": "u64"
+   },
+   {
+    "offset": 16,
+    "size": 8,
+    "name": "count",
+    "dtype": "u64"
+   }
+  ],
+  "sections": [
+   {
+    "id": 1,
+    "name": "nodes",
+    "elem_size": 16,
+    "offset": 264,
+    "count": 73600
+   },
+   {
+    "id": 2,
+    "name": "leaf_value",
+    "elem_size": 4,
+    "offset": 1177864,
+    "count": 75200
+   },
+   {
+    "id": 3,
+    "name": "cat_boundaries",
+    "elem_size": 4,
+    "offset": 1478664,
+    "count": 71823
+   },
+   {
+    "id": 4,
+    "name": "cat_words",
+    "elem_size": 4,
+    "offset": 1765960,
+    "count": 1469423
+   },
+   {
+    "id": 5,
+    "name": "tree_node_off",
+    "elem_size": 4,
+    "offset": 7643656,
+    "count": 1601
+   },
+   {
+    "id": 6,
+    "name": "tree_leaf_off",
+    "elem_size": 4,
+    "offset": 7650064,
+    "count": 1601
+   },
+   {
+    "id": 7,
+    "name": "tree_cat_off",
+    "elem_size": 4,
+    "offset": 7656472,
+    "count": 1601
+   }
+  ]
+ },
+ "tables": {
+  "file": "tables.bin",
+  "total_bytes": 59967,
+  "header_bytes": 0,
+  "note": "无文件头；各表偏移由本文件的 entries 给出（节 7.3 布局，顺序固定）",
+  "entries": [
+   {
+    "name": "W",
+    "offset": 0,
+    "bytes": 40356,
+    "dtype": "f32",
+    "shape": [
+     531,
+     19
+    ],
+    "note": "装备机制标签向量；行 = 训练装备索引 0..530，行 0 不使用（实验装备机制标签.npz:vectors）",
+    "row_semantics": "training_item_index"
+   },
+   {
+    "name": "P",
+    "offset": 40356,
+    "bytes": 3480,
+    "dtype": "f32",
+    "shape": [
+     174,
+     5
+    ],
+    "note": "敌方历史玩法先验；行 = 英雄槽 0..173，行 0 不使用（调整实验-v2/敌方历史玩法概率.npz:prior）",
+    "row_semantics": "hero_slot"
+   },
+   {
+    "name": "hero_id_map",
+    "offset": 43836,
+    "bytes": 692,
+    "dtype": "u16",
+    "shape": [
+     173,
+     2
+    ],
+    "note": "训练英雄槽 ↔ 游戏 championId；行 i = (championId, slot=i+1)，顺序 = 数据口径.json:champions",
+    "columns": [
+     "champion_id",
+     "slot"
+    ]
+   },
+   {
+    "name": "augment_id_map",
+    "offset": 44528,
+    "bytes": 1268,
+    "dtype": "u16",
+    "shape": [
+     317,
+     2
+    ],
+    "note": "训练强化槽 ↔ 游戏 augmentId；行 i = (augmentId, slot=i+1)，顺序 = 数据口径.json:augments",
+    "columns": [
+     "augment_id",
+     "slot"
+    ]
+   },
+   {
+    "name": "item_names",
+    "offset": 45796,
+    "bytes": 8055,
+    "dtype": "utf8z",
+    "shape": [
+     530
+    ],
+    "note": "训练装备索引 1..530 → 名称（顺序即索引；NUL 结尾 UTF-8）",
+    "base_index": 1
+   },
+   {
+    "name": "hero_names",
+    "offset": 53851,
+    "bytes": 1640,
+    "dtype": "utf8z",
+    "shape": [
+     173
+    ],
+    "note": "英雄槽 1..173 → 名称（NUL 结尾 UTF-8）",
+    "base_index": 1
+   },
+   {
+    "name": "augment_names",
+    "offset": 55491,
+    "bytes": 4476,
+    "dtype": "utf8z",
+    "shape": [
+     317
+    ],
+    "note": "强化槽 1..317 → 名称（NUL 结尾 UTF-8）",
+    "base_index": 1
+   }
+  ]
+ },
+ "tables_stats": {
+  "w_shape": [
+   531,
+   19
+  ],
+  "p_shape": [
+   174,
+   5
+  ],
+  "heroes": 173,
+  "augments": 317,
+  "items": 530,
+  "item_name_bytes": 8055,
+  "hero_name_bytes": 1640,
+  "augment_name_bytes": 4476
+ },
+ "catalog": {
+  "file": "catalog.bin",
+  "total_bytes": 11275,
+  "header_bytes": 0,
+  "hero_layout": "u16 hero_id, u16 default_index, u8 n_options, u8 hero_name_len, hero_name[utf8]",
+  "option_layout": "u8 index, u8 status_code(0=自动推断,1=待确认), u8 n_sources, u32 n, u8 is_default, u8 sources[n_sources], f32 share, u8 display_name_len, display_name[utf8]",
+  "note": "按 catalog.heroes 顺序排列；hero 内按 options 原顺序。无文件头。"
+ },
+ "catalog_stats": {
+  "heroes": 173,
+  "options": 344,
+  "status_hist": {
+   "自动推断": 321,
+   "待确认": 23
+  }
+ },
+ "item_map": {
+  "file": "item-map.bin",
+  "total_bytes": 11149,
+  "header_bytes": 24,
+  "header_layout": "u32 magic(0x4D495052), u16 format_version, u16 n_entries, u32 n_variants_total, u32 catalog_version(编码=主*10000+次*100+修订, 16.21.1 -> 162101), u32 target_mode_mask(与 variant_flags 的 MAP_* 位一致：0x04=11, 0x08=12, 0x10=30, 0x20=453, 0x40=22), u32 reserved",
+  "entry_layout": "u32 training_idx, u32 chosen_item_id(0=不可用), u8 n_variants, u8 type_code, u8 entry_flags, u16 catalog_patch(主*100+次, 16.21.1 -> 1621)，然后 n_variants 个 (u32 item_id, u8 variant_flags)",
+  "entry_flags": {
+   "AVAILABLE": 1,
+   "PURCHASABLE": 2,
+   "STANDARD_4DIGIT": 4,
+   "TARGET_MODE": 8,
+   "IN_STORE": 16,
+   "NO_STANDARD_4DIGIT": 32,
+   "MODE_UNAVAILABLE": 64
+  },
+  "variant_flags": {
+   "PURCHASABLE": 1,
+   "IN_STORE": 2,
+   "MAP_11": 4,
+   "MAP_12": 8,
+   "MAP_30": 16,
+   "MAP_453": 32,
+   "MAP_22": 64
+  },
+  "type_codes": {
+   "散件": 0,
+   "成装": 1,
+   "鞋子": 2,
+   "特殊装备": 3,
+   "其他": 4
+  },
+  "selection_rules": [
+   "1) 名称精确匹配目标版本的物品目录（全等，不做模糊/别名/trim），目录版本写进 header。",
+   "2) 模式可用性过滤：取 maps 里目标模式池（默认 12 = 大乱斗/海斗）可用的 id 优先；若该名字没有任何 id 可用，仍按后续规则选一个，但置 MODE_UNAVAILABLE（当前对局买不到，运行时应跳过该候选）。",
+   "3) 4 位标准 id（1000..9999）优先于 6 位模式变体（>=100000：12xxxx 大乱斗专属 / 22xxxx 竞技场 / 44xxxx / 66xxxx / 77xxxx / 99xxxx 等）。",
+   "4) 同层多 id 平局：gold.purchasable=true → inStore=true → 最小 id。",
+   "5) 名称完全匹配不到（3 个占位/非购买物）→ chosen_item_id=0、AVAILABLE=0，永不参与模型打分。",
+   "6) 每条记录保留全部同名候选 id（variants）与逐 id 模式位（variant_flags），运行时可按本次对局模式二次筛选。",
+   "7) item-map 的数据版本必须与训练数据游戏版本同批；训练是 16.21.829.9102，本表用 16.21.1 游戏物品目录。"
+  ],
+  "selection_rules_machine": [
+   {
+    "step": 1,
+    "rule": "exact_name_match",
+    "key": "name",
+    "match": "string_equality",
+    "source": "item_catalog.data[*].name"
+   },
+   {
+    "step": 2,
+    "rule": "target_mode_availability",
+    "maps_field": "maps",
+    "target_maps": "header.target_mode_mask",
+    "fallback": "keep_best_id_and_set_MODE_UNAVAILABLE"
+   },
+   {
+    "step": 3,
+    "rule": "prefer_standard_4digit_item_id",
+    "range": [
+     1000,
+     9999
+    ],
+    "deprioritize": "item_id >= 100000"
+   },
+   {
+    "step": 4,
+    "rule": "tie_break",
+    "order": [
+     "gold.purchasable == true",
+     "inStore == true",
+     "min(item_id)"
+    ]
+   },
+   {
+    "step": 5,
+    "rule": "unmatched_name",
+    "chosen_item_id": 0,
+    "flags": "AVAILABLE=0"
+   },
+   {
+    "step": 6,
+    "rule": "keep_all_variants",
+    "fields": [
+     "variants[]",
+     "variant_flags[]"
+    ]
+   }
+  ],
+  "reverse_lookup": "itemId → training_idx：先用每条记录的 chosen_item_id 建表（唯一优先）；未命中的 itemId 再用 variants 列表反查。构建期断言 chosen id 两两不同、且任一 chosen id 不会同时出现在另一条记录的 variants 里（见 pack.meta.json.item_map_stats.variant_shadows_chosen），因此 530 个训练索引的 itemId 反查是无歧义的。",
+  "catalog_version": "16.21.1",
+  "target_mode_maps": [
+   12
+  ],
+  "target_mode_mask": 8,
+  "target_mode_mask_bits": {
+   "11": 4,
+   "12": 8,
+   "30": 16,
+   "453": 32,
+   "22": 64
+  }
+ },
+ "item_map_stats": {
+  "catalog_version": "16.21.1",
+  "rules": "v2",
+  "target_mode_maps": [
+   12
+  ],
+  "training_items": 530,
+  "matched_by_name": 527,
+  "unmatched": [
+   "Item_226660_Name",
+   "AP Rune Replacer",
+   "AD Rune Replacer"
+  ],
+  "coverage": 0.99434,
+  "multi_variant_names": 212,
+  "names_with_six_digit_variant": 314,
+  "names_where_six_digit_variants_were_excluded": 192,
+  "multi_standard_4digit_names": 11,
+  "standard_4digit_names": 405,
+  "no_standard_4digit_names": 122,
+  "no_standard_4digit_detail": [
+   {
+    "name": "传说级战士装备",
+    "type": "其他",
+    "candidates": [
+     220001
+    ]
+   },
+   {
+    "name": "传说级射手装备",
+    "type": "其他",
+    "candidates": [
+     220002
+    ]
+   },
+   {
+    "name": "传说级刺客装备",
+    "type": "其他",
+    "candidates": [
+     220003
+    ]
+   },
+   {
+    "name": "传说级法师装备",
+    "type": "其他",
+    "candidates": [
+     220004
+    ]
+   },
+   {
+    "name": "传说级坦克装备",
+    "type": "其他",
+    "candidates": [
+     220005
+    ]
+   },
+   {
+    "name": "传说级辅助装备",
+    "type": "其他",
+    "candidates": [
+     220006
+    ]
+   },
+   {
+    "name": "棱彩装备",
+    "type": "其他",
+    "candidates": [
+     220007
+    ]
+   },
+   {
+    "name": "锻造器兑换券",
+    "type": "散件",
+    "candidates": [
+     220008
+    ]
+   },
+   {
+    "name": "黄金阶属性锻造器兑换券",
+    "type": "散件",
+    "candidates": [
+     220009
+    ]
+   },
+   {
+    "name": "棱彩阶属性锻造器兑换券",
+    "type": "散件",
+    "candidates": [
+     220010
+    ]
+   },
+   {
+    "name": "勇敢举动兑换券",
+    "type": "散件",
+    "candidates": [
+     220011
+    ]
+   },
+   {
+    "name": "碎片之刃",
+    "type": "其他",
+    "candidates": [
+     220012
+    ]
+   },
+   {
+    "name": "虚空献祭",
+    "type": "其他",
+    "candidates": [
+     223069
+    ]
+   },
+   {
+    "name": "灵风",
+    "type": "其他",
+    "candidates": [
+     223172,
+     663172,
+     773172
+    ]
+   },
+   {
+    "name": "守护者短匕",
+    "type": "散件",
+    "candidates": [
+     223185
+    ]
+   },
+   {
+    "name": "兰德里的苦楚",
+    "type": "其他",
+    "candidates": [
+     226653
+    ]
+   },
+   {
+    "name": "终极九头蛇",
+    "type": "成装",
+    "candidates": [
+     226668
+    ]
+   },
+   {
+    "name": "沃格勒特的巫师帽",
+    "type": "其他",
+    "candidates": [
+     228002
+    ]
+   },
+   {
+    "name": "死亡之刃",
+    "type": "其他",
+    "candidates": [
+     228003
+    ]
+   },
+   {
+    "name": "适应性头盔",
+    "type": "其他",
+    "candidates": [
+     228004
+    ]
+   },
+   {
+    "name": "黑曜切割者",
+    "type": "其他",
+    "candidates": [
+     228005
+    ]
+   },
+   {
+    "name": "血色之刃",
+    "type": "其他",
+    "candidates": [
+     228006
+    ]
+   },
+   {
+    "name": "符文阔剑",
+    "type": "其他",
+    "candidates": [
+     228008
+    ]
+   },
+   {
+    "name": "多功能工具",
+    "type": "其他",
+    "candidates": [
+     228009
+    ]
+   },
+   {
+    "name": "暗钢利爪",
+    "type": "其他",
+    "candidates": [
+     443054
+    ]
+   },
+   {
+    "name": "爆鸣",
+    "type": "其他",
+    "candidates": [
+     443055
+    ]
+   },
+   {
+    "name": "魔王之冕",
+    "type": "其他",
+    "candidates": [
+     443056,
+     663056
+    ]
+   },
+   {
+    "name": "熔石之盾",
+    "type": "其他",
+    "candidates": [
+     443058,
+     663058
+    ]
+   },
+   {
+    "name": "星夜斗篷",
+    "type": "其他",
+    "candidates": [
+     443059,
+     663059
+    ]
+   },
+   {
+    "name": "熵之力",
+    "type": "其他",
+    "candidates": [
+     443061
+    ]
+   },
+   {
+    "name": "血色赠礼",
+    "type": "其他",
+    "candidates": [
+     443062
+    ]
+   },
+   {
+    "name": "艾莉莎的奇迹",
+    "type": "其他",
+    "candidates": [
+     443063,
+     773173
+    ]
+   },
+   {
+    "name": "飞升护符",
+    "type": "其他",
+    "candidates": [
+     443064
+    ]
+   },
+   {
+    "name": "断筋者",
+    "type": "其他",
+    "candidates": [
+     443069
+    ]
+   },
+   {
+    "name": "涡轮炼金罐",
+    "type": "其他",
+    "candidates": [
+     443079
+    ]
+   },
+   {
+    "name": "双生面具",
+    "type": "其他",
+    "candidates": [
+     443080
+    ]
+   },
+   {
+    "name": "海克斯弹丸配枪",
+    "type": "其他",
+    "candidates": [
+     443081
+    ]
+   },
+   {
+    "name": "收割者的过路费",
+    "type": "其他",
+    "candidates": [
+     443090
+    ]
+   },
+   {
+    "name": "幻境之刃",
+    "type": "其他",
+    "candidates": [
+     447100
+    ]
+   },
+   {
+    "name": "投机者之刃",
+    "type": "其他",
+    "candidates": [
+     447101,
+     667101
+    ]
+   },
+   {
+    "name": "实界裂缝",
+    "type": "其他",
+    "candidates": [
+     447102
+    ]
+   },
+   {
+    "name": "血术师之盔",
+    "type": "其他",
+    "candidates": [
+     447103
+    ]
+   },
+   {
+    "name": "至高天诺言",
+    "type": "其他",
+    "candidates": [
+     447105
+    ]
+   },
+   {
+    "name": "龙心",
+    "type": "其他",
+    "candidates": [
+     447106
+    ]
+   },
+   {
+    "name": "斩首者",
+    "type": "其他",
+    "candidates": [
+     447107
+    ]
+   },
+   {
+    "name": "符文雕刻者",
+    "type": "其他",
+    "candidates": [
+     447108
+    ]
+   },
+   {
+    "name": "残忍",
+    "type": "其他",
+    "candidates": [
+     447109,
+     667109
+    ]
+   },
+   {
+    "name": "月华咒刃",
+    "type": "其他",
+    "candidates": [
+     447110,
+     773161
+    ]
+   },
+   {
+    "name": "食肉斧剑",
+    "type": "其他",
+    "candidates": [
+     447112,
+     667112
+    ]
+   },
+   {
+    "name": "爆炸之球",
+    "type": "其他",
+    "candidates": [
+     447113
+    ]
+   },
+   {
+    "name": "混响之刃",
+    "type": "其他",
+    "candidates": [
+     447114
+    ]
+   },
+   {
+    "name": "弑王",
+    "type": "其他",
+    "candidates": [
+     447115
+    ]
+   },
+   {
+    "name": "均衡十手",
+    "type": "其他",
+    "candidates": [
+     447116
+    ]
+   },
+   {
+    "name": "炎术师的披风",
+    "type": "其他",
+    "candidates": [
+     447118
+    ]
+   },
+   {
+    "name": "闪电杖",
+    "type": "其他",
+    "candidates": [
+     447119
+    ]
+   },
+   {
+    "name": "钻头长矛",
+    "type": "其他",
+    "candidates": [
+     447120
+    ]
+   },
+   {
+    "name": "暮色之锋",
+    "type": "其他",
+    "candidates": [
+     447121
+    ]
+   },
+   {
+    "name": "黑洞护手",
+    "type": "其他",
+    "candidates": [
+     447122
+    ]
+   },
+   {
+    "name": "傀儡操纵器",
+    "type": "其他",
+    "candidates": [
+     447123
+    ]
+   },
+   {
+    "name": "维迦的飞升护符",
+    "type": "散件",
+    "candidates": [
+     663064
+    ]
+   },
+   {
+    "name": "速度之靴",
+    "type": "鞋子",
+    "candidates": [
+     771001
+    ]
+   },
+   {
+    "name": "猎人的宽刃刀",
+    "type": "散件",
+    "candidates": [
+     771039
+    ]
+   },
+   {
+    "name": "格斗手套",
+    "type": "散件",
+    "candidates": [
+     771051
+    ]
+   },
+   {
+    "name": "精魄之石",
+    "type": "散件",
+    "candidates": [
+     771080
+    ]
+   },
+   {
+    "name": "法力药水",
+    "type": "散件",
+    "candidates": [
+     772004
+    ]
+   },
+   {
+    "name": "活力夹心饼干",
+    "type": "散件",
+    "candidates": [
+     772009
+    ]
+   },
+   {
+    "name": "坚韧合剂",
+    "type": "散件",
+    "candidates": [
+     772037
+    ]
+   },
+   {
+    "name": "灵巧合剂",
+    "type": "散件",
+    "candidates": [
+     772038
+    ]
+   },
+   {
+    "name": "智慧合剂",
+    "type": "散件",
+    "candidates": [
+     772039
+    ]
+   },
+   {
+    "name": "水晶瓶",
+    "type": "散件",
+    "candidates": [
+     772041
+    ]
+   },
+   {
+    "name": "先知药剂",
+    "type": "散件",
+    "candidates": [
+     772042
+    ]
+   },
+   {
+    "name": "真视守卫",
+    "type": "散件",
+    "candidates": [
+     772043
+    ]
+   },
+   {
+    "name": "洞察红宝石",
+    "type": "散件",
+    "candidates": [
+     772045
+    ]
+   },
+   {
+    "name": "洞察之石",
+    "type": "散件",
+    "candidates": [
+     772049
+    ]
+   },
+   {
+    "name": "探索者守卫",
+    "type": "散件",
+    "candidates": [
+     772050
+    ]
+   },
+   {
+    "name": "深渊权杖",
+    "type": "其他",
+    "candidates": [
+     773001
+    ]
+   },
+   {
+    "name": "阿塔玛之戟",
+    "type": "其他",
+    "candidates": [
+     773005
+    ]
+   },
+   {
+    "name": "催化神石",
+    "type": "散件",
+    "candidates": [
+     773010
+    ]
+   },
+   {
+    "name": "双生暗影",
+    "type": "散件",
+    "candidates": [
+     773023
+    ]
+   },
+   {
+    "name": "冰川护甲",
+    "type": "散件",
+    "candidates": [
+     773024
+    ]
+   },
+   {
+    "name": "和谐圣杯",
+    "type": "散件",
+    "candidates": [
+     773028
+    ]
+   },
+   {
+    "name": "御魔之器",
+    "type": "散件",
+    "candidates": [
+     773037
+    ]
+   },
+   {
+    "name": "忍者足具",
+    "type": "散件",
+    "candidates": [
+     773047
+    ]
+   },
+   {
+    "name": "斯塔克的狂热",
+    "type": "其他",
+    "candidates": [
+     773050
+    ]
+   },
+   {
+    "name": "英勇纹章",
+    "type": "散件",
+    "candidates": [
+     773052
+    ]
+   },
+   {
+    "name": "干扰水晶",
+    "type": "其他",
+    "candidates": [
+     773056
+    ]
+   },
+   {
+    "name": "号令之旗",
+    "type": "其他",
+    "candidates": [
+     773060
+    ]
+   },
+   {
+    "name": "灵魂法衣",
+    "type": "其他",
+    "candidates": [
+     773063
+    ]
+   },
+   {
+    "name": "日炎斗篷",
+    "type": "其他",
+    "candidates": [
+     773068
+    ]
+   },
+   {
+    "name": "舒瑞娅的狂想曲",
+    "type": "其他",
+    "candidates": [
+     773069
+    ]
+   },
+   {
+    "name": "日炎斗篷之堆叠",
+    "type": "其他",
+    "candidates": [
+     773073
+    ]
+   },
+   {
+    "name": "贪婪之刃",
+    "type": "散件",
+    "candidates": [
+     773093
+    ]
+   },
+   {
+    "name": "贤者之石",
+    "type": "散件",
+    "candidates": [
+     773096
+    ]
+   },
+   {
+    "name": "幸运手",
+    "type": "散件",
+    "candidates": [
+     773098
+    ]
+   },
+   {
+    "name": "蜂刺",
+    "type": "散件",
+    "candidates": [
+     773101
+    ]
+   },
+   {
+    "name": "麦瑞德之爪",
+    "type": "散件",
+    "candidates": [
+     773106
+    ]
+   },
+   {
+    "name": "符文壁垒",
+    "type": "其他",
+    "candidates": [
+     773107
+    ]
+   },
+   {
+    "name": "麦瑞德裂血手套",
+    "type": "其他",
+    "candidates": [
+     773109
+    ]
+   },
+   {
+    "name": "腐蚀之刃",
+    "type": "其他",
+    "candidates": [
+     773114
+    ]
+   },
+   {
+    "name": "黄金之心",
+    "type": "散件",
+    "candidates": [
+     773132
+    ]
+   },
+   {
+    "name": "利维坦之甲",
+    "type": "散件",
+    "candidates": [
+     773138
+    ]
+   },
+   {
+    "name": "神秘之剑",
+    "type": "散件",
+    "candidates": [
+     773141
+    ]
+   },
+   {
+    "name": "比尔吉沃特弯刀",
+    "type": "散件",
+    "candidates": [
+     773144
+    ]
+   },
+   {
+    "name": "海克斯科技左轮枪",
+    "type": "散件",
+    "candidates": [
+     773145
+    ]
+   },
+   {
+    "name": "远古意志",
+    "type": "其他",
+    "candidates": [
+     773152
+    ]
+   },
+   {
+    "name": "瑞格之灯",
+    "type": "其他",
+    "candidates": [
+     773154
+    ]
+   },
+   {
+    "name": "烈焰之炬",
+    "type": "其他",
+    "candidates": [
+     773160
+    ]
+   },
+   {
+    "name": "斗篷与短剑",
+    "type": "散件",
+    "candidates": [
+     773162
+    ]
+   },
+   {
+    "name": "Shushei的法力壶",
+    "type": "其他",
+    "candidates": [
+     773174
+    ]
+   },
+   {
+    "name": "离子火花",
+    "type": "散件",
+    "candidates": [
+     773178
+    ]
+   },
+   {
+    "name": "破碎幽灵之精魄",
+    "type": "其他",
+    "candidates": [
+     773206
+    ]
+   },
+   {
+    "name": "远古魔像之精魄",
+    "type": "其他",
+    "candidates": [
+     773207
+    ]
+   },
+   {
+    "name": "蜥蜴长老之精魄",
+    "type": "其他",
+    "candidates": [
+     773209
+    ]
+   },
+   {
+    "name": "米凯尔的坩埚",
+    "type": "其他",
+    "candidates": [
+     773222
+    ]
+   },
+   {
+    "name": "兹若特传送门",
+    "type": "其他",
+    "candidates": [
+     773512
+    ]
+   },
+   {
+    "name": "海克斯核心原型",
+    "type": "散件",
+    "candidates": [
+     773513
+    ]
+   },
+   {
+    "name": "海克斯核心mk-1型",
+    "type": "散件",
+    "candidates": [
+     773514
+    ]
+   },
+   {
+    "name": "海克斯核心mk-2型",
+    "type": "其他",
+    "candidates": [
+     773515
+    ]
+   },
+   {
+    "name": "完美海克斯核心",
+    "type": "其他",
+    "candidates": [
+     773516
+    ]
+   },
+   {
+    "name": "蛋酒",
+    "type": "散件",
+    "candidates": [
+     773517
+    ]
+   },
+   {
+    "name": "茶袋",
+    "type": "散件",
+    "candidates": [
+     773518
+    ]
+   },
+   {
+    "name": "玉米糖",
+    "type": "散件",
+    "candidates": [
+     773519
+    ]
+   }
+  ],
+  "standard_tie_breaks": [
+   {
+    "name": "焰爪猫幼崽",
+    "candidates": [
+     1101,
+     1107
+    ],
+    "standard_candidates": [
+     1101,
+     1107
+    ],
+    "chosen": 1101
+   },
+   {
+    "name": "风行狐幼体",
+    "candidates": [
+     1102,
+     1106
+    ],
+    "standard_candidates": [
+     1102,
+     1106
+    ],
+    "chosen": 1102
+   },
+   {
+    "name": "踏苔蜥幼苗",
+    "candidates": [
+     1103,
+     1105
+    ],
+    "standard_candidates": [
+     1103,
+     1105
+    ],
+    "chosen": 1103
+   },
+   {
+    "name": "先锋之眼",
+    "candidates": [
+     1104,
+     3513
+    ],
+    "standard_candidates": [
+     1104,
+     3513
+    ],
+    "chosen": 1104
+   },
+   {
+    "name": "上路任务",
+    "candidates": [
+     1200,
+     1222
+    ],
+    "standard_candidates": [
+     1200,
+     1222
+    ],
+    "chosen": 1200
+   },
+   {
+    "name": "打野任务奖励",
+    "candidates": [
+     1205,
+     1209,
+     1210,
+     1211
+    ],
+    "standard_candidates": [
+     1205,
+     1209,
+     1210,
+     1211
+    ],
+    "chosen": 1205
+   },
+   {
+    "name": "加固城防",
+    "candidates": [
+     1502,
+     1505,
+     1506
+    ],
+    "standard_candidates": [
+     1502,
+     1505,
+     1506
+    ],
+    "chosen": 1502
+   },
+   {
+    "name": "建筑物赏金",
+    "candidates": [
+     1516,
+     1517,
+     1518,
+     1519
+    ],
+    "standard_candidates": [
+     1516,
+     1517,
+     1518,
+     1519
+    ],
+    "chosen": 1516
+   },
+   {
+    "name": "侦察守卫",
+    "candidates": [
+     2056,
+     3340
+    ],
+    "standard_candidates": [
+     2056,
+     3340
+    ],
+    "chosen": 3340
+   },
+   {
+    "name": "卡莉丝塔的黑色长矛",
+    "candidates": [
+     3599,
+     3600
+    ],
+    "standard_candidates": [
+     3599,
+     3600
+    ],
+    "chosen": 3599
+   },
+   {
+    "name": "放血者的诅咒",
+    "candidates": [
+     4010,
+     8010
+    ],
+    "standard_candidates": [
+     4010,
+     8010
+    ],
+    "chosen": 8010
+   }
+  ],
+  "chosen_standard_4digit": 393,
+  "chosen_six_digit": 134,
+  "chosen_target_mode_available": 310,
+  "mode_unavailable_names": 217,
+  "mode_unavailable_detail": [
+   {
+    "name": "灰烬小刀",
+    "type": "散件",
+    "chosen": 1035,
+    "candidates": [
+     1035
+    ]
+   },
+   {
+    "name": "冰雹刀刃",
+    "type": "散件",
+    "chosen": 1039,
+    "candidates": [
+     1039
+    ]
+   },
+   {
+    "name": "黑曜石锋刃",
+    "type": "散件",
+    "chosen": 1040,
+    "candidates": [
+     1040
+    ]
+   },
+   {
+    "name": "黑暗封印",
+    "type": "散件",
+    "chosen": 1082,
+    "candidates": [
+     1082
+    ]
+   },
+   {
+    "name": "萃取",
+    "type": "散件",
+    "chosen": 1083,
+    "candidates": [
+     1083
+    ]
+   },
+   {
+    "name": "任务：上路",
+    "type": "其他",
+    "chosen": 1090,
+    "candidates": [
+     1090
+    ]
+   },
+   {
+    "name": "任务：中路",
+    "type": "其他",
+    "chosen": 1091,
+    "candidates": [
+     1091
+    ]
+   },
+   {
+    "name": "任务：下路",
+    "type": "其他",
+    "chosen": 1092,
+    "candidates": [
+     1092
+    ]
+   },
+   {
+    "name": "任务：辅助",
+    "type": "其他",
+    "chosen": 1093,
+    "candidates": [
+     1093
+    ]
+   },
+   {
+    "name": "任务：打野",
+    "type": "其他",
+    "chosen": 1094,
+    "candidates": [
+     1094
+    ]
+   },
+   {
+    "name": "焰爪猫幼崽",
+    "type": "散件",
+    "chosen": 1101,
+    "candidates": [
+     1101,
+     1107
+    ]
+   },
+   {
+    "name": "风行狐幼体",
+    "type": "散件",
+    "chosen": 1102,
+    "candidates": [
+     1102,
+     1106
+    ]
+   },
+   {
+    "name": "踏苔蜥幼苗",
+    "type": "散件",
+    "chosen": 1103,
+    "candidates": [
+     1103,
+     1105
+    ]
+   },
+   {
+    "name": "先锋之眼",
+    "type": "其他",
+    "chosen": 1104,
+    "candidates": [
+     1104,
+     3513
+    ]
+   },
+   {
+    "name": "上路任务",
+    "type": "其他",
+    "chosen": 1200,
+    "candidates": [
+     1200,
+     1222
+    ]
+   },
+   {
+    "name": "中路任务",
+    "type": "其他",
+    "chosen": 1201,
+    "candidates": [
+     1201
+    ]
+   },
+   {
+    "name": "下路任务",
+    "type": "其他",
+    "chosen": 1202,
+    "candidates": [
+     1202
+    ]
+   },
+   {
+    "name": "辅助任务",
+    "type": "其他",
+    "chosen": 1203,
+    "candidates": [
+     1203
+    ]
+   },
+   {
+    "name": "打野任务",
+    "type": "其他",
+    "chosen": 1204,
+    "candidates": [
+     1204
+    ]
+   },
+   {
+    "name": "打野任务奖励",
+    "type": "其他",
+    "chosen": 1205,
+    "candidates": [
+     1205,
+     1209,
+     1210,
+     1211
+    ]
+   },
+   {
+    "name": "中路任务奖励",
+    "type": "其他",
+    "chosen": 1206,
+    "candidates": [
+     1206
+    ]
+   },
+   {
+    "name": "下路任务奖励",
+    "type": "其他",
+    "chosen": 1207,
+    "candidates": [
+     1207
+    ]
+   },
+   {
+    "name": "辅助任务奖励",
+    "type": "其他",
+    "chosen": 1208,
+    "candidates": [
+     1208
+    ]
+   },
+   {
+    "name": "解封的传送 (上路任务奖励)",
+    "type": "其他",
+    "chosen": 1220,
+    "candidates": [
+     1220
+    ]
+   },
+   {
+    "name": "上路任务奖励",
+    "type": "其他",
+    "chosen": 1221,
+    "candidates": [
+     1221
+    ]
+   },
+   {
+    "name": "前卫",
+    "type": "其他",
+    "chosen": 1504,
+    "candidates": [
+     1504
+    ]
+   },
+   {
+    "name": "强化回城",
+    "type": "散件",
+    "chosen": 2002,
+    "candidates": [
+     2002
+    ]
+   },
+   {
+    "name": "吉尔菲艾斯碎片",
+    "type": "散件",
+    "chosen": 2015,
+    "candidates": [
+     2015
+    ]
+   },
+   {
+    "name": "腐败药水",
+    "type": "散件",
+    "chosen": 2033,
+    "candidates": [
+     2033
+    ]
+   },
+   {
+    "name": "守护者护符",
+    "type": "散件",
+    "chosen": 2049,
+    "candidates": [
+     2049
+    ]
+   },
+   {
+    "name": "守护者法衣",
+    "type": "散件",
+    "chosen": 2050,
+    "candidates": [
+     2050
+    ]
+   },
+   {
+    "name": "侦察守卫",
+    "type": "散件",
+    "chosen": 3340,
+    "candidates": [
+     2056,
+     3340
+    ]
+   },
+   {
+    "name": "威能饮品",
+    "type": "散件",
+    "chosen": 2142,
+    "candidates": [
+     2142
+    ]
+   },
+   {
+    "name": "活力饮品",
+    "type": "散件",
+    "chosen": 2143,
+    "candidates": [
+     2143
+    ]
+   },
+   {
+    "name": "急速饮品",
+    "type": "散件",
+    "chosen": 2144,
+    "candidates": [
+     2144
+    ]
+   },
+   {
+    "name": "幸运骰子",
+    "type": "其他",
+    "chosen": 2145,
+    "candidates": [
+     2145
+    ]
+   },
+   {
+    "name": "增强版幸运骰子",
+    "type": "其他",
+    "chosen": 2146,
+    "candidates": [
+     2146
+    ]
+   },
+   {
+    "name": "强化符文等级",
+    "type": "散件",
+    "chosen": 2147,
+    "candidates": [
+     2147
+    ]
+   },
+   {
+    "name": "班德尔威能饮品",
+    "type": "散件",
+    "chosen": 2161,
+    "candidates": [
+     2161
+    ]
+   },
+   {
+    "name": "班德尔活力饮品",
+    "type": "散件",
+    "chosen": 2162,
+    "candidates": [
+     2162
+    ]
+   },
+   {
+    "name": "班德尔急速饮品",
+    "type": "散件",
+    "chosen": 2163,
+    "candidates": [
+     2163
+    ]
+   },
+   {
+    "name": "破垒者",
+    "type": "其他",
+    "chosen": 2520,
+    "candidates": [
+     2520
+    ]
+   },
+   {
+    "name": "薄暮法袍",
+    "type": "其他",
+    "chosen": 3001,
+    "candidates": [
+     3001,
+     223001
+    ]
+   },
+   {
+    "name": "鬼蟹",
+    "type": "散件",
+    "chosen": 3005,
+    "candidates": [
+     3005,
+     223005
+    ]
+   },
+   {
+    "name": "共生鞋鱼",
+    "type": "散件",
+    "chosen": 3010,
+    "candidates": [
+     3010
+    ]
+   },
+   {
+    "name": "祝福圣杯",
+    "type": "散件",
+    "chosen": 3012,
+    "candidates": [
+     3012
+    ]
+   },
+   {
+    "name": "灵犀众魂",
+    "type": "散件",
+    "chosen": 3013,
+    "candidates": [
+     3013
+    ]
+   },
+   {
+    "name": "生命水井坠饰",
+    "type": "散件",
+    "chosen": 3023,
+    "candidates": [
+     3023
+    ]
+   },
+   {
+    "name": "不朽之路",
+    "type": "散件",
+    "chosen": 3168,
+    "candidates": [
+     3168
+    ]
+   },
+   {
+    "name": "迅速进军",
+    "type": "散件",
+    "chosen": 3170,
+    "candidates": [
+     3170
+    ]
+   },
+   {
+    "name": "猩红明朗",
+    "type": "散件",
+    "chosen": 3171,
+    "candidates": [
+     3171
+    ]
+   },
+   {
+    "name": "炮铜胫甲",
+    "type": "散件",
+    "chosen": 3172,
+    "candidates": [
+     3172
+    ]
+   },
+   {
+    "name": "带链碾碎者",
+    "type": "散件",
+    "chosen": 3173,
+    "candidates": [
+     3173
+    ]
+   },
+   {
+    "name": "装甲战靴",
+    "type": "鞋子",
+    "chosen": 3174,
+    "candidates": [
+     3174
+    ]
+   },
+   {
+    "name": "灵能使之靴",
+    "type": "鞋子",
+    "chosen": 3175,
+    "candidates": [
+     3175
+    ]
+   },
+   {
+    "name": "永远前进",
+    "type": "散件",
+    "chosen": 3176,
+    "candidates": [
+     3176
+    ]
+   },
+   {
+    "name": "石像鬼石板甲",
+    "type": "其他",
+    "chosen": 3193,
+    "candidates": [
+     3193,
+     223193,
+     443193,
+     663193
+    ]
+   },
+   {
+    "name": "奥术探测器",
+    "type": "其他",
+    "chosen": 3348,
+    "candidates": [
+     3348
+    ]
+   },
+   {
+    "name": "透光奇点",
+    "type": "其他",
+    "chosen": 3349,
+    "candidates": [
+     3349
+    ]
+   },
+   {
+    "name": "神谕透镜",
+    "type": "其他",
+    "chosen": 3364,
+    "candidates": [
+     3364
+    ]
+   },
+   {
+    "name": "小型派对礼品",
+    "type": "其他",
+    "chosen": 3398,
+    "candidates": [
+     3398
+    ]
+   },
+   {
+    "name": "派对礼品",
+    "type": "其他",
+    "chosen": 3399,
+    "candidates": [
+     3399
+    ]
+   },
+   {
+    "name": "窃法之刃",
+    "type": "散件",
+    "chosen": 3850,
+    "candidates": [
+     3850
+    ]
+   },
+   {
+    "name": "冰霜之牙",
+    "type": "散件",
+    "chosen": 3851,
+    "candidates": [
+     3851
+    ]
+   },
+   {
+    "name": "钢铁护肩",
+    "type": "散件",
+    "chosen": 3854,
+    "candidates": [
+     3854
+    ]
+   },
+   {
+    "name": "符钢肩甲",
+    "type": "散件",
+    "chosen": 3855,
+    "candidates": [
+     3855
+    ]
+   },
+   {
+    "name": "白岩肩铠",
+    "type": "散件",
+    "chosen": 3857,
+    "candidates": [
+     3857
+    ]
+   },
+   {
+    "name": "圣物之盾",
+    "type": "散件",
+    "chosen": 3858,
+    "candidates": [
+     3858
+    ]
+   },
+   {
+    "name": "巨神峰圆盾",
+    "type": "散件",
+    "chosen": 3859,
+    "candidates": [
+     3859
+    ]
+   },
+   {
+    "name": "山脉壁垒",
+    "type": "散件",
+    "chosen": 3860,
+    "candidates": [
+     3860
+    ]
+   },
+   {
+    "name": "幽魂镰刀",
+    "type": "散件",
+    "chosen": 3862,
+    "candidates": [
+     3862
+    ]
+   },
+   {
+    "name": "鬼影新月",
+    "type": "散件",
+    "chosen": 3863,
+    "candidates": [
+     3863
+    ]
+   },
+   {
+    "name": "黑雾巨镰",
+    "type": "散件",
+    "chosen": 3864,
+    "candidates": [
+     3864
+    ]
+   },
+   {
+    "name": "云游图鉴",
+    "type": "散件",
+    "chosen": 3865,
+    "candidates": [
+     3865
+    ]
+   },
+   {
+    "name": "符文罗盘",
+    "type": "散件",
+    "chosen": 3866,
+    "candidates": [
+     3866
+    ]
+   },
+   {
+    "name": "异世珍藏",
+    "type": "散件",
+    "chosen": 3867,
+    "candidates": [
+     3867
+    ]
+   },
+   {
+    "name": "星界据守",
+    "type": "散件",
+    "chosen": 3869,
+    "candidates": [
+     3869
+    ]
+   },
+   {
+    "name": "圆梦使者",
+    "type": "散件",
+    "chosen": 3870,
+    "candidates": [
+     3870
+    ]
+   },
+   {
+    "name": "扎兹沙克的溃口",
+    "type": "散件",
+    "chosen": 3871,
+    "candidates": [
+     3871
+    ]
+   },
+   {
+    "name": "摩天雪橇",
+    "type": "散件",
+    "chosen": 3876,
+    "candidates": [
+     3876
+    ]
+   },
+   {
+    "name": "血鸣",
+    "type": "散件",
+    "chosen": 3877,
+    "candidates": [
+     3877
+    ]
+   },
+   {
+    "name": "食罪者",
+    "type": "其他",
+    "chosen": 4012,
+    "candidates": [
+     4012
+    ]
+   },
+   {
+    "name": "闪电穗带",
+    "type": "其他",
+    "chosen": 4013,
+    "candidates": [
+     4013
+    ]
+   },
+   {
+    "name": "困惑",
+    "type": "其他",
+    "chosen": 4015,
+    "candidates": [
+     4015
+    ]
+   },
+   {
+    "name": "无言承诺",
+    "type": "其他",
+    "chosen": 4016,
+    "candidates": [
+     4016
+    ]
+   },
+   {
+    "name": "恶火小斧",
+    "type": "其他",
+    "chosen": 4017,
+    "candidates": [
+     4017
+    ]
+   },
+   {
+    "name": "破碎王后之冕",
+    "type": "其他",
+    "chosen": 4644,
+    "candidates": [
+     4644,
+     224644,
+     444644,
+     664644
+    ]
+   },
+   {
+    "name": "铁刺鞭",
+    "type": "散件",
+    "chosen": 6029,
+    "candidates": [
+     6029
+    ]
+   },
+   {
+    "name": "密银黎明",
+    "type": "其他",
+    "chosen": 6035,
+    "candidates": [
+     6035,
+     226035
+    ]
+   },
+   {
+    "name": "渴血战斧",
+    "type": "其他",
+    "chosen": 6630,
+    "candidates": [
+     6630,
+     226630
+    ]
+   },
+   {
+    "name": "神圣分离者",
+    "type": "其他",
+    "chosen": 6632,
+    "candidates": [
+     6632,
+     226632,
+     446632
+    ]
+   },
+   {
+    "name": "永霜",
+    "type": "其他",
+    "chosen": 6656,
+    "candidates": [
+     6656,
+     226656,
+     446656
+    ]
+   },
+   {
+    "name": "辉耀美德",
+    "type": "其他",
+    "chosen": 6667,
+    "candidates": [
+     6667,
+     226667,
+     446667
+    ]
+   },
+   {
+    "name": "狂风之力",
+    "type": "其他",
+    "chosen": 6671,
+    "candidates": [
+     6671,
+     226671,
+     446671
+    ]
+   },
+   {
+    "name": "狂怒小刀",
+    "type": "散件",
+    "chosen": 6677,
+    "candidates": [
+     6677
+    ]
+   },
+   {
+    "name": "德拉克萨的暮刃",
+    "type": "其他",
+    "chosen": 6691,
+    "candidates": [
+     6691,
+     226691,
+     446691
+    ]
+   },
+   {
+    "name": "拉阔尔之盾",
+    "type": "其他",
+    "chosen": 6700,
+    "candidates": [
+     6700
+    ]
+   },
+   {
+    "name": "侦察前方",
+    "type": "其他",
+    "chosen": 6702,
+    "candidates": [
+     6702
+    ]
+   },
+   {
+    "name": "锁定的武器栏位",
+    "type": "其他",
+    "chosen": 9168,
+    "candidates": [
+     9168
+    ]
+   },
+   {
+    "name": "旋风切割器",
+    "type": "其他",
+    "chosen": 9171,
+    "candidates": [
+     9171
+    ]
+   },
+   {
+    "name": "悠米无人机",
+    "type": "其他",
+    "chosen": 9172,
+    "candidates": [
+     9172
+    ]
+   },
+   {
+    "name": "耀光力场",
+    "type": "其他",
+    "chosen": 9173,
+    "candidates": [
+     9173
+    ]
+   },
+   {
+    "name": "斯塔缇克之剑",
+    "type": "其他",
+    "chosen": 9174,
+    "candidates": [
+     9174
+    ]
+   },
+   {
+    "name": "雌狮之怨",
+    "type": "其他",
+    "chosen": 9175,
+    "candidates": [
+     9175
+    ]
+   },
+   {
+    "name": "机关兔兔枪",
+    "type": "其他",
+    "chosen": 9176,
+    "candidates": [
+     9176
+    ]
+   },
+   {
+    "name": "炽烈短弓",
+    "type": "其他",
+    "chosen": 9177,
+    "candidates": [
+     9177
+    ]
+   },
+   {
+    "name": "歼灭者",
+    "type": "其他",
+    "chosen": 9178,
+    "candidates": [
+     9178
+    ]
+   },
+   {
+    "name": "战兔十字弩",
+    "type": "其他",
+    "chosen": 9179,
+    "candidates": [
+     9179
+    ]
+   },
+   {
+    "name": "UwU魔爆炮",
+    "type": "其他",
+    "chosen": 9180,
+    "candidates": [
+     9180
+    ]
+   },
+   {
+    "name": "漩涡手套",
+    "type": "其他",
+    "chosen": 9181,
+    "candidates": [
+     9181
+    ]
+   },
+   {
+    "name": "回旋刃",
+    "type": "其他",
+    "chosen": 9183,
+    "candidates": [
+     9183
+    ]
+   },
+   {
+    "name": "战兔巨爆",
+    "type": "其他",
+    "chosen": 9184,
+    "candidates": [
+     9184
+    ]
+   },
+   {
+    "name": "反鲨海弹",
+    "type": "其他",
+    "chosen": 9185,
+    "candidates": [
+     9185
+    ]
+   },
+   {
+    "name": "提伯斯标准版",
+    "type": "其他",
+    "chosen": 9187,
+    "candidates": [
+     9187
+    ]
+   },
+   {
+    "name": "幻灵地雷",
+    "type": "其他",
+    "chosen": 9188,
+    "candidates": [
+     9188
+    ]
+   },
+   {
+    "name": "最终都市列车",
+    "type": "其他",
+    "chosen": 9189,
+    "candidates": [
+     9189
+    ]
+   },
+   {
+    "name": "回响蝠刃",
+    "type": "其他",
+    "chosen": 9190,
+    "candidates": [
+     9190
+    ]
+   },
+   {
+    "name": "爪爪投毒器",
+    "type": "其他",
+    "chosen": 9192,
+    "candidates": [
+     9192
+    ]
+   },
+   {
+    "name": "冰爆护甲",
+    "type": "其他",
+    "chosen": 9193,
+    "candidates": [
+     9193
+    ]
+   },
+   {
+    "name": "不息气旋",
+    "type": "其他",
+    "chosen": 9271,
+    "candidates": [
+     9271
+    ]
+   },
+   {
+    "name": "悠米无人机_最终版_最终最终版",
+    "type": "其他",
+    "chosen": 9272,
+    "candidates": [
+     9272
+    ]
+   },
+   {
+    "name": "爆破之拥",
+    "type": "其他",
+    "chosen": 9273,
+    "candidates": [
+     9273
+    ]
+   },
+   {
+    "name": "普朗比斯电雕机",
+    "type": "其他",
+    "chosen": 9274,
+    "candidates": [
+     9274
+    ]
+   },
+   {
+    "name": "包覆之光",
+    "type": "其他",
+    "chosen": 9275,
+    "candidates": [
+     9275
+    ]
+   },
+   {
+    "name": "双重兔兔弹幕",
+    "type": "其他",
+    "chosen": 9276,
+    "candidates": [
+     9276
+    ]
+   },
+   {
+    "name": "进化余烬射击",
+    "type": "其他",
+    "chosen": 9277,
+    "candidates": [
+     9277
+    ]
+   },
+   {
+    "name": "幻灵启示录",
+    "type": "其他",
+    "chosen": 9278,
+    "candidates": [
+     9278
+    ]
+   },
+   {
+    "name": "战兔至尊弩炮",
+    "type": "其他",
+    "chosen": 9279,
+    "candidates": [
+     9279
+    ]
+   },
+   {
+    "name": "OwO魔爆炮",
+    "type": "其他",
+    "chosen": 9280,
+    "candidates": [
+     9280
+    ]
+   },
+   {
+    "name": "风暴护手",
+    "type": "其他",
+    "chosen": 9281,
+    "candidates": [
+     9281
+    ]
+   },
+   {
+    "name": "四重回旋刃",
+    "type": "其他",
+    "chosen": 9283,
+    "candidates": [
+     9283
+    ]
+   },
+   {
+    "name": "疾速兔降",
+    "type": "其他",
+    "chosen": 9284,
+    "candidates": [
+     9284
+    ]
+   },
+   {
+    "name": "不休踩弹",
+    "type": "其他",
+    "chosen": 9285,
+    "candidates": [
+     9285
+    ]
+   },
+   {
+    "name": "提伯斯（顶配版）",
+    "type": "其他",
+    "chosen": 9287,
+    "candidates": [
+     9287
+    ]
+   },
+   {
+    "name": "金克丝三连炸",
+    "type": "其他",
+    "chosen": 9288,
+    "candidates": [
+     9288
+    ]
+   },
+   {
+    "name": "最终都市特快",
+    "type": "其他",
+    "chosen": 9289,
+    "candidates": [
+     9289
+    ]
+   },
+   {
+    "name": "薇恩的炫彩刃",
+    "type": "其他",
+    "chosen": 9290,
+    "candidates": [
+     9290
+    ]
+   },
+   {
+    "name": "熊掌化学喷雾器",
+    "type": "其他",
+    "chosen": 9292,
+    "candidates": [
+     9292
+    ]
+   },
+   {
+    "name": "深度冻结",
+    "type": "其他",
+    "chosen": 9293,
+    "candidates": [
+     9293
+    ]
+   },
+   {
+    "name": "喵喵枪",
+    "type": "其他",
+    "chosen": 9300,
+    "candidates": [
+     9300
+    ]
+   },
+   {
+    "name": "盾牌猛击",
+    "type": "其他",
+    "chosen": 9301,
+    "candidates": [
+     9301
+    ]
+   },
+   {
+    "name": "声波",
+    "type": "其他",
+    "chosen": 9302,
+    "candidates": [
+     9302
+    ]
+   },
+   {
+    "name": "木枷挥击",
+    "type": "其他",
+    "chosen": 9303,
+    "candidates": [
+     9303
+    ]
+   },
+   {
+    "name": "斩钢闪",
+    "type": "其他",
+    "chosen": 9304,
+    "candidates": [
+     9304
+    ]
+   },
+   {
+    "name": "触手重击",
+    "type": "其他",
+    "chosen": 9305,
+    "candidates": [
+     9305
+    ]
+   },
+   {
+    "name": "带翼羽刃",
+    "type": "其他",
+    "chosen": 9306,
+    "candidates": [
+     9306
+    ]
+   },
+   {
+    "name": "附灵飞弹",
+    "type": "其他",
+    "chosen": 9307,
+    "candidates": [
+     9307
+    ]
+   },
+   {
+    "name": "兔子跳",
+    "type": "其他",
+    "chosen": 9308,
+    "candidates": [
+     9308
+    ]
+   },
+   {
+    "name": "战猫弹幕",
+    "type": "其他",
+    "chosen": 9400,
+    "candidates": [
+     9400
+    ]
+   },
+   {
+    "name": "雄狮之光",
+    "type": "其他",
+    "chosen": 9401,
+    "candidates": [
+     9401
+    ]
+   },
+   {
+    "name": "幻灵回响",
+    "type": "其他",
+    "chosen": 9402,
+    "candidates": [
+     9402
+    ]
+   },
+   {
+    "name": "无情砍削",
+    "type": "其他",
+    "chosen": 9403,
+    "candidates": [
+     9403
+    ]
+   },
+   {
+    "name": "漂泊风暴",
+    "type": "其他",
+    "chosen": 9404,
+    "candidates": [
+     9404
+    ]
+   },
+   {
+    "name": "巨熊重击",
+    "type": "其他",
+    "chosen": 9405,
+    "candidates": [
+     9405
+    ]
+   },
+   {
+    "name": "爱意飞射",
+    "type": "其他",
+    "chosen": 9406,
+    "candidates": [
+     9406
+    ]
+   },
+   {
+    "name": "跳跃灵体",
+    "type": "其他",
+    "chosen": 9407,
+    "candidates": [
+     9407
+    ]
+   },
+   {
+    "name": "胡萝卜撞击",
+    "type": "其他",
+    "chosen": 9408,
+    "candidates": [
+     9408
+    ]
+   },
+   {
+    "name": "传说级战士装备",
+    "type": "其他",
+    "chosen": 220001,
+    "candidates": [
+     220001
+    ]
+   },
+   {
+    "name": "传说级射手装备",
+    "type": "其他",
+    "chosen": 220002,
+    "candidates": [
+     220002
+    ]
+   },
+   {
+    "name": "传说级刺客装备",
+    "type": "其他",
+    "chosen": 220003,
+    "candidates": [
+     220003
+    ]
+   },
+   {
+    "name": "传说级法师装备",
+    "type": "其他",
+    "chosen": 220004,
+    "candidates": [
+     220004
+    ]
+   },
+   {
+    "name": "传说级坦克装备",
+    "type": "其他",
+    "chosen": 220005,
+    "candidates": [
+     220005
+    ]
+   },
+   {
+    "name": "传说级辅助装备",
+    "type": "其他",
+    "chosen": 220006,
+    "candidates": [
+     220006
+    ]
+   },
+   {
+    "name": "棱彩装备",
+    "type": "其他",
+    "chosen": 220007,
+    "candidates": [
+     220007
+    ]
+   },
+   {
+    "name": "黄金阶属性锻造器兑换券",
+    "type": "散件",
+    "chosen": 220009,
+    "candidates": [
+     220009
+    ]
+   },
+   {
+    "name": "棱彩阶属性锻造器兑换券",
+    "type": "散件",
+    "chosen": 220010,
+    "candidates": [
+     220010
+    ]
+   },
+   {
+    "name": "勇敢举动兑换券",
+    "type": "散件",
+    "chosen": 220011,
+    "candidates": [
+     220011
+    ]
+   },
+   {
+    "name": "碎片之刃",
+    "type": "其他",
+    "chosen": 220012,
+    "candidates": [
+     220012
+    ]
+   },
+   {
+    "name": "守护者短匕",
+    "type": "散件",
+    "chosen": 223185,
+    "candidates": [
+     223185
+    ]
+   },
+   {
+    "name": "兰德里的苦楚",
+    "type": "其他",
+    "chosen": 226653,
+    "candidates": [
+     226653
+    ]
+   },
+   {
+    "name": "死亡之刃",
+    "type": "其他",
+    "chosen": 228003,
+    "candidates": [
+     228003
+    ]
+   },
+   {
+    "name": "适应性头盔",
+    "type": "其他",
+    "chosen": 228004,
+    "candidates": [
+     228004
+    ]
+   },
+   {
+    "name": "黑曜切割者",
+    "type": "其他",
+    "chosen": 228005,
+    "candidates": [
+     228005
+    ]
+   },
+   {
+    "name": "血色之刃",
+    "type": "其他",
+    "chosen": 228006,
+    "candidates": [
+     228006
+    ]
+   },
+   {
+    "name": "符文阔剑",
+    "type": "其他",
+    "chosen": 228008,
+    "candidates": [
+     228008
+    ]
+   },
+   {
+    "name": "多功能工具",
+    "type": "其他",
+    "chosen": 228009,
+    "candidates": [
+     228009
+    ]
+   },
+   {
+    "name": "暗钢利爪",
+    "type": "其他",
+    "chosen": 443054,
+    "candidates": [
+     443054
+    ]
+   },
+   {
+    "name": "爆鸣",
+    "type": "其他",
+    "chosen": 443055,
+    "candidates": [
+     443055
+    ]
+   },
+   {
+    "name": "魔王之冕",
+    "type": "其他",
+    "chosen": 443056,
+    "candidates": [
+     443056,
+     663056
+    ]
+   },
+   {
+    "name": "熔石之盾",
+    "type": "其他",
+    "chosen": 443058,
+    "candidates": [
+     443058,
+     663058
+    ]
+   },
+   {
+    "name": "星夜斗篷",
+    "type": "其他",
+    "chosen": 443059,
+    "candidates": [
+     443059,
+     663059
+    ]
+   },
+   {
+    "name": "熵之力",
+    "type": "其他",
+    "chosen": 443061,
+    "candidates": [
+     443061
+    ]
+   },
+   {
+    "name": "血色赠礼",
+    "type": "其他",
+    "chosen": 443062,
+    "candidates": [
+     443062
+    ]
+   },
+   {
+    "name": "飞升护符",
+    "type": "其他",
+    "chosen": 443064,
+    "candidates": [
+     443064
+    ]
+   },
+   {
+    "name": "断筋者",
+    "type": "其他",
+    "chosen": 443069,
+    "candidates": [
+     443069
+    ]
+   },
+   {
+    "name": "涡轮炼金罐",
+    "type": "其他",
+    "chosen": 443079,
+    "candidates": [
+     443079
+    ]
+   },
+   {
+    "name": "双生面具",
+    "type": "其他",
+    "chosen": 443080,
+    "candidates": [
+     443080
+    ]
+   },
+   {
+    "name": "海克斯弹丸配枪",
+    "type": "其他",
+    "chosen": 443081,
+    "candidates": [
+     443081
+    ]
+   },
+   {
+    "name": "收割者的过路费",
+    "type": "其他",
+    "chosen": 443090,
+    "candidates": [
+     443090
+    ]
+   },
+   {
+    "name": "幻境之刃",
+    "type": "其他",
+    "chosen": 447100,
+    "candidates": [
+     447100
+    ]
+   },
+   {
+    "name": "投机者之刃",
+    "type": "其他",
+    "chosen": 447101,
+    "candidates": [
+     447101,
+     667101
+    ]
+   },
+   {
+    "name": "实界裂缝",
+    "type": "其他",
+    "chosen": 447102,
+    "candidates": [
+     447102
+    ]
+   },
+   {
+    "name": "血术师之盔",
+    "type": "其他",
+    "chosen": 447103,
+    "candidates": [
+     447103
+    ]
+   },
+   {
+    "name": "至高天诺言",
+    "type": "其他",
+    "chosen": 447105,
+    "candidates": [
+     447105
+    ]
+   },
+   {
+    "name": "龙心",
+    "type": "其他",
+    "chosen": 447106,
+    "candidates": [
+     447106
+    ]
+   },
+   {
+    "name": "斩首者",
+    "type": "其他",
+    "chosen": 447107,
+    "candidates": [
+     447107
+    ]
+   },
+   {
+    "name": "符文雕刻者",
+    "type": "其他",
+    "chosen": 447108,
+    "candidates": [
+     447108
+    ]
+   },
+   {
+    "name": "残忍",
+    "type": "其他",
+    "chosen": 447109,
+    "candidates": [
+     447109,
+     667109
+    ]
+   },
+   {
+    "name": "月华咒刃",
+    "type": "其他",
+    "chosen": 447110,
+    "candidates": [
+     447110,
+     773161
+    ]
+   },
+   {
+    "name": "食肉斧剑",
+    "type": "其他",
+    "chosen": 447112,
+    "candidates": [
+     447112,
+     667112
+    ]
+   },
+   {
+    "name": "爆炸之球",
+    "type": "其他",
+    "chosen": 447113,
+    "candidates": [
+     447113
+    ]
+   },
+   {
+    "name": "混响之刃",
+    "type": "其他",
+    "chosen": 447114,
+    "candidates": [
+     447114
+    ]
+   },
+   {
+    "name": "弑王",
+    "type": "其他",
+    "chosen": 447115,
+    "candidates": [
+     447115
+    ]
+   },
+   {
+    "name": "均衡十手",
+    "type": "其他",
+    "chosen": 447116,
+    "candidates": [
+     447116
+    ]
+   },
+   {
+    "name": "炎术师的披风",
+    "type": "其他",
+    "chosen": 447118,
+    "candidates": [
+     447118
+    ]
+   },
+   {
+    "name": "闪电杖",
+    "type": "其他",
+    "chosen": 447119,
+    "candidates": [
+     447119
+    ]
+   },
+   {
+    "name": "钻头长矛",
+    "type": "其他",
+    "chosen": 447120,
+    "candidates": [
+     447120
+    ]
+   },
+   {
+    "name": "暮色之锋",
+    "type": "其他",
+    "chosen": 447121,
+    "candidates": [
+     447121
+    ]
+   },
+   {
+    "name": "黑洞护手",
+    "type": "其他",
+    "chosen": 447122,
+    "candidates": [
+     447122
+    ]
+   },
+   {
+    "name": "傀儡操纵器",
+    "type": "其他",
+    "chosen": 447123,
+    "candidates": [
+     447123
+    ]
+   },
+   {
+    "name": "维迦的飞升护符",
+    "type": "散件",
+    "chosen": 663064,
+    "candidates": [
+     663064
+    ]
+   },
+   {
+    "name": "真视守卫",
+    "type": "散件",
+    "chosen": 772043,
+    "candidates": [
+     772043
+    ]
+   },
+   {
+    "name": "洞察红宝石",
+    "type": "散件",
+    "chosen": 772045,
+    "candidates": [
+     772045
+    ]
+   },
+   {
+    "name": "洞察之石",
+    "type": "散件",
+    "chosen": 772049,
+    "candidates": [
+     772049
+    ]
+   },
+   {
+    "name": "探索者守卫",
+    "type": "散件",
+    "chosen": 772050,
+    "candidates": [
+     772050
+    ]
+   },
+   {
+    "name": "日炎斗篷之堆叠",
+    "type": "其他",
+    "chosen": 773073,
+    "candidates": [
+     773073
+    ]
+   },
+   {
+    "name": "斗篷与短剑",
+    "type": "散件",
+    "chosen": 773162,
+    "candidates": [
+     773162
+    ]
+   }
+  ],
+  "variants_total": 847,
+  "chosen_id_collisions": [],
+  "variant_shadows_chosen": []
+ },
+ "item_map_comparison": {
+  "previous": {
+   "catalog_version": "16.20.1",
+   "rules": "v1",
+   "matched_by_name": 527,
+   "unmatched": [
+    "Item_226660_Name",
+    "AP Rune Replacer",
+    "AD Rune Replacer"
+   ],
+   "coverage": 0.99434,
+   "variants_total": 848,
+   "multi_variant_names": 213,
+   "names_with_six_digit_variant": 315,
+   "multi_standard_4digit_names": 11,
+   "standard_4digit_names": 405,
+   "no_standard_4digit_names": 122,
+   "chosen_standard_4digit": 405,
+   "chosen_six_digit": 122,
+   "chosen_target_mode_available": 296,
+   "mode_unavailable_names": 231,
+   "chosen_id_collisions": [],
+   "variant_shadows_chosen": [],
+   "source": "rankpeek-frontend/scripts/devtools/ddragon-items-16.20.1.json",
+   "source_bytes": 744471,
+   "source_sha256": "6292a27fcbb79f0f8d97ff7e12a56894ee6aa26f82e99b55d8cb27801e1b0842",
+   "item_map_bytes": 11154
+  },
+  "current": {
+   "catalog_version": "16.21.1",
+   "rules": "v2",
+   "matched_by_name": 527,
+   "unmatched": [
+    "Item_226660_Name",
+    "AP Rune Replacer",
+    "AD Rune Replacer"
+   ],
+   "coverage": 0.99434,
+   "variants_total": 847,
+   "multi_variant_names": 212,
+   "names_with_six_digit_variant": 314,
+   "multi_standard_4digit_names": 11,
+   "standard_4digit_names": 405,
+   "no_standard_4digit_names": 122,
+   "chosen_standard_4digit": 393,
+   "chosen_six_digit": 134,
+   "chosen_target_mode_available": 310,
+   "mode_unavailable_names": 217,
+   "chosen_id_collisions": [],
+   "variant_shadows_chosen": [],
+   "source": "output/海斗玩法方向人工核对-20261028/装备目录-16.21.1.json",
+   "source_bytes": 687322,
+   "source_sha256": "6895cb9464d361e0ac99c9771c21fa452a5a12de7a22d6cfa12c610d24741c8e",
+   "item_map_bytes": 11149
+  },
+  "chosen_id_changed_count": 20,
+  "chosen_id_changes": [
+   {
+    "training_idx": 136,
+    "name": "守护天使",
+    "old": 3026,
+    "new": 773026
+   },
+   {
+    "training_idx": 144,
+    "name": "梅贾的窃魂卷",
+    "old": 3041,
+    "new": 773041
+   },
+   {
+    "training_idx": 178,
+    "name": "军团圣盾",
+    "old": 3105,
+    "new": 773105
+   },
+   {
+    "training_idx": 195,
+    "name": "冥火之拥",
+    "old": 3128,
+    "new": 773128
+   },
+   {
+    "training_idx": 196,
+    "name": "神圣之剑",
+    "old": 3131,
+    "new": 773131
+   },
+   {
+    "training_idx": 242,
+    "name": "毁坏仪式",
+    "old": 3430,
+    "new": 123430
+   },
+   {
+    "training_idx": 254,
+    "name": "极冰碎片",
+    "old": 3853,
+    "new": 773092
+   },
+   {
+    "training_idx": 280,
+    "name": "花晓之剑",
+    "old": 4011,
+    "new": 124011
+   },
+   {
+    "training_idx": 283,
+    "name": "冰霜之锤",
+    "old": 4014,
+    "new": 773022
+   },
+   {
+    "training_idx": 288,
+    "name": "激发之匣",
+    "old": 4402,
+    "new": 773084
+   },
+   {
+    "training_idx": 289,
+    "name": "金铲铲",
+    "old": 4403,
+    "new": 994403
+   },
+   {
+    "training_idx": 338,
+    "name": "狂妄",
+    "old": 6697,
+    "new": 126697
+   },
+   {
+    "training_idx": 419,
+    "name": "灵风",
+    "old": 663172,
+    "new": 773172
+   },
+   {
+    "training_idx": 433,
+    "name": "魔王之冕",
+    "old": 663056,
+    "new": 443056
+   },
+   {
+    "training_idx": 434,
+    "name": "熔石之盾",
+    "old": 663058,
+    "new": 443058
+   },
+   {
+    "training_idx": 435,
+    "name": "星夜斗篷",
+    "old": 663059,
+    "new": 443059
+   },
+   {
+    "training_idx": 438,
+    "name": "艾莉莎的奇迹",
+    "old": 443063,
+    "new": 773173
+   },
+   {
+    "training_idx": 446,
+    "name": "投机者之刃",
+    "old": 667101,
+    "new": 447101
+   },
+   {
+    "training_idx": 453,
+    "name": "残忍",
+    "old": 667109,
+    "new": 447109
+   },
+   {
+    "training_idx": 455,
+    "name": "食肉斧剑",
+    "old": 667112,
+    "new": 447112
+   }
+  ],
+  "notes": [
+   "previous = 第一轮：ddragon 16.20.1 + 4 位标准 id 优先规则（无模式过滤）",
+   "current = 本轮：游戏 16.21.1 物品目录 + 目标模式 maps['12'] 可用性优先",
+   "覆盖率不变（527/530），变化的是 id 选择与模式可用性标记：20 个训练装备的 chosen id 换成了海斗实际使用的变体（如 毁坏仪式 3430→123430、花晓之剑 4011→124011、军团圣盾 3105→773105）"
+  ]
+ },
+ "rarity": {
+  "file": "rarity.bin",
+  "total_bytes": 738,
+  "entry_bytes": 3,
+  "entry_layout": "u16 augment_id, u8 rarity",
+  "count": 246,
+  "note": "按 augmentId 升序；未收录的 augmentId 视为稀有度缺失（海克斯侧 comparable=false）"
+ },
+ "manifest": {
+  "model_version": "item-counter-profile-20261103.1600",
+  "app_min_version": ">=1.5.0",
+  "data_versions": {
+   "game": "16.21.829.9102",
+   "train_dates": "10/26-27",
+   "sample_schema": 2,
+   "item_map": "16.21.1",
+   "rarity": "16.21",
+   "catalog_sha256": "9812f4fafa8caa1f7106ff7af8e95c97deea2d9cfd38098d488eaf374f0f6dcd",
+   "w_sha256": "99bb29ae0f392e51e2c76d44854ffb1d3e3adf4ba8ed95aa42a99f660fa747a5",
+   "p_sha256": "d4affe788aae08a005c127894514c5e7afe3a466a7ba955b4b1b714d51a72e97"
+  },
+  "files": [
+   {
+    "path": "model-item.pack",
+    "bytes": 7662876,
+    "sha256": "e100fcea1c649d624a1492cacb34ad6a14dc777a3a3e0bc43fbdd4911d115851"
+   },
+   {
+    "path": "tables.bin",
+    "bytes": 59967,
+    "sha256": "a11ca690c3a937f69a10ebf58916ae18cc01d0e074c230846447aa24224b1932"
+   },
+   {
+    "path": "catalog.bin",
+    "bytes": 11275,
+    "sha256": "9812f4fafa8caa1f7106ff7af8e95c97deea2d9cfd38098d488eaf374f0f6dcd"
+   },
+   {
+    "path": "item-map.bin",
+    "bytes": 11149,
+    "sha256": "3d6f9936cb7fa63d9b99fa2d2491b64ccd8b1889152a5995705fee7e9f003555"
+   },
+   {
+    "path": "rarity.bin",
+    "bytes": 738,
+    "sha256": "50bf8b6d6ffb28ed92525e7f08c0997907640e41b4b0ee3b07bc32c6f27c8991"
+   }
+  ],
+  "required_bytes": 7746005
+ },
+ "runtime_contract": {
+  "feature_layout": [
+   {
+    "name": "own",
+    "offset": 0,
+    "count": 7,
+    "fields": [
+     "hero_slot",
+     "hero_slot*8+route_id",
+     "stage",
+     "candidate_item_index",
+     "augment_slot_0",
+     "augment_slot_1",
+     "augment_slot_2"
+    ]
+   },
+   {
+    "name": "item",
+    "offset": 7,
+    "count": 19,
+    "source": "W[candidate_item_index]"
+   },
+   {
+    "name": "avg",
+    "offset": 26,
+    "count": 5
+   },
+   {
+    "name": "std",
+    "offset": 31,
+    "count": 5
+   },
+   {
+    "name": "high",
+    "offset": 36,
+    "count": 5
+   },
+   {
+    "name": "cross",
+    "offset": 41,
+    "count": 95,
+    "formula": "cross[i*5+j] = item[i] * avg[j] (i=0..18, j=0..4)"
+   }
+  ],
+  "feature_count": 136,
+  "item_index": "W 行号 = 训练装备索引（1..530）；行 0 不使用。运行时先用 item-map 把游戏 itemId 反查成训练索引。",
+  "item_mode_flag": "item-map 每条带 flags：bit1 可购买、bit2 4 位标准 id、bit3 目标模式（默认 maps['12']=海斗/大乱斗）可用、bit4 inStore、bit5 只有 6 位模式专属 id、bit6 目标模式不可用（当前对局买不到，应跳过该候选）。",
+  "enemy_order": "先把 5 个敌方槽按 hero_slot 升序排序再做任何浮点求和（顺序会改变最后一位）。0 表示未知/空槽，known=0。",
+  "augment_slots": "已选强化按其槽位升序排好、左侧补 0 到 3 位；4 项时拆成 4 个“去掉一项”的子集再平均。",
+  "augment_slot_subsets": {
+   "0_to_3_selected": "1 subset = [0]*(3-n) + sorted(slots)",
+   "4_selected": "4 subsets = 每种去掉一项后的 3 个升序槽位",
+   "weighting": "score = Σ_sources share * (Σ_subsets sigmoid(margin) / n_subsets) / Σ share"
+  },
+  "node_decision": {
+   "decision_type_bit0": "1 = 类别分裂，0 = 数值分裂",
+   "decision_type_bit1": "default_left（仅数值分裂有效）",
+   "decision_type_bit2_3": "missing_type：0=None, 1=Zero, 2=NaN",
+   "numeric": "fval <= threshold 走左子树（注意是 <=，不是 <）；阈值为 f64",
+   "categorical": "c = int(fval)；c<0 → 右；否则 w = begin + (c>>>5)，w<end 且 (cat_words[w] >>> (c&31)) & 1 → 左，否则右",
+   "children": "u16：bit15=1 表示叶子（低 15 位为树内叶子序号），否则为树内分裂节点相对序号"
+  },
+  "sections": {
+   "tree_node_off": "u32[n_trees+1]，树 t 的分裂节点全局起点",
+   "tree_leaf_off": "u32[n_trees+1]，树 t 的叶子全局起点",
+   "tree_cat_off": "u32[n_trees+1]，树 t 在 cat_boundaries 里的起点",
+   "cat_boundaries": "u32 全局字下标；树 t 的第 k 个类别分裂用 cat_boundaries[tree_cat_off[t]+k .. +k+1] 取 bitset 区间",
+   "cat_words": "u32 bitset，按原始特征值索引（不是 LightGBM bin 序号）"
+  },
+  "numeric_precision": "数值阈值必须按 f64 读（3377 个里只有 5 个能用 f32 精确表示）；叶子按 f32 读、按 f64 累加。",
+  "shrinkage_trap": "文本模型每棵树都有 shrinkage=0.06 字段，但 leaf_value 已经缩放过，运行时不得再乘；pack 里只存 leaf_value。",
+  "output": "margin = Σ 叶子值；概率 = sigmoid(margin)（objective=binary sigmoid:1）。",
+  "gating": {
+   "model_used=false": [
+    "敌方不足/不合法 5 人（长度 != 5 或含重复/未知 championId）",
+    "该玩法在当前阶段没有任何历史上下文（source_context_records 全 0）",
+    "model_weight == 0 或显式关闭",
+    "pack 缺失 / magic / format_version / total_bytes / payload_sha256 不符",
+    "英雄 / 玩法 / 已选强化 ID 超出映射表范围"
+   ],
+   "per_candidate": "某个候选 itemId 不在 item-map（chosen 与 variants 都查不到）→ 该候选 model_score=null，不参与模型打分，但仍展示统计分（设计文档 §7.5）。"
+  }
+ },
+ "known_gaps": [
+  "item-map 数据源已换成游戏自己的 16.21.1 物品目录（16.21.829.9102 同批），不再用 ddragon 16.20.1；旧的 ddragon 构建只保留在 item_map.comparison 里做 before/after 对照。",
+  "海斗 = 国服 “ARAM: Mayhem”（queue 2400），物品可用性取 maps['12']。默认目标模式池 item_map.target_mode_maps=[12]；若产品确认 453 也属于同一池，可 export.py --mode-maps 12,453 重建。",
+  "217/527 个能匹配到名字的训练装备，在 16.21.1 里没有任何 maps['12'] 可用的 id（多为已移除/遗留装备、竞技场(30)专属实体、以及训练期 16 位截断编码的歧义映射）。这些条目置 MODE_UNAVAILABLE=1：itemId 仍可反查训练索引、模型仍能打分，但当前对局买不到，候选生成/展示应先按该位过滤。",
+  "122 个训练名没有任何 4 位标准 id（只有 6 位模式专属 id）；换成 16.21.1 后仍是 122 个，说明这不是旧数据源造成的降级：其中 62 个是海斗/大乱斗可用的 12xxxx/77xxxx 变体，60 个是竞技场(30)专属、置 MODE_UNAVAILABLE。",
+  "catalog.bin 实测比设计文档 §6.3 的 11,619 B 少 344 B：本文档布局去掉了旧测算里每个候选重复记录一次的 n_sources 字节（344 个候选 x 1 B）。",
+  "item-map.bin 实测 11,149 B，比 §6.3 的 7,102 B 大：本实现按 §7.4 存了 type/flags/version 与每个变体的一字节模式位（847 个变体 x 5 B）。",
+  "3 个占位名（Item_226660_Name / AP Rune Replacer / AD Rune Replacer）在 16.21.1 目录里也没有对应 id，标记 AVAILABLE=0，不参与推荐。",
+  "app_min_version 里的 1.5.0 仍是占位值：待发布版本号确定后回填。"
+ ],
+ "source_files": {
+  "model_text": {
+   "bytes": 14905669,
+   "sha256": "1048ef280018ec653c44a0643eed75875b6ccb57eee69ced6bd81c88e650f465"
+  },
+  "data_spec": {
+   "bytes": 137875,
+   "sha256": "ca9a5cf8e32fa3a440f2514dd675afc54402da5d55e2836eb45c90ec0dd6ef95"
+  },
+  "w_npz": {
+   "bytes": 1723,
+   "sha256": "12f6530812b628acf5dd34843754fe5245301bea602cc6c12fefa4b71af5d3cc"
+  },
+  "p_npz": {
+   "bytes": 2772,
+   "sha256": "41a6088facf1673b9566d3c6b30445de98a4ac64fa0c67ba561d260b200ba625"
+  },
+  "catalog_json": {
+   "bytes": 204383,
+   "sha256": "0b9c06b117c2958c7a0feca4a75fb0944689cfc3aef99cd17c22a38e8214b160"
+  },
+  "rarity_json": {
+   "bytes": 11782,
+   "sha256": "4351d3c0ad809e2b2fba8ee7cee93a9c8b882f053a2ea2222616d0fa5afedfeb"
+  },
+  "item_catalog": {
+   "path": "output/海斗玩法方向人工核对-20261028/装备目录-16.21.1.json",
+   "bytes": 687322,
+   "sha256": "6895cb9464d361e0ac99c9771c21fa452a5a12de7a22d6cfa12c610d24741c8e",
+   "version": "16.21.1"
+  }
+ }
+}

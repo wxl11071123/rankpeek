@@ -1,0 +1,21 @@
+请只输出 JSON，不要 Markdown、代码块或额外解释。JSON schemaVersion 固定为 postgame_review_result.v1。
+输出结构：
+{
+  "schemaVersion": "postgame_review_result.v1",
+  "levels": [
+    {"label": "夯", "players": [{"playerRef": "你｜我方打野｜凯隐", "championName": "凯隐", "phrase": "短语说明"}]},
+    {"label": "顶级", "players": []},
+    {"label": "人上人", "players": []},
+    {"label": "NPC", "players": []},
+    {"label": "拉完了", "players": []}
+  ],
+  "summary": "一段根据对局内容写出的客观总结。"
+}
+规则：
+- levels 必须且只能包含五档：夯、顶级、人上人、NPC、拉完了。
+- 必须覆盖 playerFacts 里的全部 10 个玩家，每个玩家只能出现一次。
+- playerRef 直接使用 playerFacts 中【】内的标识，不要编造召唤师名。
+- championName 使用 playerRef 里的英雄名。
+- phrase 是每个玩家的一句短语说明，尽量客观，避免脏话。
+- summary 放在前端生成的图片里，写一段客观复盘总结，不要重复列流水账。
+- 可以引用 playerFacts 里的“排名：”“高光：”“个人镀层”事实；没有明确排名标签时，不要自行推断“全队最高、第一、MVP”。

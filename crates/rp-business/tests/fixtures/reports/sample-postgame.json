@@ -1,0 +1,27 @@
+{
+  "id": "postgame-1793109247445-0001",
+  "kind": "postgame",
+  "title": "局后复盘（示例）",
+  "createdAtMs": 1793109247445,
+  "updatedAtMs": 1793109247445,
+  "championId": 157,
+  "matchId": "HN1_1234567890",
+  "provider": "deepseek",
+  "model": "deepseek-v4-flash",
+  "endpoint": "/api/v1/ai/postgame/stream",
+  "content": "# 局后复盘\n\n- 对线期补刀稳定，10 分钟 82 刀。\n- 中期团战站位偏前，被开两次。\n- 建议：大龙前先做视野，再跟团。\n",
+  "structured": {
+    "score": 78,
+    "tags": [
+      "补刀",
+      "团战站位"
+    ]
+  },
+  "usage": {
+    "promptTokens": 1200,
+    "completionTokens": 800,
+    "totalTokens": 2000,
+    "totalCny": "0.0042"
+  },
+  "source": "imported"
+}

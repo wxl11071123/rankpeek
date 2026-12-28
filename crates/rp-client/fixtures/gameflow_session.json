@@ -1,0 +1,106 @@
+{
+  "phase": "InProgress",
+  "gameData": {
+    "gameId": 9000000201,
+    "gameMode": "CLASSIC",
+    "isCustomGame": false,
+    "queue": {
+      "id": 420,
+      "type": "RANKED_SOLO_5x5"
+    },
+    "teamOne": [
+      {
+        "puuid": "p-ally-top",
+        "championId": 266,
+        "selectedPosition": "top",
+        "assignedPosition": "top",
+        "teamPosition": "top",
+        "individualPosition": "top"
+      },
+      {
+        "puuid": "p-ally-jg",
+        "championId": 64,
+        "selectedPosition": "",
+        "assignedPosition": "jungle",
+        "teamPosition": "jungle",
+        "individualPosition": ""
+      },
+      {
+        "puuid": "p-ally-mid",
+        "championId": 103,
+        "selectedPosition": "",
+        "assignedPosition": "",
+        "teamPosition": "mid",
+        "individualPosition": ""
+      },
+      {
+        "puuid": "p-ally-adc",
+        "championId": 22,
+        "selectedPosition": "bottom",
+        "assignedPosition": "bottom",
+        "teamPosition": "bottom",
+        "individualPosition": "bottom"
+      },
+      {
+        "puuid": "p-ally-sup",
+        "championId": 117,
+        "selectedPosition": "utility",
+        "assignedPosition": "",
+        "teamPosition": "",
+        "individualPosition": "utility"
+      }
+    ],
+    "teamTwo": [
+      {
+        "puuid": "p-enemy-top",
+        "championId": 86,
+        "selectedPosition": "top",
+        "assignedPosition": "top",
+        "teamPosition": "top",
+        "individualPosition": "top"
+      },
+      {
+        "puuid": "p-enemy-jg",
+        "championId": 121,
+        "selectedPosition": "jungle",
+        "assignedPosition": "jungle",
+        "teamPosition": "jungle",
+        "individualPosition": "jungle"
+      },
+      {
+        "puuid": "p-enemy-mid",
+        "championId": 238,
+        "selectedPosition": "mid",
+        "assignedPosition": "mid",
+        "teamPosition": "mid",
+        "individualPosition": "mid"
+      },
+      {
+        "puuid": "p-enemy-adc",
+        "championId": 202,
+        "selectedPosition": "bottom",
+        "assignedPosition": "bottom",
+        "teamPosition": "bottom",
+        "individualPosition": "bottom"
+      },
+      {
+        "puuid": "p-enemy-sup",
+        "championId": 111,
+        "selectedPosition": "utility",
+        "assignedPosition": "utility",
+        "teamPosition": "utility",
+        "individualPosition": "utility"
+      }
+    ],
+    "playerChampionSelections": [
+      {
+        "puuid": "p-ally-mid",
+        "championId": 103
+      },
+      {
+        "puuid": "p-enemy-top",
+        "championId": 86
+      }
+    ]
+  }
+}

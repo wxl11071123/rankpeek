@@ -1,0 +1,38 @@
+[
+  {
+    "id": "ann-1",
+    "title": "RankPeek 1.6.1 已发布",
+    "body": "v1.6.1 更新\n重点：\n· 首页 RP 指数\n· 抽个签\n修复若干问题。",
+    "level": "info",
+    "linkUrl": null,
+    "startsAt": "2026-11-29T10:00:00+08:00",
+    "endsAt": null,
+    "display": "panel",
+    "isUpdate": false,
+    "createdAt": "2026-11-29T10:00:00+08:00"
+  },
+  {
+    "id": "ann-2",
+    "title": "维护通知",
+    "body": "服务器维护：\n· 11 月 30 日 02:00-04:00\n期间公告/攻略接口可能不可用。",
+    "level": "warning",
+    "linkUrl": "https://example.invalid/status",
+    "startsAt": "2026-11-30T00:00:00+08:00",
+    "endsAt": "2026-12-01T00:00:00+08:00",
+    "display": "modal",
+    "isUpdate": false,
+    "createdAt": "2026-11-29T12:00:00+08:00"
+  },
+  {
+    "id": "ann-3",
+    "title": "社区攻略征集",
+    "body": "欢迎投稿海斗攻略。",
+    "level": "info",
+    "linkUrl": "https://example.invalid/guides",
+    "startsAt": null,
+    "endsAt": null,
+    "display": "panel",
+    "isUpdate": false,
+    "createdAt": "2026-11-28T09:00:00+08:00"
+  }
+]

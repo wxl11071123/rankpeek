@@ -1,0 +1,14 @@
+[workspace]
+[package]
+name = "rp-haidou-pack"
+version = "0.1.0"
+edition = "2021"
+license = "AGPL-3.0-or-later"
+[dependencies]
+rp-recommend = { path = "../../crates/rp-recommend" }
+serde = {version="1", features=["derive"]}
+serde_json = "1"
+rayon = "1"
+flate2 = "1"
+sha2 = "0.10"
+rusqlite = {version="0.37",features=["bundled"]}

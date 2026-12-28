@@ -1,0 +1,24 @@
+[package]
+name = "rp-demo"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "端到端离线演示（工位4/5/6 集成）：抓屏 -> 识别 -> 推荐 -> 浮窗"
+
+[[bin]]
+name = "rp-demo"
+path = "src/main.rs"
+
+[dependencies]
+rp-core = { workspace = true }
+rp-capture = { path = "../rp-capture" }
+rp-ocr = { path = "../rp-ocr" }
+rp-overlay = { path = "../rp-overlay" }
+eframe = { workspace = true }
+egui = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+# PNG 解码/编码只用于离线夹具与截图证据，不进入 rp-capture 运行时依赖。
+png = "0.18.1"
+# 仅用于 overlay 截图：GDI BitBlt 抓屏幕区域（桌面 + 透明浮窗合成后的画面）。
+windows = { version = "0.62.2", features = ["Win32_Foundation", "Win32_Graphics_Gdi"] }

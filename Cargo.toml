@@ -1,0 +1,35 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/rp-recommend",
+    "crates/rp-core",
+    "crates/rp-client",
+    "crates/rp-app",
+    "crates/rp-ocr",
+    "crates/rp-capture",
+    "crates/rp-store",
+    "crates/rp-overlay",
+    "crates/rp-business",
+    "crates/rp-demo",
+]
+
+[workspace.package]
+version = "2.0.0"
+edition = "2021"
+rust-version = "1.85"
+license = "AGPL-3.0-or-later"
+
+[workspace.dependencies]
+rp-core = { path = "crates/rp-core" }
+rp-client = { path = "crates/rp-client" }
+rp-overlay = { path = "crates/rp-overlay" }
+rp-capture = { path = "crates/rp-capture" }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+thiserror = "2.0"
+eframe = { version = "0.37", default-features = false, features = ["glow", "default_fonts"] }
+egui = "0.37"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1

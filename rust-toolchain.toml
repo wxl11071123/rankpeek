@@ -1,0 +1,7 @@
+[toolchain]
+# 本机 D:\Rust 已安装 stable-x86_64-pc-windows-msvc（rustc 1.96.1）。
+# 用 "stable" 避免 rustup 尝试下载固定版本；实际版本记录在 README。
+channel = "stable"
+components = ["rustfmt", "clippy"]
+targets = ["x86_64-pc-windows-msvc"]
+profile = "minimal"

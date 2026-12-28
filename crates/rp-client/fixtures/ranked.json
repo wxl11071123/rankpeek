@@ -1,0 +1,34 @@
+{
+  "queueMap": {
+    "RANKED_SOLO_5x5": {
+      "queueType": "RANKED_SOLO_5x5",
+      "tier": "EMERALD",
+      "division": "IV",
+      "leaguePoints": 0,
+      "wins": 149,
+      "losses": 143,
+      "isProvisional": false,
+      "highestTier": "EMERALD",
+      "highestDivision": "II"
+    },
+    "RANKED_FLEX_SR": {
+      "queueType": "RANKED_FLEX_SR",
+      "tier": "PLATINUM",
+      "division": "I",
+      "leaguePoints": 11,
+      "wins": 2,
+      "losses": 1,
+      "isProvisional": true,
+      "highestTier": "PLATINUM",
+      "highestDivision": "I"
+    },
+    "RANKED_TFT": {
+      "queueType": "RANKED_TFT",
+      "tier": "",
+      "division": "NA",
+      "leaguePoints": 0,
+      "wins": 0,
+      "losses": 0
+    }
+  }
+}

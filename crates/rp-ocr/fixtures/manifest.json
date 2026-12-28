@@ -1,0 +1,468 @@
+{
+ "schema": "rankpeek-rp-ocr-fixtures-v1",
+ "sources": [
+  {
+   "what": "旧版 GBDT 模型包 + golden 对拍向量",
+   "from": "D:\\rankpeek rebuild\\tmp\\modelpack\\pack|golden",
+   "license": "AGPL-3.0-or-later（同旧工程）"
+  },
+  {
+   "what": "强化名模板库（250x25 灰度 x250，方正大黑 21px 渲染）",
+   "from": "D:\\RankPeek\\resources\\public\\hextech-templates",
+   "license": "AGPL-3.0-or-later（同旧工程）"
+  },
+  {
+   "what": "安装版推荐/模板快照清单（JSON）",
+   "from": "D:/RankPeek/resources/public/hextech-recommendation + hextech-templates",
+   "license": "AGPL-3.0-or-later（同旧工程）"
+  }
+ ],
+ "files": {
+  "research/modelpack/model-item.pack": {
+   "bytes": 7662876,
+   "sha256": "e100fcea1c649d624a1492cacb34ad6a14dc777a3a3e0bc43fbdd4911d115851"
+  },
+  "research/modelpack/tables.bin": {
+   "bytes": 59967,
+   "sha256": "a11ca690c3a937f69a10ebf58916ae18cc01d0e074c230846447aa24224b1932"
+  },
+  "research/modelpack/item-map.bin": {
+   "bytes": 11149,
+   "sha256": "3d6f9936cb7fa63d9b99fa2d2491b64ccd8b1889152a5995705fee7e9f003555"
+  },
+  "research/modelpack/catalog.bin": {
+   "bytes": 11275,
+   "sha256": "9812f4fafa8caa1f7106ff7af8e95c97deea2d9cfd38098d488eaf374f0f6dcd"
+  },
+  "research/modelpack/rarity.bin": {
+   "bytes": 738,
+   "sha256": "50bf8b6d6ffb28ed92525e7f08c0997907640e41b4b0ee3b07bc32c6f27c8991"
+  },
+  "research/modelpack/manifest.json": {
+   "bytes": 1212,
+   "sha256": "35f51f6c38af7d9c7f4049abf8ae8030692d4164f1ebad625c8501122b8b10c8"
+  },
+  "research/modelpack/pack.meta.json": {
+   "bytes": 66518,
+   "sha256": "ad89dc3cf9c27518c6239d06fcac6ad48cd4837f17f57ea68c2379dd7c9119fb"
+  },
+  "research/modelpack/golden/vectors.jsonl": {
+   "bytes": 414856,
+   "sha256": "4e69e103f8203ac6c66ca310132aa1586161198027e6815fc251aaaa236f3443"
+  },
+  "research/modelpack/golden/expected.jsonl": {
+   "bytes": 617822,
+   "sha256": "c9200488351681f70e381eac3db50cc7674a9cc8a89e0410f4809cd1df92d3c5"
+  },
+  "research/modelpack/golden/walk-probes.jsonl": {
+   "bytes": 398762,
+   "sha256": "5b0db08071f3998a0052e82536b29b3bdcb25ce4085ba29e97ff002e4e285cd8"
+  },
+  "research/modelpack/golden/golden.meta.json": {
+   "bytes": 6416,
+   "sha256": "ae307b6fae078e091f9648baf80e285151cfd279b281020eb2e4b7d5321cd3b0"
+  },
+  "research/modelpack/golden/README.md": {
+   "bytes": 12393,
+   "sha256": "bcecf2dde82a18b86f267875c0aa9345390653423c9745809d579641e77c1196"
+  },
+  "research/templates/templates.bin": {
+   "bytes": 1562500,
+   "sha256": "f289e1a7cc2c2c861b6b0b639d7a7af352acbac4a5384c81b880c4f344805959"
+  },
+  "research/templates/manifest.json": {
+   "bytes": 5158,
+   "sha256": "62646b73a0cc36871031a3e7862b1dfd19c3a67b30f9ac866f2c6ec5bc3f2c45"
+  },
+  "research/templates/README.md": {
+   "bytes": 3924,
+   "sha256": "80665d94ae992bb99681e8fa2a0a2a215a0acf8d01a2328ca2f65cdbdee23c17"
+  },
+  "fixtures/modelpack/tables.bin": {
+   "bytes": 59967,
+   "sha256": "a11ca690c3a937f69a10ebf58916ae18cc01d0e074c230846447aa24224b1932"
+  },
+  "fixtures/modelpack/item-map.bin": {
+   "bytes": 11149,
+   "sha256": "3d6f9936cb7fa63d9b99fa2d2491b64ccd8b1889152a5995705fee7e9f003555"
+  },
+  "fixtures/modelpack/catalog.bin": {
+   "bytes": 11275,
+   "sha256": "9812f4fafa8caa1f7106ff7af8e95c97deea2d9cfd38098d488eaf374f0f6dcd"
+  },
+  "fixtures/modelpack/rarity.bin": {
+   "bytes": 738,
+   "sha256": "50bf8b6d6ffb28ed92525e7f08c0997907640e41b4b0ee3b07bc32c6f27c8991"
+  },
+  "fixtures/modelpack/manifest.json": {
+   "bytes": 1212,
+   "sha256": "35f51f6c38af7d9c7f4049abf8ae8030692d4164f1ebad625c8501122b8b10c8"
+  },
+  "fixtures/modelpack/pack.meta.json": {
+   "bytes": 66518,
+   "sha256": "ad89dc3cf9c27518c6239d06fcac6ad48cd4837f17f57ea68c2379dd7c9119fb"
+  },
+  "fixtures/features/W.f32": {
+   "bytes": 40356,
+   "sha256": "99bb29ae0f392e51e2c76d44854ffb1d3e3adf4ba8ed95aa42a99f660fa747a5"
+  },
+  "fixtures/features/P.f32": {
+   "bytes": 3480,
+   "sha256": "d4affe788aae08a005c127894514c5e7afe3a466a7ba955b4b1b714d51a72e97"
+  },
+  "fixtures/features/tables.json": {
+   "bytes": 439,
+   "sha256": "8d56f666eb85632120b5ff18fa92ca589d035322852366040ec9ff40b54413cc"
+  },
+  "fixtures/features/features-cases.json": {
+   "bytes": 5643,
+   "sha256": "7fcd96a7ab786be38445176b199a89af58fcd7bc964317462ec6bd40fa073dc5"
+  },
+  "fixtures/features/features-expected.f32": {
+   "bytes": 34816,
+   "sha256": "2a6bb8abc9483722ce39373ba523fc3348dd26788733d73c8d7f2c4fa1e2eb2f"
+  },
+  "fixtures/features/batch-cases.json": {
+   "bytes": 3367,
+   "sha256": "e2bacb6463ed61030aff3968adfdc702ccc8401f17472f6c23d6e4ef02517cf3"
+  },
+  "fixtures/features/batch-expected.json": {
+   "bytes": 7485,
+   "sha256": "5c4f5769435a8274eea43dc5c8feb160edb869ad18374e90d1c20df9c7458c52"
+  },
+  "fixtures/ocr/model/W1.f32": {
+   "bytes": 442368,
+   "sha256": "c29459341730178da196ff2e0bff319b9dcfd8bf661556598d7b3920d6885c4e"
+  },
+  "fixtures/ocr/model/b1.f32": {
+   "bytes": 768,
+   "sha256": "c76f00ba1884cc39530a40dbd3038c449d1f5aa3798622f227551000175aa262"
+  },
+  "fixtures/ocr/model/W2.f32": {
+   "bytes": 465408,
+   "sha256": "6ef15f9e66d9c833f978341925068c50e5a0bc803455378761538526bb78ba13"
+  },
+  "fixtures/ocr/model/b2.f32": {
+   "bytes": 2424,
+   "sha256": "fc165aa1341a15c9e71993af46eefe39bb1e47da6b61e41d4b710b45cfdaeb43"
+  },
+  "fixtures/ocr/model/chars.json": {
+   "bytes": 4232,
+   "sha256": "8424d99b803eb0f0362b0b0348e18151b65c4035af7dd5adb78caca068ebc48f"
+  },
+  "fixtures/ocr/model/names.json": {
+   "bytes": 14314,
+   "sha256": "6d486c6d98a317289347f0c7304ac0c432870ddadab79201d71181c988a15e71"
+  },
+  "fixtures/ocr/titles/t00.gray": {
+   "bytes": 6250,
+   "sha256": "20c4c1fd68c1a036b86b1af7bb62b373b5aa38c91767e8ccee61cb988f366435"
+  },
+  "fixtures/ocr/titles/t01.gray": {
+   "bytes": 6225,
+   "sha256": "490117ccff0146917a3e6318b38c77f92897ca15383468db47400072596fb1dc"
+  },
+  "fixtures/ocr/titles/t02.gray": {
+   "bytes": 6225,
+   "sha256": "c43fe4f4f44e0020a616062fdb3b7b18d1bd23fa180c62d8ef2ed39c7d498dba"
+  },
+  "fixtures/ocr/titles/t03.gray": {
+   "bytes": 6225,
+   "sha256": "9dfc4c87cad2fe0ce21847c841bd76196c3d1d71a1dd30173045a6d9ea7332ee"
+  },
+  "fixtures/ocr/titles/t04.gray": {
+   "bytes": 6250,
+   "sha256": "359da383b7738150ca1cdf7633313798acc65cdf46086c52acb80b635ea2a730"
+  },
+  "fixtures/ocr/titles/t05.gray": {
+   "bytes": 6250,
+   "sha256": "217a827da82c803659546bf7a803d1243ff647fc499d370012164285c74fb0ff"
+  },
+  "fixtures/ocr/titles/t06.gray": {
+   "bytes": 6250,
+   "sha256": "c81de03c30aae46d6a72f0982d9e75160b5fc3cf43c3e714ff3a8265b023029c"
+  },
+  "fixtures/ocr/titles/t07.gray": {
+   "bytes": 6225,
+   "sha256": "59093bdbd0d7a5885dcd7e43a3a55dbd88bc3dadced904c482047ebf24dfddd9"
+  },
+  "fixtures/ocr/titles/t08.gray": {
+   "bytes": 6250,
+   "sha256": "65dd266e9782fcf84891586919d712b44fc1dac0eda8e3a3eabcfc8f4bc16df0"
+  },
+  "fixtures/ocr/titles/t09.gray": {
+   "bytes": 6250,
+   "sha256": "59142a963e8fa5b358224cedf90c1f89b652ca5188fa1d69879f9429ec323d62"
+  },
+  "fixtures/ocr/titles/t10.gray": {
+   "bytes": 6225,
+   "sha256": "d6c8687e92b4cfab5738a25c0da9d9954d86cd544f704a382d014507d16aeda3"
+  },
+  "fixtures/ocr/titles/t11.gray": {
+   "bytes": 6225,
+   "sha256": "93976ff9c2e53d6bea2b83154133184595cdb07dfe20fdd9e8f5f124eee2259f"
+  },
+  "fixtures/ocr/titles/t12.gray": {
+   "bytes": 6250,
+   "sha256": "75a33a35b1d49d74312e13c12a9061d43231fdb532a873551a6907445aab4837"
+  },
+  "fixtures/ocr/titles/t13.gray": {
+   "bytes": 6225,
+   "sha256": "a5211e2eb4a1c29040b9e93063ebdca5742cc259a2bc0da0029e1586a7ddd432"
+  },
+  "fixtures/ocr/titles/t14.gray": {
+   "bytes": 6225,
+   "sha256": "f208620b8152926b1e76a7cf1512eb6c19e8f7e1358a4269fba97b14f11eb6e1"
+  },
+  "fixtures/ocr/titles/t15.gray": {
+   "bytes": 6250,
+   "sha256": "415bbc05354d042cf69d9a5ac4bb5e6753cd95bb3690ed0a80430a93217db3b4"
+  },
+  "fixtures/ocr/titles/t16.gray": {
+   "bytes": 6250,
+   "sha256": "0a72d52952b0afcee69fa3e68c9dcf3a4f6fe131d0402a4e42b49c194261666b"
+  },
+  "fixtures/ocr/titles/t17.gray": {
+   "bytes": 6250,
+   "sha256": "f273c4a5671cbfa0c57d4af68348dd98b69cb58fcc93ade893054859d60cf4d8"
+  },
+  "fixtures/ocr/titles/t18.gray": {
+   "bytes": 6250,
+   "sha256": "56f06c31769ca1b48a9839a2b21a44ac55776385b16b4f6875783b79356de669"
+  },
+  "fixtures/ocr/titles/t19.gray": {
+   "bytes": 6250,
+   "sha256": "cd21f087c144e96d38e0b35459de268913c76a37dbd0618ac63af1df68967a5d"
+  },
+  "fixtures/ocr/titles/t20.gray": {
+   "bytes": 6250,
+   "sha256": "e1b179945926ba7a7175d1d13101d63974ea5fb26b529b07aa7b91b5a45b31b1"
+  },
+  "fixtures/ocr/titles/t21.gray": {
+   "bytes": 6225,
+   "sha256": "34b2cfb1b9ff109b3a57403f846b6c75a2a6601a68b634831cbf9a2b20e1fafa"
+  },
+  "fixtures/snapshot/recommendation-pack.json": {
+   "bytes": 77,
+   "sha256": "9b29a60ad23c3fec4cf55b14b3787ae3afb9590484a9d7ae6c1dd660c048a8bb"
+  },
+  "fixtures/snapshot/band-affinity.json": {
+   "bytes": 377,
+   "sha256": "6485e138301ca9c7895007b85fbbe5eaac3f290b1efdce8c867c0f4f696340f8"
+  },
+  "fixtures/snapshot/templates-manifest.json": {
+   "bytes": 5158,
+   "sha256": "62646b73a0cc36871031a3e7862b1dfd19c3a67b30f9ac866f2c6ec5bc3f2c45"
+  },
+  "fixtures/ocr/expected-old-ts.json": {
+   "bytes": 2188,
+   "sha256": "18908f6eb96dd04eeee87d20e790354d36f8a71e7e5241c2c71002f82f1ee42b"
+  }
+ },
+ "ocr_titles": [
+  {
+   "slug": "t00",
+   "name": "大力",
+   "width": 250,
+   "height": 25,
+   "source": "D:\\rankpeek rebuild\\tmp\\ml-exp\\real-tree-1622\\大力\\2026-10-18T07-56-09-664Z.png",
+   "sha256": "20c4c1fd68c1a036b86b1af7bb62b373b5aa38c91767e8ccee61cb988f366435",
+   "bytes": 6250
+  },
+  {
+   "slug": "t01",
+   "name": "冰寒",
+   "width": 249,
+   "height": 25,
+   "source": "D:\\rankpeek rebuild\\tmp\\ml-exp\\real-tree-1622\\冰寒\\2026-10-18T09-17-36-133Z.png",
+   "sha256": "490117ccff0146917a3e6318b38c77f92897ca15383468db47400072596fb1dc",
+   "bytes": 6225
+  },
+  {
+   "slug": "t02",
+   "name": "台风",
+   "width": 249,
+   "height": 25,
+   "source": "D:\\rankpeek rebuild\\tmp\\ml-exp\\real-tree-1622\\台风\\2026-10-18T04-06-08-228Z.png",
+   "sha256": "c43fe4f4f44e0020a616062fdb3b7b18d1bd23fa180c62d8ef2ed39c7d498dba",
+   "bytes": 6225
+  },
+  {
+   "slug": "t03",
+   "name": "珠光护手",
+   "width": 249,
+   "height": 25,
+   "source": "D:\\rankpeek rebuild\\tmp\\ml-exp\\real-tree-1622\\珠光护手\\2026-10-17T15-07-31-685Z.png",
+   "sha256": "9dfc4c87cad2fe0ce21847c841bd76196c3d1d71a1dd30173045a6d9ea7332ee",
+   "bytes": 6225
+  },
+  {
+   "slug": "t04",
+   "name": "回归基本功",
+   "width": 250,
+   "height": 25,
+   "source": "D:\\rankpeek rebuild\\tmp\\ml-exp\\real-tree-1622\\回归基本功\\2026-10-17T15-15-35-983Z.png",
+   "sha256": "359da383b7738150ca1cdf7633313798acc65cdf46086c52acb80b635ea2a730",
+   "bytes": 6250
+  },
+  {
+   "slug": "t05",
+   "name": "火上浇油",
+   "width": 250,
+   "height": 25,
+   "source": "D:\\rankpeek rebuild\\tmp\\ml-exp\\real-tree-1622\\火上浇油\\2026-10-17T15-18-43-554Z.png",
+   "sha256": "217a827da82c803659546bf7a803d1243ff647fc499d370012164285c74fb0ff",
+   "bytes": 6250
+  },
+  {
+   "slug": "t06",
+   "name": "你摸不到",
+   "width": 250,
+   "height": 25,
+   "source": "D:\\rankpeek rebuild\\tmp\\ml-exp\\real-tree-1622\\你摸不到\\2026-10-17T15-35-46-862Z.png",
+   "sha256": "c81de03c30aae46d6a72f0982d9e75160b5fc3cf43c3e714ff3a8265b023029c",
+   "bytes": 6250
+  },
+  {
+   "slug": "t07",
+   "name": "哎哟，我的硬币！",
+   "width": 249,
+   "height": 25,
+   "source": "D:\\rankpeek rebuild\\tmp\\ml-exp\\real-tree-1622\\哎哟，我的硬币！\\2026-10-18T07-34-43-635Z.png",
+   "sha256": "59093bdbd0d7a5885dcd7e43a3a55dbd88bc3dadced904c482047ebf24dfddd9",
+   "bytes": 6225
+  },
+  {
+   "slug": "t08",
+   "name": "属性叠属性！",
+   "width": 250,
+   "height": 25,
+   "source": "D:\\rankpeek rebuild\\tmp\\ml-exp\\real-tree-1622\\属性叠属性！\\2026-10-18T03-49-27-594Z.png",
+   "sha256": "65dd266e9782fcf84891586919d712b44fc1dac0eda8e3a3eabcfc8f4bc16df0",
+   "bytes": 6250
+  },
+  {
+   "slug": "t09",
+   "name": "升级：收集者",
+   "width": 250,
+   "height": 25,
+   "source": "D:\\rankpeek rebuild\\tmp\\ml-exp\\real-tree-1622\\升级：收集者\\2026-10-18T11-11-06-694Z.png",
+   "sha256": "59142a963e8fa5b358224cedf90c1f89b652ca5188fa1d69879f9429ec323d62",
+   "bytes": 6250
+  },
+  {
+   "slug": "t10",
+   "name": "点亮他们！",
+   "width": 249,
+   "height": 25,
+   "source": "D:\\rankpeek rebuild\\tmp\\ml-exp\\real-tree-1622\\点亮他们！\\2026-10-18T07-56-30-968Z.png",
+   "sha256": "d6c8687e92b4cfab5738a25c0da9d9954d86cd544f704a382d014507d16aeda3",
+   "bytes": 6225
+  },
+  {
+   "slug": "t11",
+   "name": "史上最大雪球",
+   "width": 249,
+   "height": 25,
+   "source": "D:\\rankpeek rebuild\\tmp\\ml-exp\\real-tree-1622\\史上最大雪球\\2026-10-18T08-40-13-050Z.png",
+   "sha256": "93976ff9c2e53d6bea2b83154133184595cdb07dfe20fdd9e8f5f124eee2259f",
+   "bytes": 6225
+  },
+  {
+   "slug": "t12",
+   "name": "终极不可阻挡",
+   "width": 250,
+   "height": 25,
+   "source": "D:\\rankpeek rebuild\\tmp\\ml-exp\\real-tree-1622\\终极不可阻挡\\2026-10-18T04-06-24-869Z.png",
+   "sha256": "75a33a35b1d49d74312e13c12a9061d43231fdb532a873551a6907445aab4837",
+   "bytes": 6250
+  },
+  {
+   "slug": "t13",
+   "name": "最万用的瞄准镜",
+   "width": 249,
+   "height": 25,
+   "source": "D:\\rankpeek rebuild\\tmp\\ml-exp\\real-tree-1622\\最万用的瞄准镜\\2026-10-18T07-32-31-101Z.png",
+   "sha256": "a5211e2eb4a1c29040b9e93063ebdca5742cc259a2bc0da0029e1586a7ddd432",
+   "bytes": 6225
+  },
+  {
+   "slug": "t14",
+   "name": "海克斯科技龙魂",
+   "width": 249,
+   "height": 25,
+   "source": "D:\\rankpeek rebuild\\tmp\\ml-exp\\real-tree-1622\\海克斯科技龙魂\\2026-10-18T03-57-06-446Z.png",
+   "sha256": "f208620b8152926b1e76a7cf1512eb6c19e8f7e1358a4269fba97b14f11eb6e1",
+   "bytes": 6225
+  },
+  {
+   "slug": "t15",
+   "name": "属性叠属性叠属性！",
+   "width": 250,
+   "height": 25,
+   "source": "D:\\rankpeek rebuild\\tmp\\ml-exp\\real-tree-1622\\属性叠属性叠属性！\\2026-10-18T10-54-56-982Z.png",
+   "sha256": "415bbc05354d042cf69d9a5ac4bb5e6753cd95bb3690ed0a80430a93217db3b4",
+   "bytes": 6250
+  },
+  {
+   "slug": "t16",
+   "name": "无限循环往复",
+   "width": 250,
+   "height": 25,
+   "source": "D:\\rankpeek rebuild\\tmp\\ml-exp\\real-tree-1622\\无限循环往复\\2026-10-17T15-36-55-841Z.png",
+   "sha256": "0a72d52952b0afcee69fa3e68c9dcf3a4f6fe131d0402a4e42b49c194261666b",
+   "bytes": 6250
+  },
+  {
+   "slug": "t17",
+   "name": "面包和黄油",
+   "width": 250,
+   "height": 25,
+   "source": "D:\\rankpeek rebuild\\tmp\\ml-exp\\real-tree-1622\\面包和黄油\\2026-10-18T08-11-52-411Z.png",
+   "sha256": "f273c4a5671cbfa0c57d4af68348dd98b69cb58fcc93ade893054859d60cf4d8",
+   "bytes": 6250
+  },
+  {
+   "slug": "t18",
+   "name": "沃格勒特的巫师帽",
+   "width": 250,
+   "height": 25,
+   "source": "D:\\rankpeek rebuild\\tmp\\ml-exp\\real-tree-1622\\沃格勒特的巫师帽\\2026-10-17T15-15-31-717Z.png",
+   "sha256": "56f06c31769ca1b48a9839a2b21a44ac55776385b16b4f6875783b79356de669",
+   "bytes": 6250
+  },
+  {
+   "slug": "t19",
+   "name": "黎明使者的坚决",
+   "width": 250,
+   "height": 25,
+   "source": "D:\\rankpeek rebuild\\tmp\\ml-exp\\real-tree-1622\\黎明使者的坚决\\2026-10-18T03-40-14-886Z.png",
+   "sha256": "cd21f087c144e96d38e0b35459de268913c76a37dbd0618ac63af1df68967a5d",
+   "bytes": 6250
+  },
+  {
+   "slug": "t20",
+   "name": "双生火焰",
+   "width": 250,
+   "height": 25,
+   "source": "D:\\rankpeek rebuild\\tmp\\ml-exp\\real-tree-1622\\双生火焰\\2026-10-18T03-34-44-539Z.png",
+   "sha256": "e1b179945926ba7a7175d1d13101d63974ea5fb26b529b07aa7b91b5a45b31b1",
+   "bytes": 6250
+  },
+  {
+   "slug": "t21",
+   "name": "科学狂人",
+   "width": 249,
+   "height": 25,
+   "source": "D:\\rankpeek rebuild\\tmp\\ml-exp\\real-tree-1622\\科学狂人\\2026-10-17T15-07-19-993Z.png",
+   "sha256": "34b2cfb1b9ff109b3a57403f846b6c75a2a6601a68b634831cbf9a2b20e1fafa",
+   "bytes": 6225
+  }
+ ],
+ "ocr_old_ts_reference": {
+  "file": "fixtures/ocr/expected-old-ts.json",
+  "engine": "old-ts (Node 24 --experimental-strip-types, rankpeek-frontend/src/main/hextech/pipeline.ts + model.ts)",
+  "frames": 10,
+  "note": "同一批固定像素帧的旧版输出；crates/rp-ocr/tests/ocr_fixtures.rs::matches_old_ts_reference 逐槽对拍"
+ }
+}

@@ -1,0 +1,43 @@
+{
+ "model_version": "item-counter-profile-20261103.1600",
+ "app_min_version": ">=1.5.0",
+ "format_version": 1,
+ "kind": 1,
+ "data_versions": {
+  "game": "16.21.829.9102",
+  "train_dates": "10/26-27",
+  "sample_schema": 2,
+  "item_map": "16.21.1",
+  "rarity": "16.21",
+  "catalog_sha256": "9812f4fafa8caa1f7106ff7af8e95c97deea2d9cfd38098d488eaf374f0f6dcd",
+  "w_sha256": "99bb29ae0f392e51e2c76d44854ffb1d3e3adf4ba8ed95aa42a99f660fa747a5",
+  "p_sha256": "d4affe788aae08a005c127894514c5e7afe3a466a7ba955b4b1b714d51a72e97"
+ },
+ "files": [
+  {
+   "path": "model-item.pack",
+   "bytes": 7662876,
+   "sha256": "e100fcea1c649d624a1492cacb34ad6a14dc777a3a3e0bc43fbdd4911d115851"
+  },
+  {
+   "path": "tables.bin",
+   "bytes": 59967,
+   "sha256": "a11ca690c3a937f69a10ebf58916ae18cc01d0e074c230846447aa24224b1932"
+  },
+  {
+   "path": "catalog.bin",
+   "bytes": 11275,
+   "sha256": "9812f4fafa8caa1f7106ff7af8e95c97deea2d9cfd38098d488eaf374f0f6dcd"
+  },
+  {
+   "path": "item-map.bin",
+   "bytes": 11149,
+   "sha256": "3d6f9936cb7fa63d9b99fa2d2491b64ccd8b1889152a5995705fee7e9f003555"
+  },
+  {
+   "path": "rarity.bin",
+   "bytes": 738,
+   "sha256": "50bf8b6d6ffb28ed92525e7f08c0997907640e41b4b0ee3b07bc32c6f27c8991"
+  }
+ ]
+}

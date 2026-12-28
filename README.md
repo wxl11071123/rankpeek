@@ -1,249 +1,62 @@
 # RankPeek
 
-英雄联盟对局助手（Windows 桌面版）。
+[English](README.en.md) · [下载 2.0.0](https://github.com/wxl11071123/rankpeek/releases/tag/v2.0.0) · [问题反馈](https://github.com/wxl11071123/rankpeek/issues) · [1.x 源码](https://github.com/wxl11071123/rankpeek/tree/legacy-v1)
 
-**赛前看队友，海斗选强化。**
+RankPeek 是面向 Windows 的英雄联盟助手。2.0 使用 Rust 重写，支持战绩查询、排位与海斗 RP 指数、选人助手和局内推荐。
 
-![License](https://img.shields.io/badge/license-AGPL--3.0-blue.svg)
-![Platform](https://img.shields.io/badge/platform-Windows%2010%2B-lightgrey.svg)
-![Version](https://img.shields.io/badge/version-1.3.0-green.svg)
+## 快速开始
 
-官网与下载：<https://rankpeek.cn> · [GitHub Releases](https://github.com/wxl11071123/rankpeek/releases)
+- [安装版](https://github.com/wxl11071123/rankpeek/releases/download/v2.0.0/RankPeek-Setup-2.0.0.exe) · 53.2 MiB。旧版用户请先退出程序和托盘，再覆盖安装。
+- [单文件便携版](https://github.com/wxl11071123/rankpeek/releases/download/v2.0.0/RankPeek-Portable-2.0.0.exe) · 67.1 MiB。无需安装，运行时仍会写入本地数据。
 
-![选人阶段：我方五个人的近况一眼看完](docs/images/ranked-bp.png)
+两个 Windows x64 程序均未签名。可在发行页核对 SHA-256。查询账号和实时对局需要运行游戏客户端。未连接时也可以查看内置的海斗攻略。
 
-![海斗三选一：浮窗把胜率与选取率放在牌面上方](docs/images/hextech-overlay.png)
+![RankPeek 2.0.0 离线英雄攻略，艾希的海克斯组合和常用成装](docs/haidou.png)
 
-## 它能做什么
+## 从选人到复盘
 
-### 排位 · 选人阶段先看清队友
+- **选人**　查看可选英雄、精选组合和队友近期表现，点击玩家查询战绩。
+- **海斗**　选牌后推荐随已选海克斯变化。可调整胜率与出场率权重，用 Tab 查看推荐面板，用 F6 切换三选一与四选一。屏幕识别可能出错，可手动修正。
+- **战绩**　从首页查看近期趋势。展开单局后，可比较排位 RP 曲线，或查看海斗七维雷达图和同英雄、同胜负的指标差异。
+- **个人分析**　查看海斗水平，导出匿名名片。AI 分析为可选功能，需自行配置服务商。
 
-打开选人界面，我方五个人的近期表现直接铺开：KDA、伤转率、胜率、样本场次，以及最近几局的战绩。
-不用等打完一把才知道谁在炸鱼、谁在补位。
+内置海斗推荐包基于艾欧尼亚 16.24 版本 3,899,792 场对局。推荐统计反映历史关联。RP 指数、海斗水平均为 RankPeek 独立计算，仅供娱乐和复盘，不代表官方评分、隐藏分或匹配机制。
 
-### 海斗 · 三选一不用猜
+## 源码导航
 
-海克斯大乱斗的强化一出现，浮窗就把**你当前英雄**对应的胜率与选取率放在牌面上方。
-173 个英雄、两万多组「英雄 × 强化」组合，梯度按 **胜率 60% + 选取率 40%** 的组内百分位自算。
-另有强化榜与英雄榜，可以提前做功课。
-
-### 战绩查询
-
-输入昵称就能拉完整战绩：逐局的 KDA、参团率、伤害，以及多排标记和常玩英雄。
-
-### AI 分析（可选）
-
-赛前分析、赛后复盘、电子教练、夸夸机。**用你自己的、兼容 OpenAI 接口的 API Key** ——
-请求直接发给你选的服务商，费用由服务商收取，RankPeek 不参与也不收费。
-不填 Key 也不影响其他功能。
-
-### 本地优先
-
-战绩、设置、AI 报告都存在你自己的电脑上（`%LOCALAPPDATA%\RankPeek`）。卸载即删除。
-
-## 它不做什么
-
-- **不注入游戏进程**，不读内存，不修改游戏文件
-- **不用注册、不用登录**，没有账号体系
-- **没有广告、没有付费墙**，全部功能免费
-- **不上传玩家身份信息** —— 昵称、账号、聊天记录一律不碰
-
-## 隐私是怎么保证的
-
-这个仓库存在的主要目的，就是让「客户端到底发了什么」可以被**核对**，而不是只能听我们说。
-
-### 数据怎么流动
-
-```
-   英雄联盟客户端
-        │  只读
-        ▼
-   LCU / SGP 本地接口
-        │
-        ▼
-   rankpeek-backend（在你电脑上）
-   Spring Boot · 127.0.0.1:8080
-        │
-        │  启动时打一次匿名计数：sha256(本机编号 + 当天日期) + 版本号
-        ▼
-   自建服务器
-   只留：某天有多少台机器 · 版本分布
-        └─ 不含账号、昵称、对局数据，也不记 IP
-```
-
-### 每条声明都能核对
-
-| 声明 | 去哪看 |
+| 内容 | 入口 |
 | --- | --- |
-| 启动时到底发了什么 | `rankpeek-frontend/src/main/dailyPing.ts` |
-| 服务端收到之后做了什么 | `rankpeek-server/service/aggregate_ping.py`（原始日志读完即删） |
-| 原始日志里没有 IP | nginx 该接口的 `log_format` 只取 `$arg_d $arg_k $arg_v` |
-| 跨天对不上是同一个人 | `sha256(本机编号 + 当天日期)` —— 换一天就是另一个值 |
+| 排位 RP 指数 | [逐分钟计算](crates/rp-business/src/legacy_frontend/rp_index.rs) |
+| 海斗 RP 指数 | [单局特征与校准](crates/rp-client/src/bp_strength.rs) · [十分制映射](crates/rp-client/src/sea_index.rs) · [图表](crates/rp-app/src/pages/rp_panel.rs) |
+| 海斗推荐 | [推荐引擎](crates/rp-recommend) · [数据打包](tools/haidou-pack) |
+| 局内助手 | [屏幕捕获](crates/rp-capture) · [识别](crates/rp-ocr) · [浮窗](crates/rp-overlay) |
+| 客户端 | [界面](crates/rp-app) · [客户端接口](crates/rp-client) · [本地存储](crates/rp-store) · [AI](crates/rp-business/src/ai) |
 
-完整的字段、去关联方式与保留期，全部写在 **[PRIVACY.md](PRIVACY.md)**。
+## 本地构建
 
-## 下载
+使用 Windows x64、Rust stable MSVC、Visual Studio C++ 桌面开发工具和 Windows SDK。在已加载 x64 开发环境的 PowerShell 中运行，确保能找到 cargo、link.exe 和 rc.exe。安装器另需 NSIS 3。
 
-- **官网**：<https://rankpeek.cn>
-- **GitHub Releases**：见 [最新版本](https://github.com/wxl11071123/rankpeek/releases)
+~~~powershell
+cargo test --locked --workspace
+cargo build --locked --release -p rp-app
+.\scripts\install-build.ps1 -Exe .\target\release\rankpeek.exe
+cargo build --locked --release -p rp-app --features portable --target-dir target-portable
+~~~
 
-## 系统要求
+默认输出为 target/release/rankpeek.exe 和 target-portable/release/rankpeek.exe。部分外部数据对照和在线测试有额外条件。
 
-- Windows 10 / 11（仅 Windows）
-- 需要英雄联盟客户端正在运行
-- 用浮窗时请把客户端设为「**无边框**」或「**窗口**」模式 —— 独占全屏会盖住浮窗
+## 数据和网络
 
-## 常见问题
+自行构建默认不连接官方后端。公告与反馈使用 RANKPEEK_API（HTTPS 根地址，无末尾斜杠），更新使用 RANKPEEK_CDN 和 RANKPEEK_MIRROR（以斜杠结尾的 HTTPS 目录）。这三个编译时变量未设置时使用 .invalid 保留域名，相关在线功能不可用。
 
-**会被判定为外挂吗？**
-不会。RankPeek 不注入进程、不读内存、不改游戏文件。浮窗是一个独立的置顶窗口，跟录屏软件用的是同一类能力。
+本仓库公开 Windows 客户端及 RP 指数算法。原始对局库、私人配置、凭据和生产环境部署信息不随源码提供。测试样本已替换账号和对局标识。公开源码构建与发行文件存在配置差异，不能据此期望逐字节一致。
 
-**要收费吗？**
-不要。全部功能免费，没有广告。服务器有成本，所以设置页放了个打赏入口，纯自愿。
+程序会按功能访问游戏服务、OP.GG、公告、更新及推荐数据服务。使用 AI 分析时，相关数据会发送至你配置的服务商。提交反馈前请检查内容，勿附带密钥或敏感日志。
 
-**AI 功能要花钱吗？**
-用你自己的 API Key，请求直接发给你选的服务商，费用由他们收取。不填 Key 也能用其他功能。
-
-**美服 / 欧服能用吗？**
-没有在海外客户端上测试过，期待反馈。注意：「胜率 / 样本」来自全球样本，而「选取率 / T 级」目前是国服数据，海外服看到的结果可能不准。
-
-**为什么安装时 Windows 会警告？**
-安装包没有代码签名证书，因此触发 SmartScreen。点「更多信息 → 仍要运行」即可。
-
-**数据多久更新一次？**
-海斗数据包默认 36 小时检查一次，也可以在设置页手动「检查更新」。
-
----
-
-# 开发者指南
-
-## 技术架构
-
-```
-┌────────────────────────────────────────────────────────┐
-│  rankpeek-frontend    Electron 28 + Vue 3 + TypeScript │
-│                       无边框窗口 · hash 路由            │
-├────────────────────────────────────────────────────────┤
-│  rankpeek-backend     Spring Boot 3.5 · Java 21        │
-│                       本机 127.0.0.1:8080               │
-│                       打包为 GraalVM 原生镜像（约 100 MB）│
-├────────────────────────────────────────────────────────┤
-│  rankpeek-cloudflare  Worker + D1 + R2                 │
-│                       反馈 / 公告下发 / 下载分发         │
-├────────────────────────────────────────────────────────┤
-│  rankpeek-server      自建接收端（Python 标准库）        │
-│                       白名单校验 / 限流 / 去重           │
-└────────────────────────────────────────────────────────┘
-```
-
-## 核心组件
-
-| 组件 | 技术栈 | 职责 |
-| --- | --- | --- |
-| `rankpeek-frontend` | Electron + Vue 3 + TypeScript | 桌面客户端（含主进程 OCR 与浮窗） |
-| `rankpeek-backend` | Java 21 + Spring Boot 3.5 + GraalVM | 本地后端服务 |
-| `rankpeek-cloudflare` | Cloudflare Workers + D1 + R2 | 反馈、公告、下载分发 |
-| `rankpeek-server/service` | Python 3（仅标准库） | 匿名数据接收端 |
-
-## 项目结构
-
-```
-rankpeek/
-├── rankpeek-frontend/          # Electron + Vue 客户端
-│   └── src/
-│       ├── main/               # 主进程：窗口、LCU、OCR、浮窗
-│       ├── preload/            # 预加载脚本
-│       └── renderer/           # 渲染进程（Vue）
-├── rankpeek-backend/           # 本地后端
-│   └── src/main/java/io/rankpeek/
-├── rankpeek-cloudflare/        # 边缘 API
-├── rankpeek-server/
-│   └── service/                # 数据接收端（聚合与部署未包含）
-├── scripts/                    # 仓库守卫
-└── build.bat                   # 一键打包
-```
-
-## 开发环境搭建
-
-前置：Windows 10/11 · Node.js 18+ · Java 21（推荐 GraalVM）· Maven 3.9+ · 正在运行的英雄联盟客户端
-
-```powershell
-# 1. 启动本地后端（数据目录切到 %LOCALAPPDATA%\RankPeek-dev）
-.\scripts\dev-backend.bat
-
-# 2. 启动桌面端
-cd rankpeek-frontend
-npm install
-npm run electron:dev
-```
-
-## 构建
-
-```powershell
-.\build.bat
-```
-
-依次执行：仓库守卫 → 构建 GraalVM 原生后端 → 打包 Electron 安装包。
-产物在 `rankpeek-frontend/release/`。构建前请确认 `GRAALVM_HOME` 指向你的 GraalVM。
-
-> **构建出来的版本不含上传目标地址。** 地址放在
-> `rankpeek-backend/src/main/resources/endpoints.properties`（不入库，见 `.gitignore`）。
-> 拿不到这个文件时，海斗的自建数据、数据包与上传会整块关闭，其余功能照常 ——
-> 这是刻意的：避免任何人克隆一份就往我们的服务器传数据。
-
-## 测试
-
-```powershell
-cd rankpeek-frontend
-npm test              # 渲染进程 + 共享模块（775 个）
-npm run test:main     # 主进程（28 个）
-npm run check:sfc     # Vue SFC 编译自检
-npm run check:secrets # 密钥闸门
-
-cd ../rankpeek-backend
-mvn test              # 471 个
-```
-
-`npm run test:db` 单独拆出来，是因为 `better-sqlite3` 是原生模块：应用通过 `postinstall`
-为 Electron 的 ABI 构建，而 `node --test` 需要当前 Node 的 ABI。跑之前请先退出正在运行的应用。
-
-## 仓库守卫
-
-```powershell
-node scripts/check-no-automation.mjs        # 防止游戏自动化功能回来
-node scripts/check-no-cloud-server.mjs      # 防止旧云端依赖回来
-node scripts/check-no-server-addresses.mjs  # 防止把服务器地址写进仓库
-```
-
-## 开源范围
-
-**除了下面这三项，其余全部开源** —— 包括 RP 指数、AI 分析、OCR 与浮窗：
-
-| 未包含 | 原因 |
-| --- | --- |
-| `rankpeek-server/scripts/` | 数据聚合与发布 —— 榜单具体怎么算出来的 |
-| `rankpeek-server/deploy/` | 部署脚本 |
-| `rankpeek-frontend/public/ocr-models/` | OCR 模型（约 20 MB，第三方转换产物，授权待确认） |
-
-**这不影响「客户端有没有偷偷上传」的审查** —— 那只需要看客户端发什么、接收端收什么，两者都在这个仓库里。
-
-### OCR 模型
-
-`rankpeek-frontend/public/ocr-models/` 不在仓库里。首次使用屏幕识别时，客户端会自动把模型下载到本机缓存目录；也可以在构建前手动放回该目录，让它随包分发。
-
-## 已知限制
-
-- 仅 Windows
-- LCU 相关功能需要客户端正在运行
-- 部分数据依赖上游服务，可能不可用或有延迟
-- 「选取率 / T 级」目前是国服数据
-- 浮窗需要客户端处于「无边框 / 窗口」模式
+官方构建会发送匿名日活统计，包括 UTC 日期、每日随机标识及程序版本。运行前设置环境变量 RANKPEEK_DAILY_ACTIVE=0 可关闭。公开源码默认未配置日活地址，维护者可在编译时设置 RANKPEEK_DAILY_URL。实现见 [daily.rs](crates/rp-business/src/daily.rs)。
 
 ## 许可
 
-MIT，见 [LICENSE](LICENSE)。
+[AGPL-3.0-or-later](LICENSE) · [第三方声明](THIRD_PARTY_NOTICES.md)
 
-本项目最初基于 [dspos/league-insight](https://github.com/dspos/league-insight)（MIT，作者 ekko）的框架起步；
-后端、前端与数据链路此后已大部分重写。原项目的版权声明保留在 [LICENSE](LICENSE) 中。
-
-RankPeek 是非官方工具，与 Riot Games 及腾讯无任何关联。
+RankPeek 为独立开发的非官方项目，与 Riot Games 及腾讯无官方关联。
